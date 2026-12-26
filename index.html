@@ -46,6 +46,29 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a0806;color:var(--ui
 #bmsg{padding:9px 12px;font-size:14.5px;min-height:44px;line-height:1.45;pointer-events:auto}
 #bparty{display:flex;gap:6px}
 .pc{flex:1;position:relative;padding:6px 8px;font-size:12px;line-height:1.35;pointer-events:auto;transition:transform .15s}
+/* 改装车间 */
+#wks{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1080px,calc(100% - 12px));max-height:calc(100% - 12px);display:flex;flex-direction:column;z-index:20;user-select:none;-webkit-user-select:none}
+#wks button{font:inherit;color:inherit;text-shadow:inherit;cursor:pointer;margin:0}
+#wks .hd{display:flex;align-items:baseline;gap:12px;padding:9px 14px;border-bottom:1px solid rgba(154,116,66,.5)}#wks .hd b{color:var(--hl);font-size:17px}#wks .hd span{color:var(--dim);font-size:13.5px}#wks .hd .bk{margin-left:0;cursor:pointer;padding:4px 2px}#wks .chp{margin-left:auto;background:#3a343c;border:1px solid #9a7442;padding:4px 10px;font-size:13px}
+#wks .bd{display:flex;flex-direction:column;gap:8px;padding:8px;min-height:0;overflow:hidden}#wks .lf,#wks .rt{min-width:0;display:flex;flex-direction:column;gap:8px}#wks .rt{min-height:0}
+#wks .stage{position:relative;line-height:0;border:2px solid #c8883c;box-shadow:0 0 0 2px #140e12;overflow:hidden}#wks .stage canvas{width:100%;height:auto;display:block}#wks .stage canvas.b{position:absolute;inset:0;opacity:0}#wks .stage.pv canvas.b{animation:wkp 1.1s ease-in-out infinite alternate}@keyframes wkp{from{opacity:1}55%{opacity:1}to{opacity:.35}}
+#wks .pvt{position:absolute;left:8px;top:8px;line-height:1.3;padding:3px 9px;font-size:13px;background:#1a1218;border:1px solid var(--hl);color:var(--hl);display:none}#wks .pv .pvt{display:block}#wks .stage.ov{border-color:#fff2c0;box-shadow:0 0 0 2px var(--hl)}
+#wks .hs{position:absolute;width:40px;height:40px;transform:translate(-50%,-50%);background:none;border:0;padding:0}#wks .hs::before{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;transform:translate(-50%,-50%) rotate(45deg);background:rgba(255,226,160,.85);border:2px solid #2a1810}#wks .hs.on::before{background:var(--hl);width:14px;height:14px;box-shadow:0 0 0 3px rgba(255,181,74,.35);animation:wkh .8s ease-in-out infinite alternate}@keyframes wkh{to{box-shadow:0 0 0 8px rgba(255,181,74,.12)}}#wks .pv .hs.on::before{background:none;border-color:var(--hl)}#wks.dg .hs:not(.on){opacity:.25}
+#wks .fl{position:absolute;width:150px;height:150px;transform:translate(-50%,-50%) scale(.2);border-radius:50%;background:radial-gradient(circle,#fffbe0 0,rgba(255,206,110,.8) 30%,rgba(255,170,60,0) 68%);opacity:0;pointer-events:none}#wks .clank .fl{animation:wkf .42s ease-out}@keyframes wkf{0%{opacity:1;transform:translate(-50%,-50%) scale(.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}#wks .clank canvas.a{animation:wks1 .26s}@keyframes wks1{30%{transform:translateY(3px)}60%{transform:translateY(-2px)}}#wks .nope{animation:wkn .28s}@keyframes wkn{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#wks .wt{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:10px}#wks .wt .g{position:relative;flex:1;height:9px;background:#160f14;box-shadow:0 0 0 1px #6a5844}#wks .wt .g i{display:block;height:100%;background:#86c96f;transition:width .2s}#wks .wt .g u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#f0dca0}#wks .wt b{color:var(--ui);font-weight:normal}#wks .wt.hv .g i{background:#ffb54a}#wks .wt.ov .g i{background:#e8573e}#wks .wt.ov span,#wks .wt.ov b{color:#ff8a6a}#wks .wt.hv span{color:#ffc87a}
+#wks .tb{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}#wks .tb button{background:#1e181f;border:1px solid #6a5844;padding:3px 2px 4px;line-height:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}#wks .tb canvas,#wks .tb .no{width:100%;max-width:58px;aspect-ratio:176/124;height:auto}#wks .tb small{font-size:11.5px;line-height:1.3;color:var(--dim)}#wks .tb .on{border-color:var(--hl);background:#4a3626}#wks .tb .on small{color:var(--hl)}
+#wks .no{display:block;border:1.5px dashed #7a6a58;opacity:.8}
+#wks .bx{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,68px);grid-auto-columns:94px;gap:6px;overflow-x:auto;padding:7px;background:#17121a;box-shadow:inset 0 0 0 1px #6a5844,inset 0 3px 8px #0a060c;touch-action:pan-x;min-height:150px;box-sizing:border-box;align-content:start}#wks .em{color:var(--dim);font-size:13px;margin:auto}
+#wks .cl{position:relative;background:#2c2630;border:2px solid #5c5560;padding:0;display:flex;align-items:center;justify-content:center;line-height:0;touch-action:inherit}#wks .cl canvas{width:100%;max-height:100%;height:auto;aspect-ratio:176/124;pointer-events:none}#wks .cl .no{width:46px;height:32px}#wks .cl.t-b{border-color:#5a8a4c}#wks .cl.t-c{border-color:#4a84b8}#wks .cl.t-d{border-color:#8a64c0}#wks .cl.t-e{border-color:#d88a3a}#wks .cl.t-g{border-color:#e8c84a;background:#3a3222}#wks .cl.on{box-shadow:0 0 0 2px #140e12,0 0 0 4px var(--hl);background:#4a3a30}#wks .cl .n,#wks .cl .e{position:absolute;right:3px;bottom:2px;font-size:12px;line-height:1.35;padding:0 5px;background:#140e12;color:var(--ui)}#wks .cl .e{left:3px;right:auto;top:2px;bottom:auto;color:#140e12;background:var(--hl)}#wks .cl.off{border-style:dashed}
+#wks .if{position:relative;min-height:92px;padding:2px 4px}#wks .if h4{margin:0 0 4px;font-size:16px;color:var(--ui)}#wks .if h4 small{margin-left:9px;font-weight:normal;font-size:12.5px;color:var(--hl)}#wks .if h4.t-b{color:#a8e08a}#wks .if h4.t-c{color:#8ac8f8}#wks .if h4.t-d{color:#c8a0ff}#wks .if h4.t-e{color:#ffb060}#wks .if h4.t-g{color:#ffe07a}#wks .if .st{display:flex;flex-wrap:wrap;gap:3px 13px;font-size:13.5px;color:var(--dim);padding-right:92px}#wks .if .st b{color:var(--ui);font-weight:normal}#wks .if em{font-style:normal;margin-left:4px}#wks .if .up{color:#8ae070}#wks .if .dn{color:#ff8a6a}#wks .if .d{margin:4px 92px 0 0;font-size:13px;line-height:1.5;color:var(--dim)}
+#wks .go{position:absolute;right:2px;top:4px;min-width:80px;padding:12px 10px;background:linear-gradient(#a8662c,#7c4420);border:2px solid #f0b04c;color:#fff4d8;font-size:15.5px}#wks .go.off{background:#3a343c;border-color:#9a7442;color:var(--ui)}
+#wks .hd i{font-style:normal}#wks .hd>*{white-space:nowrap}@media (max-width:480px){#wks .hd{gap:9px;padding:9px 10px}#wks .hd .sw~*{font-size:13.5px}#wks .hd i,#wks .hd:has(.sw) .tl{display:none}#wks .hd span{color:var(--hl);font-size:16px!important;font-weight:bold}}#wks .hd .sw{background:#3a343c;border:1px solid #9a7442;padding:0 11px 3px;font-size:19px;line-height:1.25;align-self:center}#wks .hd .gd{font-style:normal;color:var(--hl);font-size:13.5px;margin-left:auto}#wks .gd+.chp{margin-left:0}
+#wks .go.l{right:92px;min-width:62px}#wks .go:disabled{opacity:.4;cursor:default}#wks .if .two{padding-right:174px;margin-right:0}#wks .if .d.two{padding-right:174px}#wks .n,#wks .e{white-space:nowrap}
+.menu:not(.bm) .desc{flex:none}
+.menu .it .pic{width:64px;height:45px;vertical-align:middle;margin:-5px 9px -5px -4px}
+.wkg{position:absolute;width:132px;height:93px;transform:translate(-50%,-70%) rotate(-4deg);z-index:60;pointer-events:none;filter:drop-shadow(0 8px 5px rgba(0,0,0,.55))}
+@media (min-width:700px){#wks .bd{flex-direction:row;gap:12px;padding:10px}#wks .lf{flex:1.35}#wks .rt{flex:1;max-width:420px}#wks .bx{grid-auto-flow:row;grid-template-rows:none;grid-auto-rows:70px;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));overflow-x:hidden;overflow-y:auto;touch-action:pan-y;flex:1;min-height:110px;max-height:314px}#wks .if{min-height:76px}}
+@media (min-width:700px) and (max-height:480px){#wks .hd{padding:5px 12px}#wks .bd{padding:6px 8px;gap:9px}#wks .lf{flex:none;width:min(54%,calc((100vh - 96px)*1.54))}#wks .rt{max-width:none;gap:5px}#wks .tb canvas,#wks .tb .no{max-width:40px}#wks .tb button{padding:2px}#wks .bx{grid-auto-rows:54px;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));min-height:66px;padding:5px}#wks .if{min-height:70px}#wks .if .d{display:none}#wks .go{padding:8px 10px}}
 .tkart{display:block;line-height:0;margin:0 0 9px;border:2px solid #c8883c;box-shadow:0 0 0 2px #140e12}.tkart canvas{width:100%;height:auto;max-height:36vh;object-fit:cover;display:block}
 .tkth{display:inline-block;line-height:0;border:1px solid #c8883c;vertical-align:middle;margin-right:10px}.tkth canvas{width:84px;height:55px;display:block}.menu.tks .it>span:first-child{display:flex;align-items:center}.tkn small{display:block;font-size:12.5px;color:var(--dim);line-height:1.4}
 #tkcard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(720px,calc(100% - 20px));padding:10px;cursor:pointer}#tkcard .tkart{margin:0 auto;width:fit-content;max-width:100%}#tkcard .tkart canvas{width:auto;height:auto;max-width:100%;max-height:62vh}#tkcard .nm{display:flex;align-items:baseline;gap:12px;margin:12px 6px 4px}#tkcard .nm b{font-size:25px;color:var(--ui)}#tkcard .nm span{color:var(--dim)}#tkcard .nm em{margin-left:auto;font-style:normal;color:var(--hl);font-size:14px}#tkcard p{margin:0 6px 4px;font-size:14.5px;line-height:1.6}#tkcard .tip{text-align:right;color:var(--dim);font-size:12.5px;margin:0 6px}
@@ -670,7 +693,7 @@ class Vox{
   const S=[26,14,36],HI=[255,240,204];
   for(let Y=0;Y<YL;Y++)for(let z=0;z<h;z++){let q=z*wl+O+Y*sy_;for(let X=0;X<XW;X++,q+=sx){const v=c[q];if(v<0)continue;
    const topOpen=z+1>=h||c[q+wl]<0,frOpen=Y+1>=YL||c[q+sy_]<0;if(!topOpen&&!frOpen)continue;
-   const b=[v>>16,v>>8&255,v&255],sy=Math.floor(Y*fy),emis=b[0]===255&&b[2]===1;
+   const b=[v>>16,v>>8&255,v&255],sy=Math.floor(Y*fy),emis=b[0]===255&&b[2]===1||b[2]===254;
    if(topOpen){let t=.10;if(frOpen)t+=.26;if(at(X-1,Y,z)<0)t+=.1;if(at(X+1,Y,z)<0)t-=.16;if(at(X,Y-1,z+1)>=0)t-=.3;else if(at(X,Y-3,z+2)>=0)t-=.14;if(at(X-1,Y,z+1)>=0||at(X-2,Y,z+2)>=0)t-=.22;const n=hash(X,Y,z+3);if(n<.07)t-=.12;else if(n>.95)t+=.08;p.set(X,sy-z-1,emis?b:t>=0?mixA(b,HI,t):mixA(b,S,-t*1.3))}
    if(frOpen){let t=.30-(z/h)*.16;if(at(X-1,Y,z)<0)t-=.18;if(at(X+1,Y,z)<0)t+=.2;if(at(X,Y+1,z-1)>=0)t+=.14;if(at(X,Y+1,z+1)>=0||at(X,Y+2,z+2)>=0)t+=.22;const n=hash(X+9,Y,z);if(n<.06)t+=.1;else if(n>.96)t-=.1;p.set(X,sy-z,emis?b:mixA(b,S,clamp(t,0,.8)))}}}
   const mx=(ax==null?this.w/2:ax*this.k),my=(ay==null?this.l/2:ay*this.k);let AX,AY;if(dir===2){AX=mx;AY=my}else if(dir===0){AX=w-mx;AY=l-my}else if(dir===1){AX=my;AY=w-mx}else{AX=l-my;AY=mx}
@@ -1067,7 +1090,7 @@ function drawEntity(e,sx,sy){const cx=sx+24,fy=sy+40;if(ENT2[e.type])return ENT2
 function spark(x,y,s){const g=(T*1.1+s*.37)%1;if(g>.75)return;const r=Math.round(2+Math.sin(g/.75*3.14)*8);x=Math.round(x);y=Math.round(y);ctx.fillStyle='rgba(255,236,170,.35)';ctx.fillRect(x-1,y-r+1,3,r*2-1);ctx.fillRect(x-r+1,y-1,r*2-1,3);ctx.fillStyle='#fffbe0';ctx.fillRect(x,y-r,1,r*2+1);ctx.fillRect(x-r,y,r*2+1,1);if(r>4)ctx.fillRect(x-2,y-2,5,5)}
 let CAM={x:0,y:0};
 function drawMember(i,vx,vy,dir,p){const m=G.members[i],sx=vx*TS-CAM.x,sy=vy*TS-CAM.y,t=mTank(i),mv=p>0&&p<1;if(!m||!t&&onRoof(i))return;
- if(t){drawTank(t.ch,sx+24,sy+24-(mv&&p>.5?1:0),dir,mv&&p>.5?1:0);roofRiders(i).forEach((r,k)=>drawHuman(G.members[r].id,sx+24+k*14-4,sy+4-(mv&&p>.5?1:0),dir,0))}else drawHuman(m.id,sx+24,sy+40,dir,mv&&p<.6?1+((G.steps+i)&1):0,m.ko)}
+ if(t){drawTank(t.ch,sx+24,sy+24-(mv&&p>.5?1:0),dir,mv&&p>.5?1:0,t);roofRiders(i).forEach((r,k)=>drawHuman(G.members[r].id,sx+24+k*14-4,sy+4-(mv&&p>.5?1:0),dir,0))}else drawHuman(m.id,sx+24,sy+40,dir,mv&&p<.6?1+((G.steps+i)&1):0,m.ko)}
 function renderMap(){
  const cam=camera();CAM=cam;const th=CM.th;ctx.fillStyle='#0e0a0c';ctx.fillRect(0,0,W,H);
  const x0=Math.floor(cam.x/TS)-1,x1=Math.floor((cam.x+W)/TS)+1,y0=Math.floor(cam.y/TS)-1,y1=Math.floor((cam.y+H)/TS)+2;
@@ -1327,7 +1350,12 @@ function faceSprite(k){return cached('face_'+k,()=>{const N=116,c=mk(N,N),g=c.ge
  g.imageSmoothingEnabled=false;const s=chibi(k,LOOK[k],2,0),z=LOOK[k].kid?10:3;g.drawImage(s,1,z,58,58,0,0,N,N);return c})}
 /* ===================== 战车立绘（自绘，320x208，透视结构 + 描边明暗） ===================== */
 const TAW=320,TAH=208,TAZ=2.5;
-function tankArt(ch){return cached('ta_'+ch,()=>{const c=mk(TAW*TAZ,TAH*TAZ),g=c.getContext('2d');g.scale(TAZ,TAZ);g.lineJoin=g.lineCap='round';TART[ch](new Art3(g));return c})}
+/* 车上装着什么，就画什么；不给战车时画出厂的样子 */
+const lookOf=(ch,t)=>{const d=CHASSIS[ch].d0,w=t&&t.w,o={eng:t?t.eng:d.eng,cu:t?t.cu:d.cu,ct:t&&t.ct||null,pl:t?t.pl||0:0,hc:t?t.hc||0:0,br:{}};for(const s of['main','sub','se']){o[s]=(w?w[s]&&w[s].p:d[s])||null;if(w&&w[s]&&w[s].br)o.br[s]=1}
+ /* 装甲板只有这么多挂点，多出来的不再画，但两种都装了就两种都看得到 */
+ const n=PLN[ch],a=o.pl+o.hc;let h=o.hc;if(a>n)h=Math.max(o.hc?1:0,Math.min(o.pl?n-1:n,Math.round(n*o.hc/a)));o.pls=[...Array(Math.min(h,n)).fill('h'),...Array(Math.max(0,Math.min(n-h,o.pl))).fill('p')];return o};
+const _looks=new Map();
+function tankArt(ch,t){const o=lookOf(ch,t),k=[ch,o.main,o.sub,o.se,o.eng,o.cu,o.ct,o.pls.join(''),Object.keys(o.br).join('+')].join('|');if(_looks.has(k)){const c=_looks.get(k);_looks.delete(k);_looks.set(k,c);return c}const c=mk(TAW*TAZ,TAH*TAZ),g=c.getContext('2d');g.scale(TAZ,TAZ);g.lineJoin=g.lineCap='round';const A=new Art3(g);A.M=MOUNT[ch];A.o=o;TART[ch](A,o);_looks.set(k,c);if(_looks.size>16)_looks.delete(_looks.keys().next().value);return c}
 const _v={sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add:(a,b,k)=>[a[0]+b[0]*(k==null?1:k),a[1]+b[1]*(k==null?1:k),a[2]+b[2]*(k==null?1:k)],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],x:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],n:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]},mix:(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]};
 /* 坐标：x 向前，y 向左，z 向上。镜头在车的左前方 */
 class Art3{
@@ -1344,7 +1372,7 @@ class Art3{
    if(o.w!==0&&this.wear)this.scuff(Q,x0,y0,x1,y1,(o.w||1)*this.wear);
    g.translate(1,1.15);g.strokeStyle='rgba(255,244,222,.42)';g.lineWidth=1;g.stroke(h);g.translate(-1,-1.15);
    if(this.rim&&_v.dot(n,this.rim[0])>.35){g.translate(-1.1,.2);g.strokeStyle=this.rim[1];g.lineWidth=1.5;g.stroke(h);g.translate(1.1,-.2)}}
-  if(o.in)o.in(Q);g.restore();if(o.lw!==0){g.strokeStyle=this.LN;g.lineWidth=o.lw||this.lw;g.stroke(h)}return true}
+  if(this.cts&&this.o.ct&&!o.flat&&this.cts.has(col))this.coatIn(Q);if(o.in)o.in(Q);g.restore();if(o.lw!==0){g.strokeStyle=this.LN;g.lineWidth=o.lw||this.lw;g.stroke(h)}return true}
  /* 掉漆、划痕、水锈 */
  scuff(Q,x0,y0,x1,y1,k){const g=this.g,A=Math.min(60,Math.sqrt((x1-x0)*(y1-y0)));if(A<7)return;g.save();for(let i=0;i<A*.16*k;i++){const e=Math.floor(this.rnd()*Q.length),a=Q[e],b=Q[(e+1)%Q.length],t=this.rnd(),x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t,r=.5+this.rnd()*1.5;g.fillStyle=this.rnd()<.55?'rgba(226,206,180,.75)':'rgba(120,58,34,.7)';g.beginPath();g.ellipse(x,y,r*1.7,r*.75,this.rnd()*3,0,6.3);g.fill()}
   for(let i=0;i<A*.05*k;i++){const x=x0+(x1-x0)*this.rnd(),y=y0+(y1-y0)*this.rnd(),l=2+this.rnd()*7;g.strokeStyle=this.rnd()<.5?'rgba(250,236,212,.35)':'rgba(30,12,20,.3)';g.lineWidth=.6;g.beginPath();g.moveTo(x,y);g.lineTo(x+l,y+(this.rnd()-.5)*l*.6);g.stroke()}
@@ -1399,18 +1427,43 @@ class Art3{
  shadow(x0,x1,y0,y1,a){a=(a||.5)*.82;const g=this.g,P=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(q=>this.p([q[0],q[1],0]));g.save();g.fillStyle=`rgba(20,8,20,${a||.5})`;g.filter='blur(3px)';g.fill(this.path(P));g.filter='none';g.fill(this.path(P));g.restore()}
  rock(x,y,s,col){const g=this.g,p=[[-1,0],[-.8,-.5],[-.3,-.85],[.35,-.75],[.85,-.35],[1.05,0]].map(q=>[x+q[0]*s,y+q[1]*s*.8]);const h=this.path(p);g.fillStyle=col;g.fill(h);g.save();g.clip(h);g.fillStyle=lt(col,.2);g.fill(this.path([p[1],p[2],p[3],[x+s*.1,y-s*.3],[x-s*.5,y-s*.1]]));g.fillStyle=dk(col,.3);g.fill(this.path([p[3],p[4],p[5],[x+s*.2,y]]));g.restore();g.strokeStyle=this.LN;g.lineWidth=1;g.stroke(h)}
  dust(x,y,r,c,a){const g=this.g,B=[];for(let i=0;i<8;i++)B.push([x+(i/7-.5)*r*2.6,y-Math.sin(i/7*3.14)*r*.55-this.rnd()*r*.25,r*(.3+Math.sin(i/7*3.14)*.3+this.rnd()*.12)]);g.save();for(const[o,k,al]of[[0,1,1],[-.22,.72,.8]]){g.globalAlpha=(a||.3)*al;g.fillStyle=o?lt(c,.35):c;g.beginPath();for(const[u,v,w]of B){g.moveTo(u+w*k,v+o*w);g.arc(u+o*w*.4,v+o*w,w*k,0,6.3)}g.fill('nonzero')}g.restore()}
+ /* 把某个位置上的零件画出来；空着就画空的安装座 */
+ fit(s){const m=this.M[s],id=this.o[s],q={at:m.at,k:m.k,col:m.col||'#7c7a72',bc:m.bc};if(s==='main'&&m.tw){for(const y of[-m.tw,m.tw]){const p={at:[m.at[0],m.at[1]+y,m.at[2]],k:m.k,col:m.col};id?PD[id](this,p):this.capm(p)}}else if(id&&PD[id]){if(s==='eng')q.k*=Math.min(1,1.62/(({v8:1.86,v12:2.54,v16:3.22,turbo:2.2,ghost:2.2,gas:1.9})[id]||1));PD[id](this,q)}else if(s==='main')this.capm(q);else if(s==='sub')pin(this,q);else if(s==='se'){const[x,y,z]=m.at,k=m.k;this.box(x-.7*k,x+.7*k,y-.9*k,y+.9*k,z,z+.16,'#5a545c',{w:.4});for(const e of[-.7,.7])this.rivets([x-.5*k,y+e*k,z+.18],[x+.5*k,y+e*k,z+.18],2,1.1)}
+  if(this.o.br[s])this.wreck(s==='main'?[m.at[0]+1.2*m.k,m.at[1]+(m.tw||0),m.at[2]+.3]:[m.at[0]+.4,m.at[1],m.at[2]+.5])}
+ capm(q){const[x,y,z]=q.at;this.disc([x+.14,y,z],[1,0,.05],.5*q.k,'#4a444a');this.rivets([x+.17,y-.32*q.k,z],[x+.17,y+.32*q.k,z],3,.8)}
+ /* 涂层：换掉车身底色，并记住哪些颜色算车身 */
+ coat(c){const t=this.o.ct,q=t==='ct_acid'?mix_(c,'#7ec24a',.42):t==='ct_mirror'?mix_(c,'#cfe2f0',.72):t==='ct_hush'?mix_(c,'#46406a',.62):c;(this.cts=this.cts||new Set()).add(q).add(dk(q,.2)).add(lt(q,.1)).add(lt(q,.06));return q}
+ /* 第 i 个挂点装的是哪种装甲板 */
+ pl(i){return this.o.pls[i]}
+ coatIn(Q){const g=this.g,t=this.o.ct;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const q of Q){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}const w=x1-x0,h=y1-y0;if(w<9||h<7)return;g.save();
+  if(t==='ct_mirror'){for(const[p,b,a]of[[.18,.13,.62],[.4,.05,.5],[.72,.09,.4]]){g.fillStyle=`rgba(255,255,255,${a})`;const x=x0+w*p,k=h*.55,l=Math.min(w*b,9);g.beginPath();g.moveTo(x+k,y0);g.lineTo(x+k+l,y0);g.lineTo(x+l,y1);g.lineTo(x,y1);g.fill()}if(w>22&&h>12){const x=x0+w*(.3+this.rnd()*.4),y=y0+h*(.25+this.rnd()*.3),r=3.4;g.fillStyle='#fff';g.beginPath();for(let i=0;i<8;i++){const a=i*.7854,q=i&1?r*.22:r;g[i?'lineTo':'moveTo'](x+Math.cos(a)*q,y+Math.sin(a)*q)}g.fill()}}
+  else if(t==='ct_acid'){let e=0,b=1e9;for(let i=0;i<Q.length;i++){const a=Q[i],c=Q[(i+1)%Q.length],m=(a[1]+c[1])/2+(Math.hypot(a[0]-c[0],a[1]-c[1])<8?99:0);if(m<b){b=m;e=i}}const a=Q[e],c=Q[(e+1)%Q.length],L=Math.hypot(a[0]-c[0],a[1]-c[1]);g.lineCap='round';for(const[col,dy,wd]of[['#4c8a2c',.8,0],['#a4e052',0,-1]]){g.strokeStyle=col;g.lineWidth=Math.min(5,h*.24)+wd;g.beginPath();g.moveTo(a[0],a[1]+dy);g.lineTo(c[0],c[1]+dy);g.stroke();g.lineWidth=2.6+wd;for(let i=0;i<L/6.5;i++){const p=(i+.5)/(L/6.5),x=a[0]+(c[0]-a[0])*p,y=a[1]+(c[1]-a[1])*p,l=h*(.2+(i*53%7)*.055);g.beginPath();g.moveTo(x,y);g.lineTo(x,y+l+dy);g.stroke()}}}
+  else if(t==='ct_hush'){g.strokeStyle='rgba(16,10,30,.5)';g.lineWidth=.9;g.beginPath();for(let p=-h;p<w+h;p+=6.5){g.moveTo(x0+p,y0);g.lineTo(x0+p+h*1.1,y1);g.moveTo(x0+p+h*1.1,y0);g.lineTo(x0+p,y1)}g.stroke();g.translate(.7,.8);g.strokeStyle='rgba(190,176,240,.22)';g.stroke()}g.restore()}
+ /* 损坏的零件冒黑烟 */
+ wreck(q){const[x,y]=this.p(q);this.glow(x,y,13,'rgba(255,120,50,.7)');for(const[a,b,r]of[[2,-6,7],[7,-15,10],[14,-27,13]]){this.dust(x+a,y+b,r,'#2e2830',.62)}}
  finish(c){const g=this.g,v=g.createRadialGradient(TAW*.5,TAH*.5,TAH*.5,TAW*.5,TAH*.5,TAW*.66);v.addColorStop(0,'rgba(18,6,16,0)');v.addColorStop(1,c||'rgba(18,6,16,.62)');g.fillStyle=v;g.fillRect(0,0,TAW,TAH)}
 }
+const mix_=(a,b,t)=>{const p=rgb(a),q=rgb(b);return'#'+[0,1,2].map(i=>Math.round(p[i]+(q[i]-p[i])*t).toString(16).padStart(2,'0')).join('')};
 const circ=(cx,cy,r,n,a0)=>Array.from({length:n},(_,i)=>{const t=(a0||0)+i/n*6.283185;return[cx+Math.cos(t)*r,cy+Math.sin(t)*r]});
 /* 把占位元素换成立绘；小图也用同一张 */
-function fillArt(el){el.querySelectorAll('[data-art]').forEach(d=>{const ch=d.dataset.art,sm=d.dataset.sm,s=tankArt(ch),c=mk(sm?240:s.width,sm?156:s.height),g=c.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(s,0,0,c.width,c.height);c.setAttribute('role','img');c.setAttribute('aria-label',CHASSIS[ch].n+'的立绘');d.textContent='';d.appendChild(c)})}
-const artTag=(ch,sm)=>`<span class="${sm?'tkth':'tkart'}" data-art="${ch}"${sm?' data-sm="1"':''}></span>`;
+function fillArt(el){el.querySelectorAll('[data-art]').forEach(d=>{const ch=d.dataset.art,sm=d.dataset.sm,s=tankArt(ch,d.dataset.ti!=null&&G?G.tanks[+d.dataset.ti]:null),c=mk(sm?240:s.width,sm?156:s.height),g=c.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(s,0,0,c.width,c.height);c.setAttribute('role','img');c.setAttribute('aria-label',CHASSIS[ch].n+'的立绘');d.textContent='';d.appendChild(c)})}
+const artTag=(ch,sm,t)=>`<span class="${sm?'tkth':'tkart'}" data-art="${ch}"${t?` data-ti="${G.tanks.indexOf(t)}"`:''}${sm?' data-sm="1"':''}></span>`;
 /* 获得新战车：整张立绘亮相 */
 function tankCard(ch){return new Promise(res=>{const el=document.createElement('div'),c=CHASSIS[ch],t=TRAIT[ch];el.className='panel';el.id='tkcard';el.innerHTML=`${artTag(ch)}<div class="nm"><b>${c.n}</b><span>${c.k}</span><em>获得新战车</em></div><p><span class="sg">${t[0]}</span>　${t[1]}</p><div class="tip">点一下继续</div>`;uiRoot.appendChild(el);fillArt(el);sfx('up');
  const L={el,done:()=>{popLayer(L);res()},nav:()=>{}};L.key=L.tap=()=>{if(performance.now()-L.at>350)L.done()};el.onclick=e=>{e.stopPropagation();if(topLayer()===L)L.key()};pushLayer(L)})}
+/* 灰狼的镜头和各安装位置（改装车间里的圆点也用它） */
+const PLN={wolf:7,rhino:6,mouse:5,bison:9,sled:5};
+const MOUNT={
+ wolf:{c:{az:37,el:7.5,d:25,t:[.4,0,2.3],f:535,cx:158,cy:134},main:{at:[1.7,0,3.82],k:1,col:'#6c7254',h:[1.5,.86,3.85]},sub:{at:[.2,1.05,5.02],k:1,h:[.7,1.05,5.2]},cu:{at:[-2.0,1.1,4.4],k:.56},eng:{at:[-3.75,2.0,3.1],k:.72},ct:{h:[3.4,.2,2.85]},pl:{h:[-.6,3.3,2.0]}},
+ rhino:{c:{az:35,el:7,d:27,t:[.5,0,2.7],f:520,cx:162,cy:136},main:{at:[2.35,0,4.65],k:1.22,col:'#7a6040',h:[1.9,1.05,4.6]},sub:{at:[-1.5,-.75,6.98],k:1.05,h:[0,-.75,7.25]},se:{at:[-2.6,1.45,5.85],k:.84},cu:{at:[.35,.6,5.85],k:.58},eng:{at:[-4.6,2.85,3.75],k:.74},ct:{h:[4.4,1.3,3.25]},pl:{h:[-.2,3.9,2.3]}},
+ mouse:{c:{az:38,el:8,d:22,t:[.1,0,2.2],f:520,cx:156,cy:134},sub:{at:[2.3,0,3.7],k:1.05,h:[3.2,0,3.95]},se:{at:[-2.9,0,3.05],k:1},cu:{at:[-1.0,1.0,5.36],k:.5},eng:{at:[-3.0,2.25,3.14],k:.68},ct:{h:[2.9,1.2,2.95]},pl:{h:[.05,1.75,2.1]}},
+ bison:{c:{az:34,el:6.5,d:29,t:[.7,0,3.0],f:505,cx:166,cy:137},main:{at:[2.95,0,5.5],k:.94,col:'#5c6a80',tw:.92,h:[2.4,1.75,5.5]},sub:{at:[-1.8,-1,8.1],k:1.15,h:[.2,-1,8.4]},se:{at:[-2.5,1.75,6.9],k:.88},cu:{at:[.75,.95,6.9],k:.58},eng:{at:[-5.0,3.3,4.3],k:.86},ct:{h:[5,1.6,3.75]},pl:{h:[-.6,4.5,2.5]}},
+ sled:{c:{az:39,el:7.5,d:24,t:[.2,0,2.0],f:520,cx:158,cy:134},main:{at:[-.25,0,5.42],k:.78,col:'#8a9ab0',h:[1.1,.2,5.5]},sub:{at:[2.95,0,3.36],k:1,h:[3.9,0,3.55]},se:{at:[-3.4,.12,4.55],k:.86,h:[-3.0,1.0,6.1]},cu:{at:[-1.4,.78,4.95],k:.48},eng:{at:[-3.7,2.4,2.75],k:.72},ct:{h:[-1.2,1.75,2.45]},pl:{h:[-1.6,3.1,1.7]}}
+};
+const mountAt=(ch,s)=>{const m=MOUNT[ch],q0=m&&m[s];if(!q0)return null;const A=new Art3(mk(4,4).getContext('2d'));A.cam(m.c);const q=A.p(q0.h||_v.add(q0.at,[0,0,.45*q0.k]));return[q[0]/TAW*100,q[1]/TAH*100]};
 const TART={
 /* 灰狼：圆炮塔的轻战车。月夜的荒原 */
-wolf(A){const g=A.g,C='#7f8a58',D=dk(C,.2),S_='#8a8078';A.seed=11;A.cam({az:37,el:7.5,d:25,t:[.4,0,2.3],f:535,cx:158,cy:134});
+wolf(A,o){const g=A.g,C=A.coat('#7f8a58'),D=dk(C,.2),S_='#8a8078';A.seed=11;A.cam(A.M.c);
  A.sky(['#283a5c','#8a4c56','#e8a060']);A.glow(240,30,70,'rgba(255,226,170,.55)');g.fillStyle='#ffe9b8';g.beginPath();g.arc(240,30,19,0,6.3);g.fill();g.fillStyle='rgba(214,160,120,.45)';for(const[x,y,r]of[[234,25,4.4],[246,36,5.2],[247,23,2.6]]){g.beginPath();g.arc(x,y,r,0,6.3);g.fill()}
  A.far('M0 84 L22 70 L40 78 L66 58 L92 76 L120 66 L150 80 L186 62 L214 78 L250 66 L286 80 L320 64 L320 130 L0 130Z','#6c3d4a',92);A.far('M30 100 L30 66 L36 66 L36 58 L48 58 L48 74 L54 74 L54 100Z M262 104 L262 62 L276 58 L276 72 L284 72 L284 104Z M290 104 L290 78 L304 78 L304 104Z M60 100 L60 82 L74 82 L74 100Z M8 100 L8 74 L20 70 L20 100Z','#3c2238',94);for(const[x,y]of[[34,72],[34,82],[42,64],[268,70],[268,80],[295,86],[12,80]]){g.fillStyle='rgba(255,196,110,.55)';g.fillRect(x,y-94+A.hz,2,2.6)}
   A.ground('#8c5c40','#c48a58','#4a2a2c');A.shadow(-4.9,5.2,-3.6,3.4);
@@ -1423,6 +1476,7 @@ wolf(A){const g=A.g,C='#7f8a58',D=dk(C,.2),S_='#8a8078';A.seed=11;A.cam({az:37,e
  A.prism([[-4.7,2.15],[4.1,2.15],[4.35,2.3],[3.1,3.1],[-4.2,3.1],[-4.7,2.7]],-3.2,3.2,C,{side:C});
  A.rivets([4.05,-2.9,2.45],[4.05,2.9,2.45],11);A.rivets([-4,3.21,2.4],[3.6,3.21,2.4],13);A.rivets([-3.8,3.21,2.95],[2.9,3.21,2.95],11,.7);
  A.line([[-1.2,3.21,2.2],[-1.2,3.21,3.08]],A.LN,.8,.7);A.line([[1.7,3.21,2.2],[1.7,3.21,3.08]],A.LN,.8,.7);
+ [[-1.85,-.1],[.1,1.85]].forEach(([a,b],i)=>{const k=A.pl(6-i);if(k)plF(A,k,[[4.38,a,1.62],[4.38,b,1.62],[3.8,b,2.2],[3.8,a,2.2]],_v.n([.71,0,.71]))});
  for(const y of[-1.2,1.2]){A.box(3.9,4.45,y-.16,y+.16,1.15,1.5,'#4a444a');A.tube([[4.45,y,1.3],[4.6,y,1.05],[4.45,y,.85]],'#8a8480',1.4)}
  /* 前装甲：补丁、检视窗、车灯 */
  A.face([[3.95,-1.9,2.58],[3.95,-.5,2.58],[3.3,-.5,3.0],[3.3,-1.9,3.0]],'#9a7a52',{n:_v.n([.55,0,.83])});A.rivets([3.85,-1.75,2.68],[3.85,-.65,2.68],4,.6);A.rivets([3.4,-1.75,2.97],[3.4,-.65,2.97],4,.6);
@@ -1430,6 +1484,8 @@ wolf(A){const g=A.g,C='#7f8a58',D=dk(C,.2),S_='#8a8078';A.seed=11;A.cam({az:37,e
  A.lamp(4.35,-2.5,2.75,.36,5);A.lamp(4.35,2.5,2.75,.36,7);
  /* 侧面：工具箱、铲子 */
  A.box(-4,-2,3.2,3.75,2.3,3.05,'#9c6a40');A.line([[-3,3.76,2.32],[-3,3.76,3.03]],A.LN,.8);A.box(-3.15,-2.85,3.75,3.82,2.6,2.8,'#d8b45c',{w:0});A.tube([[-1.2,3.32,2.66],[1.6,3.32,2.66]],'#a87848',2);A.face([[1.6,3.36,2.4],[2.5,3.36,2.5],[2.5,3.36,2.85],[1.6,3.36,2.92]],'#a8a4a4',{n:[0,1,0]});
+ for(let i=4;i>=0;i--)if(A.pl(i))plS(A,A.pl(i),2.45-i*1.66,4.0-i*1.66,1.2,2.25,3.2);
+ A.fit('eng');
  /* 炮塔 */
  A.turn([-.55,0,3.05],[0,0,1],[[0,2.12],[.18,2.18],[1.05,2.0],[1.5,1.62],[1.78,.95]],C,{N:40,cols:{0:D}});
  A.rivets([1.05,1.32,3.4],[1.05,1.32,3.4],1);
@@ -1438,16 +1494,15 @@ wolf(A){const g=A.g,C='#7f8a58',D=dk(C,.2),S_='#8a8078';A.seed=11;A.cam({az:37,e
  A.box(-.2,.4,.35,.85,4.62,4.86,D);
  /* 主炮 */
  A.prism([[1.0,3.25],[1.75,3.35],[1.85,4.3],[1.05,4.45]],-.85,.85,D);A.rivets([1.83,-.7,4.2],[1.83,.7,4.2],4,.7);
- A.turn([1.7,0,3.82],[1,0,0],[[0,.46],[.9,.42],[.92,.31],[2.2,.3],[2.21,.36],[2.5,.36],[2.51,.29],[3.5,.28],[3.52,.42],[4.3,.42]],'#6c7254',{N:26,cols:{3:'#c8a050',4:'#c8a050',5:'#c8a050',7:'#3c363c',8:'#3c363c'},caps:{9:'#4a444a'}});A.disc([6.03,0,3.82],[1,0,0],.24,'#0e0a10',{flat:1,lw:.6});
- A.turn([1.7,-.55,4.05],[1,0,0],[[0,.12],[1.2,.1]],'#3c363c',{N:14,lw:.8});
+ A.fit('main');A.fit('cu');A.fit('sub');
  /* 编号与狼头 */
  A.decal([.25,1.98,3.62],[-.62,.3,0].map(v=>v*1.0),[0,.06,-.62],q=>{q.font='bold 1px "Arial Black","Microsoft YaHei",sans-serif';q.textAlign='center';q.fillStyle='rgba(244,234,208,.9)';q.fillText('W-07',0,.35)});
  A.decal([-2.6,3.22,2.62],[1,0,0].map(v=>-v*.34),[0,0,-.34],q=>{q.fillStyle='rgba(244,234,208,.92)';q.fill(new Path2D('M-1.1 -.9 L-.55 -.35 L0 -.5 L.55 -.35 L1.1 -.9 L.95 .1 L.4 .55 L0 1 L-.4 .55 L-.95 .1Z'));q.fillStyle='#5c6640';q.fill(new Path2D('M-.6 -.02 L-.2 .16 L-.55 .22Z M.6 -.02 L.2 .16 L.55 .22Z M-.16 .62 L.16 .62 L0 .8Z'))});
  /* 天线和橙色布条 */
- A.tube([[-2.2,.9,4.2],[-2.4,.95,5.6],[-2.75,1.0,6.9]],'#d8d0c0',1);{const[x,y]=A.p([-2.66,1.0,6.55]);A.sh(`M${x} ${y} C${x+9} ${y-7} ${x+15} ${y+5} ${x+27} ${y-3} C${x+22} ${y+3} ${x+25} ${y+6} ${x+21} ${y+9} C${x+13} ${y+9} ${x+8} ${y+3} ${x} ${y+7}Z`,'#e07a2c');g.strokeStyle=A.LN;g.lineWidth=1.1;g.stroke(new Path2D(`M${x} ${y} C${x+9} ${y-7} ${x+15} ${y+5} ${x+27} ${y-3} C${x+22} ${y+3} ${x+25} ${y+6} ${x+21} ${y+9} C${x+13} ${y+9} ${x+8} ${y+3} ${x} ${y+7}Z`))}
+ A.tube([[-2.45,.75,3.95],[-2.6,.95,5.6],[-2.75,1.0,6.9]],'#d8d0c0',1);{const[x,y]=A.p([-2.66,1.0,6.55]);A.sh(`M${x} ${y} C${x+9} ${y-7} ${x+15} ${y+5} ${x+27} ${y-3} C${x+22} ${y+3} ${x+25} ${y+6} ${x+21} ${y+9} C${x+13} ${y+9} ${x+8} ${y+3} ${x} ${y+7}Z`,'#e07a2c');g.strokeStyle=A.LN;g.lineWidth=1.1;g.stroke(new Path2D(`M${x} ${y} C${x+9} ${y-7} ${x+15} ${y+5} ${x+27} ${y-3} C${x+22} ${y+3} ${x+25} ${y+6} ${x+21} ${y+9} C${x+13} ${y+9} ${x+8} ${y+3} ${x} ${y+7}Z`))}
  A.dust(262,172,17,'#d8a070',.3);A.dust(292,178,20,'#b8805c',.28);A.rock(26,192,13,'#6c4640');A.rock(296,198,16,'#5c3a3a');A.finish()},
 /* 犀牛：方正的中战车，正面焊着一根撞角。兵工厂 */
-rhino(A){const g=A.g,C='#8b6c48',D=dk(C,.2),W_='#e8dcc4';A.seed=23;A.cam({az:35,el:7,d:27,t:[.5,0,2.7],f:520,cx:162,cy:136});
+rhino(A,o){const g=A.g,C=A.coat('#8b6c48'),D=dk(C,.2),W_='#e8dcc4';A.seed=23;A.cam(A.M.c);
  A.sky(['#16303a','#2c5a5e','#c88a4c']);const hz=A.hz;
  for(const x of[-6,44,94,144,194,244,294])A.sh(`M${x} 0 L${x+9} 0 L${x+9} ${hz+6} L${x} ${hz+6}Z`,'#17262e');A.sh(`M0 22 L320 14 L320 23 L0 31Z M0 52 L320 46 L320 51 L0 57Z`,'#1c3038');for(let i=0;i<16;i++)A.sh(`M${i*21} 23 L${i*21+10} 52 L${i*21+12} 52 L${i*21+2} 23Z`,'#1c3038');
  for(const x of[60,112,226])A.glow(x,34,46,'rgba(255,206,120,.42)'),A.sh(`M${x-7} 31 L${x+7} 31 L${x+4} 25 L${x-4} 25Z`,'#0e181e'),A.sh(`M${x-6} 31 L${x+6} 31 L${x+5} 33 L${x-5} 33Z`,'#ffe6a4');
@@ -1461,6 +1516,8 @@ rhino(A){const g=A.g,C='#8b6c48',D=dk(C,.2),W_='#e8dcc4';A.seed=23;A.cam({az:35,
  A.rivets([5.05,-3.4,2.88],[5.05,3.4,2.88],12);A.rivets([-4.8,3.76,3.6],[3.5,3.76,3.6],12,.75);
  /* 侧裙：五块厚板，一块换过颜色 */
  for(let i=0;i<5;i++){const x=-5.2+i*2,c=i===1?'#6e7a68':i===3?'#7c5c3c':C;A.box(x,x+1.9,3.62,3.86,1.55,3.0,c);A.rivets([x+.25,3.87,2.8],[x+1.65,3.87,2.8],3,.8);A.rivets([x+.25,3.87,1.75],[x+1.65,3.87,1.75],3,.8)}
+ A.decal([-4.3,3.88,2.28],[-.5,0,0],[0,0,-.5],q=>{q.font='bold 1px "Arial Black",sans-serif';q.textAlign='center';q.fillStyle='rgba(240,228,204,.8)';q.fillText('03',0,.36)});
+ for(let i=4;i>=0;i--)if(A.pl(i))plS(A,A.pl(i),2.92-i*2,4.6-i*2,1.68,2.88,3.87);
  /* 撞角和拖钩 */
  A.loft([[5.0,-1.05],[5.0,1.05],[4.3,1.05],[4.3,-1.05]],1.5,[[4.9,-.7],[4.9,.7],[4.2,.7],[4.2,-.7]],2.6,D);
  A.turn([4.75,0,1.95],[1,0,.42],[[0,.78],[.3,.74]],'#5c5450',{N:24,lw:.9});
@@ -1470,22 +1527,22 @@ rhino(A){const g=A.g,C='#8b6c48',D=dk(C,.2),W_='#e8dcc4';A.seed=23;A.cam({az:35,
  /* 备用履带板 */
  for(let i=0;i<4;i++){const y=-2.6+i*.62;A.face([[4.7,y,3.12],[4.7,y+.54,3.12],[4.1,y+.54,3.5],[4.1,y,3.5]],'#4a4248',{n:_v.n([.54,0,.84])})}
  A.horn(t=>[5.0+Math.sin(t*1.5)*1.55,0,2.05+t*t*1.35],21,W_,'#b09a7c');
+ A.fit('eng');
  /* 炮塔：高而方，正面倾斜 */
  A.loft([[2.5,-1.7],[2.5,1.7],[1.2,2.7],[-3.2,2.7],[-3.9,1.9],[-3.9,-1.9],[-3.2,-2.7],[1.2,-2.7]],3.75,[[1.5,-1.2],[1.5,1.2],[.6,1.95],[-2.8,1.95],[-3.4,1.4],[-3.4,-1.4],[-2.8,-1.95],[.6,-1.95]],5.85,C,{topc:lt(C,.06)});
+ if(A.pl(5))plF(A,A.pl(5),[[2.3,1.88,4.0],[1.36,2.6,4.0],[.78,1.98,5.6],[1.5,1.38,5.6]],_v.n([.6,.72,.42]));
  A.rivets([.95,2.52,4.1],[-2.95,2.6,4.1],8,.85);A.rivets([.5,1.98,5.65],[-2.6,2.02,5.65],8,.7);
- A.box(-3.5,-2.1,2.35,2.95,4.0,4.7,'#7a5c3c');A.line([[-2.8,2.96,4.02],[-2.8,2.96,4.68]],A.LN,.8);
+ A.box(-2.7,-1.5,2.35,2.95,4.0,4.6,'#7a5c3c');A.line([[-2.1,2.96,4.02],[-2.1,2.96,4.58]],A.LN,.8);
  A.turn([-1.6,-.75,5.85],[0,0,1],[[0,.92],[.55,.88],[.7,.66]],C,{N:28});for(let i=0;i<5;i++){const a=-.3+i*.45;A.rivets([-1.6+Math.cos(a)*.93,-.75+Math.sin(a)*.93,6.12],[-1.6+Math.cos(a)*.93,-.75+Math.sin(a)*.93,6.12],1,1)}
- A.box(-.5,.35,.55,1.35,5.85,6.5,'#5a5250');A.disc([.36,.95,6.18],[1,0,0],.24,'#9ce0e8',{lw:.7,flat:1});
+ A.tube([[-3.3,1.6,5.6],[-3.45,1.65,7.7]],'#d8d0c0',1);A.fit('sub');A.fit('se');A.fit('cu');
  A.prism([[1.35,3.95],[2.55,4.05],[2.35,5.25],[1.35,5.5]],-1.05,1.05,D);A.rivets([2.4,-.85,5.1],[2.4,.85,5.1],4);A.rivets([2.56,-.85,4.2],[2.56,.85,4.2],4);
- A.turn([2.35,0,4.65],[1,0,0],[[0,.56],[1.1,.5],[1.12,.38],[3.6,.34],[3.62,.56],[3.9,.56],[3.91,.62],[4.1,.62],[4.11,.56],[4.7,.56]],'#7a6040',{N:28,cols:{3:'#38323a',4:'#38323a',5:'#544c54',6:'#544c54',7:'#544c54',8:'#38323a'},caps:{9:'#4a444a'}});A.disc([7.07,0,4.65],[1,0,0],.31,'#0e0a10',{flat:1,lw:.6});
+ A.fit('main');
  A.decal([-.55,2.45,4.85],[-.72,0,0],[0,.24,-.72],q=>{q.fillStyle='rgba(244,232,208,.94)';q.fill(new Path2D('M1.2 -.62 L.82 -1.02 L.62 -.5 L.1 -.42 L-.2 -.78 L-.38 -.3 L-.72 -.22 L-1.3 -1.12 L-1.22 -.02 C-1.36 .2 -1.3 .42 -1.05 .5 L-.4 .46 C-.1 .5 0 .72 .2 .86 L1.2 .9Z'));q.fillStyle='#6c5438';q.beginPath();q.arc(-.06,-.08,.09,0,6.3);q.fill();q.beginPath();q.arc(-1.08,.16,.06,0,6.3);q.fill()});
- A.decal([-4.3,3.88,2.28],[-.5,0,0],[0,0,-.5],q=>{q.font='bold 1px "Arial Black",sans-serif';q.textAlign='center';q.fillStyle='rgba(240,228,204,.8)';q.fillText('03',0,.36)});
- A.tube([[-3.2,1.2,5.8],[-3.35,1.25,7.6]],'#d8d0c0',1);
  /* 焊花 */
  const[sx,sy]=A.p([-5.4,3.9,2.4]);A.glow(sx+10,sy,30,'rgba(255,190,90,.6)');for(let i=0;i<26;i++){const a=-2.6+A.rnd()*3.2,l=4+A.rnd()*20;g.strokeStyle=i%3?'#ffd27a':'#fff4cc';g.lineWidth=.8;g.beginPath();g.moveTo(sx+10+Math.cos(a)*l*.5,sy+Math.sin(a)*l*.5);g.lineTo(sx+10+Math.cos(a)*l,sy+Math.sin(a)*l+2);g.stroke()}
  A.finish()},
 /* 沙鼠：四轮越野车。正午的沙漠 */
-mouse(A){const g=A.g,C='#c8a25a',D=dk(C,.2),K='#3a343a';A.seed=37;A.cam({az:38,el:8,d:22,t:[.1,0,2.2],f:520,cx:156,cy:134});
+mouse(A,o){const g=A.g,C=A.coat('#c8a25a'),D=dk(C,.2);A.seed=37;A.cam(A.M.c);A.M.se.bc=D;
  A.sky(['#3c8ab0','#a8d0c4','#f8dca0']);A.glow(62,34,60,'rgba(255,250,214,.9)');g.fillStyle='#fffbe0';g.beginPath();g.arc(62,34,13,0,6.3);g.fill();
  A.far('M250 80 L254 40 L262 36 L268 44 L270 78Z M276 78 L278 56 L286 54 L288 78Z M128 82 L131 62 L139 60 L143 80Z','#b87850',80);A.far('M262 36 L268 44 L270 78 L262 78Z','#8a5440',80);A.far('M0 92 C30 74 60 72 90 84 C120 68 160 62 200 80 C240 66 290 70 320 84 L320 130 L0 130Z','#e8bc7c',90);A.far('M200 80 C240 66 290 70 320 84 L320 104 L230 104Z M0 92 C30 74 50 73 66 76 C46 82 40 90 44 100 L0 104Z','#c89058',90);
  A.ground('#dca45c','#f4cc88','#96603c');for(let i=0;i<7;i++){const y=A.hz+14+i*i*2.6;g.strokeStyle='rgba(150,92,52,.35)';g.lineWidth=.8+i*.2;g.beginPath();g.moveTo(-10,y);for(let x=0;x<=330;x+=22)g.quadraticCurveTo(x+11,y+(x/22%2?3:-3),x+22,y);g.stroke()}
@@ -1499,27 +1556,30 @@ mouse(A){const g=A.g,C='#c8a25a',D=dk(C,.2),K='#3a343a';A.seed=37;A.cam({az:38,e
  /* 车头 */
  A.prism([[.9,2.2],[3.95,2.05],[4.05,2.7],[3.6,3.05],[.9,3.45]],-1.55,1.55,C,{cols:{}});A.rivets([1.1,1.56,3.2],[3.4,1.56,2.92],7,.8);
  for(let i=0;i<5;i++)A.face([[4.06,-.75+i*.32,2.2],[4.06,-.58+i*.32,2.2],[4.08,-.58+i*.32,2.62],[4.08,-.75+i*.32,2.62]],'#2a2026',{n:[1,0,0],flat:1,lw:.4});
+ [[-1.5,-.08],[.08,1.5]].forEach(([a,b],i)=>{const k=A.pl(1-i);if(k)plF(A,k,[[3.86,a,1.5],[3.86,b,1.5],[4.02,b,2.12],[4.02,a,2.12]],_v.n([.97,0,-.24]))});
  A.lamp(4.1,-1.15,2.5,.3,5);A.lamp(4.1,1.15,2.5,.3,6);A.tube([[3.6,-1.75,1.55],[4.5,-1.6,1.5],[4.5,1.6,1.5],[3.6,1.75,1.55]],'#8a8078',2.6);A.tube([[4.5,-.7,1.5],[4.35,-.7,2.3]],'#8a8078',1.8);A.tube([[4.5,.7,1.5],[4.35,.7,2.3]],'#8a8078',1.8);
  /* 座舱 */
  A.prism([[-3.9,2.2],[.95,2.2],[.95,2.85],[-3.9,3.1]],-1.65,1.65,C);A.rivets([-3.6,1.66,2.95],[.7,1.66,2.7],9,.8);
  A.box(-1.7,-1.35,-1.3,1.3,2.9,4.3,'#5c4034');A.box(-1.35,-.3,.25,1.2,2.9,3.35,'#6c4a3a');A.box(-1.35,-.3,-1.2,-.25,2.9,3.35,'#6c4a3a');
- /* 后面的火箭巢 */
- A.box(-3.8,-1.95,-1.45,1.45,3.05,4.95,D);A.rivets([-1.94,-1.25,4.8],[-1.94,1.25,4.8],5,.8);for(const z of[3.55,4.4])for(const y of[-.92,0,.92]){A.disc([-1.93,y,z],[1,0,0],.38,'#2a2026',{lw:.8,flat:1});A.turn([-2.0,y,z],[1,0,0],[[0,.29],[.35,.27],[.75,.03]],'#d8502e',{N:18,lw:.8})}
+ /* 后面的特装 */
+ A.box(-3.85,-1.9,-1.5,1.5,2.95,3.05,D,{w:.4});A.fit('se');
  /* 防滚架、耳朵一样的顶灯、挡风玻璃 */
  const T_='#8a7a5c';A.tube([[-1.7,-1.55,2.9],[-1.6,-1.45,5.3]],T_,2.4);A.tube([[1.15,-1.5,3.3],[.35,-1.4,5.3]],T_,2.4);A.tube([[-1.6,-1.45,5.3],[.35,-1.4,5.3]],T_,2.4);
  A.face([[1.2,-1.35,3.35],[1.2,1.35,3.35],[.62,1.25,4.65],[.62,-1.25,4.65]],'#a8d8e0',{n:_v.n([.9,0,.42]),w:0,in:()=>{g.fillStyle='rgba(255,255,255,.5)';const a=A.p([1.05,.9,3.6]),b=A.p([.7,.2,4.6]),c=A.p([.7,.55,4.6]),d=A.p([1.05,1.25,3.6]);g.fill(A.path([a,b,c,d]))}});
  A.tube([[-1.6,-1.45,5.3],[-1.6,1.45,5.3]],T_,2.4);A.tube([[.35,-1.4,5.3],[.35,1.4,5.3]],T_,2.6);A.tube([[-1.6,1.45,5.3],[.35,1.4,5.3]],T_,2.6);A.tube([[-1.7,1.55,2.9],[-1.6,1.45,5.3]],T_,2.6);A.tube([[1.15,1.5,3.3],[.35,1.4,5.3]],T_,2.6);
  for(const y of[-.95,.95]){A.turn([.1,y,5.75],[1,0,0],[[0,.42],[.4,.55]],'#6c5c48',{N:26,caps:{1:'#f2dc9c'}});A.disc([.53,y,5.75],[1,0,0],.4,'#fff2c4',{flat:1,lw:.6})}
- /* 双联机枪 */
- A.box(1.6,2.3,-.62,.62,3.25,3.8,K);for(const y of[-.36,.36]){A.turn([2.2,y,3.72],[1,0,0],[[0,.2],[.9,.2],[.92,.12],[2.3,.11],[2.32,.17],[2.7,.17]],'#443e46',{N:16,lw:.9})}A.box(1.7,2.15,.62,1.05,3.2,3.62,'#6c7a50');
+ if(A.pl(2))plF(A,A.pl(2),[[1.24,-1.3,3.42],[1.24,1.3,3.42],[1.0,1.27,3.98],[1.0,-1.27,3.98]],_v.n([.9,0,.42]));
+ A.fit('cu');A.fit('sub');
  /* 备胎、油桶、铲子、贴花 */
  A.box(-3.7,-2.9,1.66,2.2,2.0,3.1,'#a8402e');A.line([[-3.65,2.21,2.1],[-2.95,2.21,3.0]],A.LN,.8,.8);A.line([[-2.95,2.21,2.1],[-3.65,2.21,3.0]],A.LN,.8,.8);
  A.decal([-.55,1.67,2.6],[-.42,0,0],[0,0,-.3],q=>{q.fillStyle='rgba(70,44,30,.88)';q.beginPath();q.arc(-.55,-.35,.42,0,6.3);q.arc(.35,-.5,.42,0,6.3);q.fill();q.beginPath();q.ellipse(0,.25,.85,.62,0,0,6.3);q.fill();q.strokeStyle='rgba(70,44,30,.88)';q.lineWidth=.16;q.stroke(new Path2D('M.8 .45 C1.6 .9 1.9 .1 2.5 .4'))});
+ for(const i of[1,0])if(A.pl(3+i))plS(A,A.pl(3+i),i?-1.12:.02,i?-.06:1.08,1.42,2.72,1.66);
  A.tube([[-3.7,-1.2,4.95],[-4.0,-1.25,6.0],[-4.5,-1.35,6.9]],'#e8dcc4',.9);{const[x,y]=A.p([-4.5,-1.35,6.9]);const f=`M${x} ${y} L${x+17} ${y+3} L${x+2} ${y+9}Z`;A.sh(f,'#d8502e');g.strokeStyle=A.LN;g.lineWidth=1;g.stroke(new Path2D(f))}
  wheel(-2.55,1.75,2.9);arch(-2.55,1.6,2.95);wheel(2.65,1.75,2.9);arch(2.65,1.6,2.95);
+ A.fit('eng');
  A.dust(258,178,22,'#f0cc90',.75);A.dust(296,184,24,'#e4b878',.7);A.dust(40,196,12,'#f0cc90',.5);A.finish('rgba(60,24,10,.5)')},
 /* 霜牛：双管重战车。没赶上战争的展厅 */
-bison(A){const g=A.g,C='#6c7c94',D=dk(C,.2),L_1='#e8eef6';A.seed=53;A.cam({az:34,el:6.5,d:29,t:[.7,0,3.0],f:505,cx:166,cy:137});A.rim=[_v.n([-.3,.9,.3]),'rgba(190,226,255,.55)'];
+bison(A,o){const g=A.g,C=A.coat('#6c7c94'),D=dk(C,.2);A.seed=53;A.cam(A.M.c);A.rim=[_v.n([-.3,.9,.3]),'rgba(190,226,255,.55)'];
  A.sky(['#0e1830','#33507c','#a8c8dc']);for(let i=0;i<3;i++){const y=16+i*13;g.save();g.globalAlpha=.3;const q=g.createLinearGradient(0,y,0,y+46);q.addColorStop(0,'rgba(120,240,214,0)');q.addColorStop(.35,['#7af0d0','#8ad8ff','#b8a8ff'][i]);q.addColorStop(1,'rgba(120,200,255,0)');g.fillStyle=q;g.beginPath();g.moveTo(0,y+10);g.bezierCurveTo(80,y-18+i*6,150,y+30,220,y+4);g.bezierCurveTo(260,y-10,300,y+14,320,y);g.lineTo(320,y+44);g.bezierCurveTo(260,y+34,240,y+60,160,y+46);g.bezierCurveTo(90,y+34,60,y+56,0,y+44);g.closePath();g.fill();g.restore()}
  for(let i=0;i<34;i++){g.fillStyle='rgba(240,248,255,.8)';g.fillRect(A.rnd()*320,A.rnd()*56,A.rnd()<.2?1.6:.9,.9)}
  A.far('M0 92 L24 60 L46 76 L78 44 L108 74 L134 58 L168 84 L200 54 L232 78 L262 48 L296 74 L320 58 L320 130 L0 130Z','#4a6890',94);A.far('M78 44 L66 58 L76 62 L84 56 L92 62 L98 64Z M262 48 L250 60 L260 66 L268 58 L278 64 L284 65Z M200 54 L190 63 L200 66 L210 62Z M24 60 L16 71 L26 74 L34 68Z','#dcecf8',94);
@@ -1529,27 +1589,30 @@ bison(A){const g=A.g,C='#6c7c94',D=dk(C,.2),L_1='#e8eef6';A.seed=53;A.cam({az:34
  A.prism([[-6.3,2.8],[5.5,2.8],[5.9,3.1],[4.1,4.3],[-5.8,4.3],[-6.3,3.8]],-4.3,4.3,C);A.rivets([5.7,-4,3.24],[5.7,4,3.24],13,.95);A.rivets([-5.4,4.31,4.12],[3.9,4.31,4.12],14,.85);
  for(let i=0;i<4;i++){const x=-5.9+i*2.75;A.box(x,x+2.6,4.15,4.45,1.5,3.35,C);A.rivets([x+.3,4.46,3.12],[x+2.3,4.46,3.12],4,.95);A.rivets([x+.3,4.46,1.75],[x+2.3,4.46,1.75],4,.95)}
  A.decal([-1.75,4.47,2.42],[-.62,0,0],[0,0,-.62],q=>{q.font='bold 1px "Arial Black",sans-serif';q.textAlign='center';q.fillStyle='rgba(236,244,252,.88)';q.fillText('401',0,.36)});
+ for(let i=7;i>=0;i--)if(A.pl(i)){const x=3.68-(i>>1)*2.75-(i&1)*1.27;plS(A,A.pl(i),x,x+1.17,1.66,3.2,4.46)}
+ A.fit('eng');
  for(const y of[-2.4,2.4]){A.lamp(5.7,y*1.35,3.55,.42,6);A.box(5.55,5.95,y-.35,y+.35,1.75,2.35,'#39424e')}
  A.box(3.5,4.35,.75,2.5,4.0,4.6,D);A.face([[4.36,.95,4.2],[4.36,2.3,4.2],[4.36,2.3,4.45],[4.36,.95,4.45]],'#121620',{n:[1,0,0],flat:1,lw:.6});
  /* 炮塔：宽而厚，两侧有牛角一样的挂钩 */
  const b0=[[2.9,-2.2],[2.9,2.2],[1.5,3.4],[-3.4,3.4],[-4.5,2.4],[-4.5,-2.4],[-3.4,-3.4],[1.5,-3.4]],b1=[[1.9,-1.8],[1.9,1.8],[.7,2.6],[-3,2.6],[-3.9,1.9],[-3.9,-1.9],[-3,-2.6],[.7,-2.6]];
  A.turn([-.9,0,4.3],[0,0,1],[[0,3.1],[.2,3.1]],D,{N:36});A.loft(b0,4.5,b1,6.9,C,{topc:lt(C,.1)});A.rivets([1.25,3.22,4.9],[-3.1,3.3,4.9],9,.95);A.rivets([.55,2.68,6.66],[-2.8,2.72,6.66],9,.85);
- A.box(-3.3,-1.0,3.0,3.75,4.85,5.8,'#5c6474');A.line([[-2.15,3.76,4.87],[-2.15,3.76,5.78]],A.LN,.9);
+ if(A.pl(8))plF(A,A.pl(8),[[2.7,2.4,4.8],[1.75,3.2,4.8],[1.0,2.62,6.5],[1.95,1.88,6.5]],_v.n([.62,.72,.3]));
+ A.box(-2.5,-.9,3.0,3.75,4.85,5.6,'#5c6474');A.line([[-1.7,3.76,4.87],[-1.7,3.76,5.58]],A.LN,.9);
  for(const s of[-1,1])A.horn(t=>[1.35+Math.sin(t*2.3)*.8,s*(2.8+Math.sin(t*2.0)*2.0),5.45+t*t*3],11,'#efe4d0','#8a7a68');
- A.tube([[-3.4,-1.6,6.9],[-3.55,-1.65,9.0]],'#d8e0ea',1);
- A.turn([-1.9,-1,6.9],[0,0,1],[[0,1.05],[.6,1],[.78,.74]],C,{N:30});A.box(-.6,.4,.7,1.6,6.9,7.6,'#4a5464');A.disc([.41,1.15,7.25],[1,0,0],.27,'#9ce0f8',{flat:1,lw:.7});
+ A.tube([[-3.7,1.5,6.9],[-3.85,1.55,9.0]],'#d8e0ea',1);
+ A.turn([-1.9,-1,6.9],[0,0,1],[[0,1.05],[.6,1],[.78,.74]],C,{N:30});A.fit('sub');A.fit('se');A.fit('cu');
  /* 双联主炮 */
  A.prism([[1.75,4.75],[3.15,4.85],[2.95,6.2],[1.75,6.5]],-1.75,1.75,D);A.rivets([3.0,-1.55,6.05],[3.0,1.55,6.05],6,.95);A.rivets([3.16,-1.55,5.0],[3.16,1.55,5.0],6,.95);
- for(const y of[-.82,.82]){A.turn([2.95,y,5.5],[1,0,0],[[0,.66],[1.2,.6],[1.22,.45],[4.1,.41],[4.12,.66],[4.45,.66],[4.46,.73],[4.68,.73],[4.69,.66],[5.5,.66]],'#5c6a80',{N:28,cols:{3:'#343844',4:'#343844',5:'#50586a',6:'#50586a',7:'#50586a',8:'#343844'},caps:{9:'#464c5a'}});A.disc([8.47,y,5.5],[1,0,0],.36,'#0a0a12',{flat:1,lw:.6});}
+ A.fit('main');
  /* 霜和积雪 */
  const snow=(P,h)=>{const a=A.p(P[0]),b=A.p(P[1]),L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(3,Math.round(L/8)),at=(t,o)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t+o];let d=`M${at(0,-h*.4).join(' ')} Q${at(.25,-h*1.3).join(' ')} ${at(.5,-h).join(' ')} T${at(1,-h*.4).join(' ')} Q${at(1.02,h*.4).join(' ')} ${at(1-.3/n,h*.9).join(' ')}`;for(let i=n;i>0;i--){const m=(i-.5)/n,k=h*(1.1+A.rnd()*2);d+=` Q${at(m+.32/n,k).join(' ')} ${at(m,k).join(' ')} Q${at(m-.3/n,k).join(' ')} ${at((i-1)/n+.06/n,h*.5).join(' ')}`}d+='Z';g.strokeStyle=A.LN;g.lineWidth=2;g.stroke(new Path2D(d));A.sh(d,'#cfdff0');g.save();g.clip(new Path2D(d));g.translate(0,-h*.7);A.sh(d,'#ffffff');g.restore()};
  snow([[.7,2.6,6.9],[-3,2.6,6.9]],2.4);snow([[1.2,4.3,4.32],[-5.7,4.3,4.32]],2.2);snow([[4.1,-4.1,4.32],[4.1,-1.6,4.32]],2);snow([[4.36,.75,4.6],[4.36,2.5,4.6]],1.4);
- for(const y of[-.82,.82])for(let i=0;i<4;i++){const q=A.p([4.6+i*.8,y+.1,5.06]),l=2.5+A.rnd()*4;A.sh(`M${q[0]-1} ${q[1]} L${q[0]+1.2} ${q[1]} L${q[0]+.1} ${q[1]+l}Z`,'#e4f4ff')}
+ if(o.main)for(let i=0;i<3;i++){const q=A.p([3.5+i*.42,.92,5.5-.52]),l=2.5+A.rnd()*4;A.sh(`M${q[0]-1} ${q[1]} L${q[0]+1.2} ${q[1]} L${q[0]+.1} ${q[1]+l}Z`,'#e4f4ff')}
  A.decal([5.0,-.35,3.74],[0,.66,0],[.74,0,-.49],q=>{q.fillStyle='rgba(236,244,252,.9)';q.fill(new Path2D('M-1.35 -.75 C-1.2 -.2 -.85 -.1 -.5 -.15 L.5 -.15 C.85 -.1 1.2 -.2 1.35 -.75 C1.45 -.05 1.1 .3 .6 .3 L.35 .95 L-.35 .95 L-.6 .3 C-1.1 .3 -1.45 -.05 -1.35 -.75Z'));q.fillStyle='#4a5870';for(const x of[-.27,.27]){q.beginPath();q.arc(x,.18,.09,0,6.3);q.fill()}});
  for(let i=0;i<46;i++){g.fillStyle=`rgba(255,255,255,${.4+A.rnd()*.5})`;g.beginPath();g.arc(A.rnd()*320,A.rnd()*208,.5+A.rnd()*1.3,0,6.3);g.fill()}
  A.dust(292,184,18,'#e8f2fa',.75);A.dust(26,196,15,'#dcebf6',.7);A.finish('rgba(6,10,30,.58)')},
 /* 雪橇犬：前滑橇、后履带的突击车。雪原的清晨 */
-sled(A){const g=A.g,C='#dbe4ec',D='#a8b6c6',B_='#46557a',O='#e0603a';A.seed=71;A.wear=.6;A.cam({az:39,el:7.5,d:24,t:[.2,0,2.0],f:520,cx:158,cy:134});A.rim=[_v.n([-.2,.95,.2]),'rgba(255,214,190,.6)'];
+sled(A,o){const g=A.g,C=A.coat('#dbe4ec'),B_='#46557a',O='#e0603a';A.seed=71;A.wear=.6;A.cam(A.M.c);A.rim=[_v.n([-.2,.95,.2]),'rgba(255,214,190,.6)'];
  A.sky(['#4a6aa8','#e8a8b0','#ffe4c0']);A.glow(250,76,70,'rgba(255,240,206,.95)');g.fillStyle='#fff6dc';g.beginPath();g.arc(250,78,15,0,6.3);g.fill();
  A.far('M0 90 L36 64 L64 82 L96 58 L132 84 L170 70 L210 90 L252 74 L290 88 L320 76 L320 130 L0 130Z','#8aa0c8',96);A.far('M36 64 L28 71 L38 74 L46 71Z M96 58 L86 67 L96 70 L108 67Z M252 74 L242 80 L252 83 L264 79Z','#f4f8ff',96);
  const pine=(x,y,s,c)=>{for(let i=0;i<4;i++){const w=s*(.28+i*.14),t=y-s*1.5+i*s*.34;A.sh(`M${x} ${t} L${x+w} ${t+s*.48} L${x-w} ${t+s*.48}Z`,c);A.sh(`M${x} ${t} L${x-w} ${t+s*.48} L${x-w*.3} ${t+s*.3}Z`,'rgba(248,252,255,.85)')}};for(const[x,s]of[[14,30],[34,22],[52,27],[286,30],[306,38],[268,20]])pine(x,A.hz+8,s,'#4c6888');
@@ -1560,31 +1623,114 @@ sled(A){const g=A.g,C='#dbe4ec',D='#a8b6c6',B_='#46557a',O='#e0603a';A.seed=71;A
  ski(-2.5,-1.6);A.track(tr,-3,-1.6,{pad:.5});
  A.prism([[-4.6,.95],[-3.8,.75],[2.6,.75],[4.5,1.25],[4.9,1.75],[3.9,2.2],[-4.7,2.2]],-1.6,1.6,B_);
  A.track(tr,1.6,3,{pad:.5,wheels:wh});
+ for(let i=3;i>=0;i--)if(A.pl(i))plS(A,A.pl(i),-.85-i*1.2,.27-i*1.2,1.12,2.06,3.02);
  /* 车身：深蓝和白两色，像哈士奇的脸 */
  A.prism([[-4.9,2.0],[1.0,2.0],[1.3,2.2],[.9,2.75],[-4.5,2.75],[-4.9,2.5]],-3.1,3.1,C);A.rivets([-4.6,3.11,2.6],[.8,3.11,2.6],9,.8);
  A.loft([[4.85,-.9],[4.85,.9],[1.2,1.75],[-4.6,1.75],[-4.6,-1.75],[1.2,-1.75]],2.0,[[2.2,-.95],[2.2,.95],[1.0,1.5],[-4.4,1.5],[-4.4,-1.5],[1.0,-1.5]],3.35,C,{fin:{0:null}});
+ if(A.pl(4))plF(A,A.pl(4),[[4.1,1.04,2.14],[1.75,1.62,2.14],[1.5,1.36,3.1],[2.45,1.04,3.1]],_v.n([.2,.93,.3]));
  A.face([[4.75,-.85,2.05],[4.75,.85,2.05],[2.22,.93,3.34],[2.22,-.93,3.34]],B_,{n:_v.n([.46,0,.89])});A.face([[4.78,-.26,2.06],[4.78,.26,2.06],[2.24,.16,3.35],[2.24,-.16,3.35]],'#f4f8fb',{n:_v.n([.46,0,.89]),w:0});
  for(const y of[-1,1]){const q=y*.62;A.lamp(4.25,y*.92,2.62,.3,5)}
  A.face([[4.88,-.34,1.82],[4.88,.34,1.82],[4.86,.22,2.12],[4.86,-.22,2.12]],'#241c26',{n:[1,0,0],flat:1,lw:.8});
  A.face([[1.1,1.72,2.3],[-4.5,1.77,2.3],[-4.5,1.68,2.62],[1.05,1.62,2.62]],O,{n:_v.n([0,.98,.2]),w:.5,lw:.8});
  /* 导弹架在后，先画 */
  A.box(-4.4,-2.0,-1.45,1.45,3.3,4.55,B_);A.rivets([-4.2,1.46,4.35],[-2.2,1.46,4.35],5,.8);A.rivets([-4.2,1.46,3.5],[-2.2,1.46,3.5],5,.8);
+ A.fit('se');
  /* 驾驶舱 */
  const c0=[[2.3,-1.3],[2.3,1.3],[-1.9,1.45],[-1.9,-1.45]],c1=[[1.0,-1.0],[1.0,1.0],[-1.75,1.18],[-1.75,-1.18]];
  A.loft(c0,3.2,c1,4.95,C,{topc:'#f6fafd'});
  A.face([[2.2,-1.1,3.42],[2.2,1.1,3.42],[1.18,.88,4.74],[1.18,-.88,4.74]],'#7cc0d8',{n:_v.n([.8,0,.6]),w:0,in:()=>{g.fillStyle='rgba(255,255,255,.55)';g.fill(A.path([A.p([2.1,.3,3.5]),A.p([1.2,-.2,4.72]),A.p([1.2,.18,4.72]),A.p([2.1,.8,3.5])]))}});A.line([[2.22,0,3.42],[1.18,0,4.76]],A.LN,1.4);
  A.face([[1.75,1.36,3.5],[-1.35,1.45,3.5],[-1.3,1.24,4.68],[.88,1.1,4.68]],'#5ca4c0',{n:_v.n([0,.97,.22]),w:0,in:()=>{g.fillStyle='rgba(255,255,255,.35)';g.fill(A.path([A.p([-.1,1.4,3.5]),A.p([.35,1.2,4.68]),A.p([.6,1.2,4.68]),A.p([.3,1.4,3.5])]))}});A.line([[-.25,1.42,3.5],[-.25,1.21,4.68]],A.LN,1.4);
- for(const y of[-1.02,-.34,.34,1.02]){A.turn([-4.4,y,4.95],[1,0,.12],[[0,.31],[.7,.31],[.71,.335],[.95,.335],[.96,.31],[2.2,.31],[2.6,.25],[3.2,.03]],'#f0ece4',{N:20,lw:.9,cols:{1:B_,2:B_,3:B_,5:O,6:O}})}
  /* 耳朵：两片带厚度的三角 */
  for(const s of[-1,1]){const a=[.95,s*.3,4.95],b=[.95,s*1.02,4.92],b2=[-.1,s*1.1,4.95],t=[.35,s*.98,6.35];A.face([b2,a,t],dk(B_,.25),{both:1,n:[-1,0,0]});if(s>0)A.face([b,b2,t],B_,{both:1,n:_v.n([0,1,.2])});A.face([a,b,t],lt(B_,.12),{both:1,n:_v.n([.9,0,.35])});A.face([[.95,s*.45,5.02],[.95,s*.88,5.0],[.5,s*.88,5.95]],'#f2b8a4',{both:1,n:[1,0,0],w:0,lw:.6})}
- /* 双联机枪 */
- A.box(1.75,2.6,-.72,.72,3.2,3.62,'#3c4250');for(const y of[-.42,.42])A.turn([2.4,y,3.5],[1,0,0],[[0,.21],[1.0,.21],[1.02,.13],[2.7,.12],[2.72,.19],[3.2,.19]],'#434a5a',{N:16,lw:.9});
+ /* 车顶的炮座：没有主炮时只是一个圆盖 */
+ A.fit('cu');A.turn([-.55,0,4.95],[0,0,1],[[0,.72],[.12,.72]],B_,{N:28});if(o.main){A.box(-1.05,-.1,-.5,.5,5.05,5.85,B_);A.rivets([-.9,.51,5.7],[-.25,.51,5.7],3,.8);A.fit('main')}
+ A.fit('sub');
  A.decal([-3.4,3.12,2.38],[-.3,0,0],[0,0,-.24],q=>{q.fillStyle='#4c5a70';q.beginPath();q.ellipse(0,.35,.6,.5,0,0,6.3);q.fill();for(const[x,y]of[[-.75,-.2],[-.28,-.6],[.28,-.6],[.75,-.2]]){q.beginPath();q.ellipse(x,y,.2,.3,0,0,6.3);q.fill()}});
+ A.fit('eng');
  A.decal([-1.5,3.12,2.38],[-.46,0,0],[0,0,-.4],q=>{q.font='bold 1px "Arial Black",sans-serif';q.textAlign='center';q.fillStyle='#4c5a70';q.fillText('17',0,.36)});
  A.tube([[-4.3,1.3,4.55],[-4.5,1.35,6.7]],'#e8eef4',1);{const[x,y]=A.p([-4.5,1.35,6.7]);A.glow(x,y,9,'rgba(255,110,80,.8)');g.fillStyle='#ff7a5a';g.beginPath();g.arc(x,y,1.8,0,6.3);g.fill();g.strokeStyle=A.LN;g.lineWidth=.9;g.stroke()}
  ski(1.6,2.5);
  A.dust(272,180,20,'#ffffff',.85);A.dust(302,188,20,'#eef4fc',.85);A.dust(96,200,13,'#ffffff',.8);A.finish('rgba(30,30,80,.42)')}
 };
+/* ===================== 零件造型：装备箱里的图标和装在车上的样子，用同一套画法 ===================== */
+/* 每个函数画一件零件：o.at 安装点，o.k 大小，o.col 车身颜色；零件朝 +x */
+const PD={},SM_='#3c363e',SB_='#5a545c',ax=(o,x,y,z)=>[o.at[0]+x*o.k,o.at[1]+y*o.k,o.at[2]+z*o.k];
+const tn2=(A,o,p,a,L,col,q)=>A.turn(ax(o,...p),a,L.map(([x,r])=>[x*o.k,r*o.k]),col,q),bx2=(A,o,x0,x1,y0,y1,z0,z1,c,q)=>{const a=ax(o,x0,y0,z0),b=ax(o,x1,y1,z1);A.box(a[0],b[0],a[1],b[1],a[2],b[2],c,q)};
+const X1=[1,0,0];
+/* 单管炮。S：L 长 r 半径 bk 炮口制退器(0 圆环 1 单室 2 双室 3 巨型) ev 抽烟筒 bands [[位置比例,宽,颜色]] */
+function gunPart(A,o,S){const{L,r}=S,c=S.col||o.col,P=[],C=[],add=(x,q,cc)=>{P.push([x,q]);C.push(cc||null)};add(0,r*1.75);add(.75,r*1.65);add(.77,r*1.12);const ev=[];if(S.ev)ev.push([S.ev*L,.85,'ev']);for(const b of S.bands||[])ev.push([b[0]*L,b[1],b[2]]);ev.sort((a,b)=>a[0]-b[0]);
+ for(const[x,w,k]of ev){const q=k==='ev'?r*1.5:r*1.24,cc=k==='ev'?dk(c,.08):k;add(x,r*1.06);add(x+.02,q,cc);add(x+w,q,cc);add(x+w+.02,r*1.04)}
+ const bk=S.bk||0,m=S.mc||SM_,W=[.32,.75,1.15,1.35][bk];add(L-W,r);if(bk===0){add(L-W+.01,r*1.35,m);add(L,r*1.35)}else if(bk===1){add(L-W+.01,r*1.5,m);add(L,r*1.5)}else{const h=W/2-.08;add(L-W+.01,r*1.55,m);add(L-W+h,r*1.55,m);add(L-W+h+.01,r*1.15,SB_);add(L-W+h+.15,r*1.15,SB_);add(L-W+h+.16,r*(bk===3?1.8:1.55),m);add(L,r*(bk===3?1.8:1.55))}
+ const cols={};C.forEach((q,i)=>{if(q)cols[i]=q});tn2(A,o,[0,0,0],X1,P,c,{N:28,cols,caps:{[P.length-1]:'#4c464e'}});A.disc(ax(o,L+.02,0,0),X1,r*.82*o.k,'#0e0a10',{flat:1,lw:.6})}
+const G1=(L,r,q)=>(A,o)=>gunPart(A,o,Object.assign({L,r},q||{}));
+Object.assign(PD,{
+ c37:G1(3.1,.2),c57:G1(3.5,.235,{bk:1}),c75:G1(3.9,.27,{bk:2}),c90:G1(4.15,.31,{bk:2,ev:.42}),c120:G1(4.6,.39,{bk:1,ev:.45,bands:[[.72,.3,'#8a8478']]}),
+ c75h(A,o){gunPart(A,o,{L:5.2,r:.24,bk:2,col:'#7a8a94',bands:[[.3,.3,'#4a9ad8'],[.46,.3,'#4a9ad8'],[.62,.3,'#4a9ad8']]});const[x,y]=A.p(ax(o,4.0,0,-.26)),d=`M${x} ${y} C${x+5} ${y+7} ${x+12} ${y+3} ${x+19} ${y+11} C${x+13} ${y+10} ${x+9} ${y+15} ${x+3} ${y+13}Z`;A.sh(d,'#5cb0e8');A.g.strokeStyle=A.LN;A.g.lineWidth=1;A.g.stroke(new Path2D(d))},
+ c105(A,o){gunPart(A,o,{L:4.4,r:.35,bk:3,ev:.36,col:'#5c5a64',bands:[[.62,.16,'#ffd23a'],[.68,.16,'#ffd23a']]});for(const s of[.5,-.1]){const q=ax(o,1.9+s,.52,.16);A.decal(q,[-.34,0,0],[0,0,-.34],g=>{g.fillStyle='#ffd23a';g.fill(new Path2D('M.2 -1 L-.55 .15 L-.05 .15 L-.25 1 L.55 -.2 L.05 -.2Z'))})}},
+ c128(A,o){gunPart(A,o,{L:4.95,r:.42,bk:2,ev:.4,col:'#c8dcea',mc:'#7c98b4',bands:[[.66,.22,'#7ac8f0'],[.74,.22,'#7ac8f0']]});for(let i=0;i<5;i++){const q=A.p(ax(o,1.4+i*.62,.1,-.44)),l=2.4+(i*37%5)*.8;A.sh(`M${q[0]-1.1} ${q[1]} L${q[0]+1.2} ${q[1]} L${q[0]+.1} ${q[1]+l}Z`,'#e8f6ff')}},
+ c155(A,o){gunPart(A,o,{L:5.3,r:.49,bk:3,ev:.34,col:'#3e4660',mc:'#2a2e40',bands:[[.56,.16,'#7af0d0'],[.63,.16,'#8ad8ff'],[.7,.16,'#c0a8ff']]});for(const[t,c]of[[.6,'rgba(122,240,208,.55)'],[.68,'rgba(170,160,255,.5)']]){const q=A.p(ax(o,5.3*t,.3,.2));A.glow(q[0],q[1],17,c)}const q=A.p(ax(o,5.35,0,0));A.glow(q[0],q[1],15,'rgba(150,230,255,.7)')},
+ zero(A,o){gunPart(A,o,{L:4.2,r:.28,bk:1,col:'#ded8c8',mc:'#6c6870',bands:[[.5,.12,'#c8402c'],[.6,.12,'#c8402c'],[.7,.12,'#c8402c']]});bx2(A,o,.5,1.7,-.2,.2,.44,.86,'#4c4a54');A.disc(ax(o,1.71,0,.65),X1,.15*o.k,'#ff5a3a',{flat:1,lw:.6});const q=A.p(ax(o,1.73,0,.65));A.glow(q[0],q[1],9,'rgba(255,90,58,.9)');A.tube([ax(o,.9,.34,.2),ax(o,3.6,.34,.1)],'#b8b0a0',1)}});
+/* 连射炮：三根管 */
+const G3=(L,r)=>(A,o)=>{const q=r*1.35;tn2(A,o,[0,0,0],X1,[[0,r*3.4],[.8,r*3.2],[.82,r*2.5]],o.col,{N:28});const plate=x=>tn2(A,o,[x,0,0],X1,[[0,r*2.75],[.14,r*2.75]],SB_,{N:28,lw:.9});for(const[y,z]of[[-q,-q*.7],[0,q*1.05]])tn2(A,o,[.8,y,z],X1,[[0,r],[L-.8,r*.95]],SM_,{N:18,lw:.9});tn2(A,o,[.8,q,-q*.7],X1,[[0,r],[L-.8,r*.95]],'#4a444c',{N:18,lw:.9});plate(L*.52);for(const[y,z]of[[-q,-q*.7],[0,q*1.05],[q,-q*.7]])tn2(A,o,[L*.52+.14,y,z],X1,[[0,r],[L*.48-.55,r*.95]],y>0?'#4a444c':SM_,{N:18,lw:.9});plate(L-.42);for(const[y,z]of[[-q,-q*.7],[0,q*1.05],[q,-q*.7]]){tn2(A,o,[L-.28,y,z],X1,[[0,r*1.1],[.28,r*1.1]],'#2e2a32',{N:18,lw:.9,caps:{1:'#4c464e'}});A.disc(ax(o,L+.01,y,z),X1,r*.66*o.k,'#0e0a10',{flat:1,lw:.5})}};
+PD.r57=G3(3.1,.14);PD.r75=G3(3.5,.17);PD.r120=G3(3.9,.215);
+/* 臼炮：短、粗、向上仰 */
+const GM=(L,r,q)=>(A,o)=>{const a=_v.n([1,0,.6]);bx2(A,o,-.1,.7,-r*1.25,r*1.25,-r*.95,r*.3,SB_);tn2(A,o,[.1,0,0],a,[[0,r*1.25],[.35,r*1.3],[.36,r*1.02],[L*.5,r*1.02],[L*.5+.01,r*1.16],[L*.5+.24,r*1.16],[L*.5+.25,r*1.04],[L-.4,r*1.08],[L-.39,r*1.36],[L,r*1.36]],(q&&q.col)||o.col,{N:32,cols:Object.assign({4:SB_,5:SB_,7:SM_,8:SM_},q&&q.cols||{}),caps:{9:'#4c464e'}});const e=_v.add(ax(o,.1,0,0),a,(L+.02)*o.k);A.disc(e,a,r*1.02*o.k,'#0e0a10',{flat:1,lw:.8});A.disc(_v.add(e,a,.005),a,r*.6*o.k,'#241c26',{flat:1,lw:0})};
+PD.m75=GM(1.9,.42);PD.m120=GM(2.25,.5,{cols:{5:'#b8863c'}});PD.m155=GM(2.6,.6,{col:'#5a5662',cols:{4:'#c8502c',5:'#c8502c'}});
+/* ---------- 副炮：装在炮塔顶的转枪座上 ---------- */
+const pin=(A,o)=>{if(!o.icon)tn2(A,o,[0,0,-.42],[0,0,1],[[0,.42],[.1,.42],[.12,.16],[.42,.16]],SB_,{N:20,lw:.9})};
+const jkt=(A,o,y,z,L,r)=>{tn2(A,o,[.35,y,z],X1,[[0,r*1.5],[L*.62,r*1.5],[L*.62+.01,r*.8],[L-.24,r*.75],[L-.23,r*1.25],[L,r*1.25]],SM_,{N:18,lw:.9,caps:{5:'#4c464e'}});for(let i=0;i<6;i++)A.disc(ax(o,.62+i*L*.09,y+r*1.52,z),[0,1,0],r*.42*o.k,'#141018',{flat:1,lw:0})};
+Object.assign(PD,{
+ mg(A,o){pin(A,o);bx2(A,o,-.75,.4,-.17,.17,-.02,.36,'#5c5a62');bx2(A,o,-.35,.15,.17,.62,-.22,.28,'#6c7a50');A.rivets(ax(o,-.28,.63,.15),ax(o,.08,.63,.15),2,.7);jkt(A,o,0,.2,2.5,.1);A.tube([ax(o,-.75,0,.3),ax(o,-1.05,0,.12)],'#6c4a34',1.6)},
+ mg2(A,o){pin(A,o);bx2(A,o,-.75,.45,-.36,.36,-.02,.38,'#5c5a62');bx2(A,o,-.4,.2,.36,.86,-.24,.3,'#6c7a50');A.rivets(ax(o,-.32,.87,.17),ax(o,.12,.87,.17),2,.7);jkt(A,o,-.21,.2,2.6,.105);jkt(A,o,.21,.2,2.6,.105)},
+ gat(A,o){pin(A,o);gatl(A,o,.27,2.4,.068,'#6c6a72',6);bx2(A,o,-.6,.1,.3,.85,-.3,.3,'#7a6a44')},
+ gat2(A,o){pin(A,o);tn2(A,o,[-.35,.62,-.12],[0,1,0],[[-.1,.48],[.4,.48]],'#7a6a44',{N:26,lw:1});A.disc(ax(o,-.35,1.03,-.12),[0,1,0],.2*o.k,'#b89a54',{lw:.7});gatl(A,o,.37,2.9,.094,'#4c4a56',6);for(let i=0;i<5;i++)bx2(A,o,-.1+i*.13,-.01+i*.13,.4,.62,.24-i*.03,.34-i*.03,'#d8b04c',{lw:.5,w:0})},
+ flame(A,o){pin(A,o);for(const y of[-.26,.26])tn2(A,o,[-.75,y,-.2],[0,0,1],[[0,.15],[.06,.24],[.78,.24],[.9,.12]],'#c8402c',{N:20,lw:.9});tn2(A,o,[-.3,0,.18],X1,[[0,.2],[.5,.2],[.52,.12],[1.9,.12],[1.92,.2],[2.45,.27]],'#6c6a72',{N:20,lw:.9,cols:{3:'#b8863c',4:'#b8863c'},caps:{5:'#2a2028'}});const e=ax(o,2.3,0,.18),[x,y]=A.p(e);A.glow(x,y,17,'rgba(255,150,50,.75)');const f=(k,c)=>A.sh(`M${x+3*k} ${y-3.4*k} C${x-6*k} ${y-6*k} ${x-10*k} ${y-2*k} ${x-19*k} ${y-6*k} C${x-15*k} ${y} ${x-17*k} ${y+2*k} ${x-21*k} ${y+4*k} C${x-11*k} ${y+6*k} ${x-6*k} ${y+6*k} ${x+2*k} ${y+3.4*k}Z`,c);f(.95,'#e8602c');f(.66,'#ffb43a');f(.36,'#fff2b0');A.tube([ax(o,-.6,.26,.55),ax(o,-.1,.3,.6),ax(o,.1,.1,.35)],'#3a363e',1.3)},
+ arc(A,o){pin(A,o);bx2(A,o,-.7,.2,-.3,.3,-.1,.45,'#4c5a68');const L=[[0,.17]],cols={};let x=.0;for(let i=0;i<6;i++){L.push([x+.02,.27],[x+.16,.27],[x+.18,.15],[x+.32,.15]);cols[L.length-4]='#d08a3c';cols[L.length-5]='#d08a3c';x+=.32}tn2(A,o,[.2,0,.18],X1,L,'#6c5a4c',{N:20,lw:.7,cols});tn2(A,o,[2.14,0,.18],X1,[[0,.1],[.08,.28],[.28,.34],[.48,.28],[.56,.08]],'#b8d8e8',{N:20,lw:.9});const[a,b]=A.p(ax(o,2.5,0,.18));A.glow(a,b,20,'rgba(110,210,255,.75)');const g=A.g;for(let k=0;k<5;k++){const t=k*1.3+.5;g.strokeStyle=k%2?'#eaffff':'#7adfff';g.lineWidth=1.1;g.beginPath();let u=a+Math.cos(t)*4,v=b+Math.sin(t)*4;g.moveTo(u,v);for(let i=1;i<4;i++){u+=Math.cos(t+(i&1?.7:-.7))*4.2;v+=Math.sin(t+(i&1?.7:-.7))*4.2;g.lineTo(u,v)}g.stroke()}},
+ beam(A,o){pin(A,o);A.prism([[-.9,0],[.7,-.08],[1.5,.04],[1.5,.34],[.6,.56],[-.9,.5]].map(([x,z])=>[o.at[0]+x*o.k,o.at[2]+z*o.k]),o.at[1]-.32*o.k,o.at[1]+.32*o.k,'#e4e8ee',{w:.3});A.face([ax(o,-.6,.325,.14),ax(o,.6,.325,.1),ax(o,.6,.325,.24),ax(o,-.6,.325,.3)],'#3a9ad8',{n:[0,1,0],w:0,lw:.6});tn2(A,o,[1.5,0,.19],X1,[[0,.16],[.5,.13],[.52,.25],[.8,.29]],'#5c6a7c',{N:22,lw:.9,caps:{3:'#1c2a3c'}});A.disc(ax(o,2.32,0,.19),X1,.2*o.k,'#a8f4ff',{flat:1,lw:.6});const[x,y]=A.p(ax(o,2.36,0,.19));A.glow(x,y,17,'rgba(120,230,255,.95)');A.tube([ax(o,-.7,.2,.55),ax(o,-.3,.24,.78),ax(o,.3,.16,.52)],'#3a9ad8',1.3)}});
+/* 多管旋转机炮 */
+function gatl(A,o,R_,L,r,c,n){bx2(A,o,-.85,.05,-R_*.9,R_*.9,-.14,.5,'#5a5862');tn2(A,o,[0,0,.18],X1,[[0,R_*1.32],[.5,R_*1.32],[.52,R_*.6]],c,{N:26});const P=Array.from({length:n},(_,i)=>{const a=i/n*6.283+.5;return[Math.cos(a)*R_*.68,Math.sin(a)*R_*.68]}).sort((a,b)=>a[0]*.8-b[0]*.8+(a[1]-b[1])*.1);for(const[y,z]of P)tn2(A,o,[.5,y,.18+z],X1,[[0,r],[L-.5,r]],y>0?'#4c464e':SM_,{N:14,lw:.7});tn2(A,o,[L*.55,0,.18],X1,[[0,R_*1.12],[.12,R_*1.12]],SB_,{N:26,lw:.8});for(const[y,z]of P)tn2(A,o,[L*.55+.12,y,.18+z],X1,[[0,r],[L*.45-.3,r]],y>0?'#4c464e':SM_,{N:14,lw:.7});tn2(A,o,[L-.2,0,.18],X1,[[0,R_*1.14],[.16,R_*1.14]],SB_,{N:26,lw:.9});for(const[y,z]of P)A.disc(ax(o,L-.03,y,.18+z),X1,r*1.05*o.k,'#0e0a10',{flat:1,lw:.4})}
+/* ---------- 引擎、火控、涂层：第一步只做图标 ---------- */
+const engD=(n,c,q)=>(A,o)=>{q=q||{};const L=.5+n*.34;bx2(A,o,-L,L,-.75,.75,0,.85,c);A.rivets(ax(o,-L+.2,.76,.14),ax(o,L-.2,.76,.14),n+2,.9);for(let i=0;i<n;i++){const x=-L+.42+i*(2*L-.84)/Math.max(1,n-1);for(const s of[-1,1])tn2(A,o,[x,s*.34,.8],_v.n([0,s*.6,1]),[[0,.24],[.5,.24],[.52,.29],[.68,.29]],q.cy||'#8c8a92',{N:18,lw:.8})}bx2(A,o,-L*.8,L*.8,-.2,.2,1.0,1.35,q.top||'#b8402c');tn2(A,o,[L,0,.45],X1,[[0,.2],[.14,.2],[.15,.52],[.24,.52]],SB_,{N:24,lw:.9});for(let i=0;i<4;i++)A.line([ax(o,L+.25,0,.45),ax(o,L+.25,Math.cos(i*1.57+.4)*.46,.45+Math.sin(i*1.57+.4)*.46)],'#d8d0c4',1.6);if(q.turbo){tn2(A,o,[L*.1,.8,.5],[0,1,0],[[0,.5],[.36,.56],[.5,.4]],'#a8b0b8',{N:28});A.disc(ax(o,L*.1,1.31,.5),[0,1,0],.24*o.k,'#17141c',{flat:1,lw:.8})}};
+Object.assign(PD,{v8:engD(4,'#6c7a5c'),v12:engD(6,'#5c7a8c'),v16:engD(8,'#8c5a48',{top:'#d8a83c'}),turbo:engD(5,'#5a5c68',{turbo:1,top:'#4a9ad8'}),ghost:engD(5,'#3a3448',{cy:'#5a5270',top:'#8a6ad8'}),
+ gas(A,o){tn2(A,o,[-1.9,0,.8],X1,[[0,.5],[.4,.62],[.42,.8],[1.4,.8],[1.42,.66],[2.5,.62],[2.52,.82],[3.5,.92],[3.6,.86]],'#8a94a0',{N:34,cols:{2:'#c87a3c',5:'#5c6470',6:'#5c6470'},caps:{8:'#2a2a34'}});for(let i=0;i<12;i++){const a=i/12*6.283;A.line([ax(o,1.72,Math.cos(a)*.16,.8+Math.sin(a)*.16),ax(o,1.72,Math.cos(a+.25)*.74,.8+Math.sin(a+.25)*.74)],'#c8d0d8',1.8)}A.disc(ax(o,1.74,0,.8),X1,.2*o.k,'#e8b04c',{lw:.8});bx2(A,o,-1.2,-.2,-.5,.5,-.1,.1,SB_)},
+ fusion(A,o){tn2(A,o,[0,0,0],[0,0,1],[[0,1.0],[.25,1.0],[.27,.75],[.5,.75]],'#4c5a70',{N:34});const c=ax(o,0,0,1.15),[x,y]=A.p(c);A.glow(x,y,46,'rgba(110,240,255,.8)');tn2(A,o,[0,0,.55],[0,0,1],[[0,.2],[.12,.46],[.36,.62],[.6,.66],[.84,.62],[1.08,.46],[1.2,.2]],'#9cf4ff',{N:30,lw:.8});for(const s of[-1,1])tn2(A,o,[0,s*.92,.4],[0,0,1],[[0,.13],[1.5,.13]],'#c8d0dc',{N:16,lw:.9});tn2(A,o,[0,0,1.9],[0,0,1],[[0,.75],[.22,.75],[.24,.4],[.36,.4]],'#4c5a70',{N:34});A.glow(x,y,20,'rgba(255,255,255,.8)')}});
+const cuD=k=>(A,o)=>{bx2(A,o,-.9,.7,-.8,.8,0,.75,['#6c6a72','#6c7a50','#5c6a7c','#4c5a70','#5a4c78'][k]);A.rivets(ax(o,.71,-.65,.12),ax(o,.71,.65,.12),4,.9);for(const y of k?[-.36,.36]:[0]){tn2(A,o,[.7,y,.42],X1,[[0,.2],[.4,.2],[.42,.27],[.62,.27]],SM_,{N:22,lw:.9});A.disc(ax(o,1.34,y,.42),X1,.2*o.k,['#9ce0e8','#9ce0e8','#ffd27a','#7af0c0','#d8a8ff'][k],{flat:1,lw:.7})}if(k>1)A.tube([ax(o,-.6,-.5,.75),ax(o,-.7,-.55,2.2)],'#d8d0c0',1.4);if(k===2||k===3)tn2(A,o,[-.2,.1,.75],[0,0,1],[[0,.16],[.3,.16],[.32,.55],[.42,.6],[.6,.34],[.68,.08]],'#c8ccd4',{N:26,lw:.9});if(k===4){const c=ax(o,-.1,0,1.5),[x,y]=A.p(c);A.glow(x,y,30,'rgba(200,150,255,.8)');tn2(A,o,[-.1,0,.8],[0,0,1],[[0,.1],[.2,.4],[.55,.56],[.95,.56],[1.3,.4],[1.45,.1]],'#e8dcf8',{N:28,lw:.9});A.disc(ax(o,.46,.1,1.52),_v.n([1,.25,0]),.26*o.k,'#8a4ad8',{flat:1,lw:.8});A.disc(ax(o,.5,.11,1.52),_v.n([1,.25,0]),.12*o.k,'#1c1028',{flat:1,lw:0})}};
+['cu1','cu2','cu3','cu4','cu5'].forEach((id,k)=>PD[id]=cuD(k));
+const canD=(c,l)=>(A,o)=>{tn2(A,o,[0,0,0],[0,0,1],[[0,.8],[.08,.84],[1.5,.84],[1.58,.8]],'#b8b4b0',{N:36,cols:{1:l},topc:c});A.disc(ax(o,0,0,1.6),[0,0,1],.7*o.k,c,{lw:.8});const g=A.g;for(const[t,h]of[[.2,.7],[.75,1.05],[1.25,.5]]){const a=A.p(ax(o,Math.cos(t)*.85,Math.sin(t)*.85,1.56)),b=A.p(ax(o,Math.cos(t)*.86,Math.sin(t)*.86,1.56-h));g.lineCap='round';g.strokeStyle=A.LN;g.lineWidth=5.4;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();g.strokeStyle=c;g.lineWidth=3.4;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}A.tube([ax(o,0,-.84,1.4),ax(o,.3,-.5,2.3),ax(o,.3,.5,2.3),ax(o,0,.84,1.4)],'#8c8890',1.4)};
+PD.ct_acid=canD('#9cd84a','#5c7a3c');PD.ct_mirror=canD('#e8f4fc','#7c98b0');PD.ct_hush=canD('#8a78b8','#4c4468');
+/* ---------- 特装：底座中心在 at，朝 +x ---------- */
+const up_=(A,o,p,u)=>u*o.k*A.f/A.p(ax(o,...p))[2];
+Object.assign(PD,{
+ rocket(A,o){const c=o.bc||'#74704c';bx2(A,o,-.95,.9,-1.45,1.45,0,1.9,c);A.rivets(ax(o,.91,-1.25,1.75),ax(o,.91,1.25,1.75),5,.8);A.rivets(ax(o,-.8,1.46,1.7),ax(o,.7,1.46,1.7),4,.8);A.rivets(ax(o,-.8,1.46,.2),ax(o,.7,1.46,.2),4,.8);for(const z of[.5,1.35])for(const y of[-.92,0,.92]){A.disc(ax(o,.92,y,z),X1,.38*o.k,'#2a2026',{lw:.8,flat:1});tn2(A,o,[.85,y,z],X1,[[0,.29],[.35,.27],[.75,.03]],'#d8502e',{N:18,lw:.8})}},
+ missile(A,o){bx2(A,o,-1.1,.9,-1.35,1.35,0,.42,'#4c5468');A.rivets(ax(o,-.95,1.36,.21),ax(o,.75,1.36,.21),5,.8);for(const x of[-.75,.5])bx2(A,o,x,x+.22,-1.35,1.35,.42,.62,'#3a3e4c');for(const y of[-1.02,-.34,.34,1.02])tn2(A,o,[-1.2,y,.9],[1,0,.1],[[0,.31],[.55,.31],[.56,.335],[.78,.335],[.79,.31],[1.9,.31],[2.25,.25],[2.8,.03]],'#f0ece4',{N:20,lw:.9,cols:{1:'#3c4a6c',2:'#3c4a6c',3:'#3c4a6c',5:'#e0603a',6:'#e0603a'}})},
+ missile2(A,o){bx2(A,o,-.7,.6,-.7,.7,0,.35,SB_);const R_=1.24,z=1.3;tn2(A,o,[-1.05,0,z],X1,[[0,R_*.9],[.15,R_],[.55,R_],[.56,R_*1.05],[.8,R_*1.05],[.81,R_],[1.9,R_]],'#3c3a44',{N:6,cols:{2:'#e0a830',3:'#e0a830',4:'#e0a830'},caps:{6:'#d8a030'}});const u=.44;for(let q=-2;q<=2;q++)for(let r=-2;r<=2;r++){if(Math.abs(q+r)>2)continue;const y=u*(q+r/2)*1.02,h=u*r*.9;A.disc(ax(o,.87,y,z+h),X1,.19*o.k,'#1c161c',{flat:1,lw:.6,N:14});tn2(A,o,[.82,y,z+h],X1,[[0,.135],[.14,.12],[.3,.02]],(q+r)&1?'#e0603a':'#f0ece4',{N:10,lw:.5})}},
+ rail(A,o){railg(A,o,0,1.25,3.3,'#4c5a70','#7adfff','rgba(110,210,255,.8)');},
+ rail2(A,o){bx2(A,o,-.7,.5,-.9,.9,0,.5,SB_);railg(A,o,-.72,1.35,3.7,'#4a4468','#c0a8ff','rgba(180,140,255,.8)',1);railg(A,o,.72,1.35,3.7,'#4a4468','#c0a8ff','rgba(180,140,255,.8)',1)},
+ mailgun(A,o){const c='#c8382c';bx2(A,o,-.5,.5,-.4,.4,0,.4,SB_);bx2(A,o,-1.05,.9,-.82,.82,.35,1.3,c);tn2(A,o,[-1.05,0,1.3],X1,[[0,.82],[1.95,.82]],c,{N:30,caps:{1:'#d84a3a'}});bx2(A,o,.9,.92,-.8,.8,.37,1.3,'#d84a3a',{lw:0});tn2(A,o,[.9,0,1.15],X1,[[0,.56],[.7,.52],[.72,.62],[1.05,.62]],'#8c2a24',{N:26,cols:{2:SM_},caps:{3:'#4c464e'}});A.disc(ax(o,1.96,0,1.15),X1,.47*o.k,'#0e0a10',{flat:1,lw:.6});mailD(A,o);bx2(A,o,-.75,-.62,.8,.9,1.2,2.0,'#e8c04a',{w:0,lw:.8});bx2(A,o,-.62,-.1,.8,.9,1.65,2.0,'#e8c04a',{w:0,lw:.8})},
+ stampgun(A,o){const c='#2f6650';bx2(A,o,-.6,.6,-.5,.5,0,.4,SB_);bx2(A,o,-1.2,.85,-.98,.98,.35,1.45,c);tn2(A,o,[-1.2,0,1.45],X1,[[0,.98],[.25,.98],[.26,1.02],[.5,1.02],[.51,.98],[1.55,.98],[1.56,1.02],[1.8,1.02],[1.81,.98],[2.05,.98]],c,{N:32,cols:{2:'#d8b04c',6:'#d8b04c'},caps:{9:'#3c7a60'}});bx2(A,o,.85,.87,-.95,.95,.37,1.45,'#3c7a60',{lw:0});mailD(A,o,.98,.92);tn2(A,o,[.85,0,1.3],X1,[[0,.62],[.6,.58],[.62,1.08],[1.0,1.08]],SM_,{N:32,cols:{2:'#d8b04c'},caps:{3:'#f0e6d0'}});const e=ax(o,1.87,0,1.3);A.decal(e,[0,-o.k,0].map(v=>-v),[0,0,-o.k],g=>{g.strokeStyle='#b8322a';g.lineWidth=.09;g.beginPath();g.arc(0,0,.88,0,6.3);g.stroke();g.lineWidth=.05;g.beginPath();g.arc(0,0,.66,0,6.3);g.stroke();g.lineWidth=.08;for(const y of[-.22,.02,.26]){g.beginPath();g.moveTo(-.5,y);g.bezierCurveTo(-.25,y-.16,-.1,y+.16,.12,y);g.bezierCurveTo(.25,y-.12,.4,y+.12,.5,y);g.stroke()}})},
+ sun(A,o){bx2(A,o,-.75,.55,-.75,.75,0,.4,'#5c4a3c');for(const y of[-1.02,1.02])A.tube([ax(o,-.1,y*.6,.4),ax(o,.1,y*1.08,1.0),ax(o,.1,y*1.12,1.5)],'#8a6a3c',up_(A,o,[0,y,1],.2));const c=ax(o,.35,0,1.55),[x,y]=A.p(c),u=up_(A,o,[.35,0,1.55],1);for(let i=0;i<10;i++){const a=i/10*6.283+.1,q=(r,b)=>ax(o,.1,Math.cos(a+b)*r,1.55+Math.sin(a+b)*r);A.face([q(1.0,-.16),q(1.0,.16),q(1.5+(i&1)*.24,0)],i&1?'#f0b83c':'#e0882c',{n:X1,both:1,w:0,lw:.8})}tn2(A,o,[-.1,0,1.55],X1,[[0,.95],[.1,1.08],[.4,1.08],[.5,.9]],'#d8a03c',{N:34,caps:{3:'#6c3420'}});A.glow(x,y,u*1.9,'rgba(255,200,90,.7)');A.disc(ax(o,.42,0,1.55),X1,.72*o.k,'#ff9a3a',{flat:1,lw:.8});A.disc(ax(o,.43,0,1.55),X1,.5*o.k,'#ffd86a',{flat:1,lw:0});A.disc(ax(o,.44,0,1.55),X1,.27*o.k,'#fffbe0',{flat:1,lw:0});A.glow(x,y,u*1.0,'rgba(255,250,210,.75)')},
+ smk(A,o){bx2(A,o,-.75,.55,-1.25,1.25,0,.55,'#5c6450');A.rivets(ax(o,.56,-1.1,.28),ax(o,.56,1.1,.28),6,.8);for(const[x,z]of[[-.45,.5],[.15,.45]])for(const y of[-.82,0,.82]){const a=_v.n([.8,y*.28,.75]);tn2(A,o,[x,y,z],a,[[0,.27],[.2,.27],[.21,.24],[.85,.24],[.86,.29],[1.05,.29]],'#7c8468',{N:18,lw:.8,cols:{4:SM_},caps:{5:'#4c464e'}});A.disc(_v.add(ax(o,x,y,z),a,1.06*o.k),a,.2*o.k,'#141018',{flat:1,lw:.5})}const u=up_(A,o,[0,0,1],1);for(const[y,z,r]of[[-.7,2.0,.5],[.5,2.2,.62],[1.2,1.75,.42]]){const q=A.p(ax(o,.8,y,z));A.dust(q[0],q[1],r*u*.8,'#d8d4d0',.6)}},
+ decoy(A,o){bx2(A,o,-.8,.6,-1.2,1.2,0,.7,'#4c5a68');A.rivets(ax(o,.61,-1.05,.15),ax(o,.61,1.05,.15),6,.8);for(const y of[-.85,-.3])for(const x of[-.45,.2]){tn2(A,o,[x,y,.7],[0,0,1],[[0,.21],[.4,.21]],'#8a94a0',{N:16,lw:.8});tn2(A,o,[x,y,1.1],[0,0,1],[[0,.17],[.12,.16],[.34,.02]],'#e8c04a',{N:14,lw:.7})}A.tube([ax(o,-.1,.62,.7),ax(o,-.1,.62,1.5)],'#b8c0c8',up_(A,o,[0,.6,1],.12));const c=[-.1,.62,2.1],R_=.68,V=[[R_,0,0],[0,R_,0],[-R_,0,0],[0,-R_,0]].map(v=>ax(o,c[0]+v[0]*.8+v[1]*.6,c[1]+v[1]*.8-v[0]*.6,c[2])),T=ax(o,c[0],c[1],c[2]+.8),B_=ax(o,c[0],c[1],c[2]-.8);const F=[];for(let i=0;i<4;i++){const a=V[i],b=V[(i+1)%4];F.push([[a,b,T],i&1?'#c8d8e4':'#eef6fc'],[[b,a,B_],i&1?'#eef6fc':'#9cb0c0'])}for(const[f,k]of F)A.face(f,k,{w:0});const[x,y]=A.p(ax(o,...c));A.glow(x-3,y-5,up_(A,o,c,.6),'rgba(255,255,255,.8)')},
+ weld(A,o){const w=u=>up_(A,o,[0,0,1.5],u);bx2(A,o,-.8,.7,-.8,.8,0,.35,SB_);tn2(A,o,[0,0,.35],[0,0,1],[[0,.62],[.3,.55]],'#e08a2c',{N:26});A.tube([ax(o,-.55,.35,.5),ax(o,-1.0,.4,1.4),ax(o,-.3,.35,2.3),ax(o,1.0,.35,2.2)],'#2e2a32',w(.09));A.tube([ax(o,0,0,.6),ax(o,-.55,0,2.0)],'#e08a2c',w(.42));A.tube([ax(o,-.55,0,2.0),ax(o,1.25,.1,2.35)],'#e08a2c',w(.34));A.disc(ax(o,-.55,.24,2.0),[0,1,0],.32*o.k,'#4c464e',{lw:.8});A.disc(ax(o,-.55,.25,2.0),[0,1,0],.14*o.k,'#d8d0c4',{lw:.6});A.tube([ax(o,1.25,.1,2.35),ax(o,1.75,.15,1.6)],'#6c6a72',w(.22));A.disc(ax(o,1.25,.28,2.35),[0,1,0],.24*o.k,'#4c464e',{lw:.8});const[x,y]=A.p(ax(o,1.86,.15,1.42)),u=w(1),g=A.g;A.glow(x,y,u*.95,'rgba(140,210,255,.85)');for(let i=0;i<12;i++){const a=.2+i*.53,l=u*(.35+(i*37%7)*.07);g.strokeStyle=i%3?'#ffe49a':'#ffffff';g.lineWidth=.9;g.beginPath();g.moveTo(x+Math.cos(a)*u*.12,y+Math.sin(a)*u*.12);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}g.fillStyle='#fff';g.beginPath();g.arc(x,y,u*.12,0,6.3);g.fill()}});
+/* 电磁炮：两条平行导轨，中间发光 */
+function railg(A,o,y,z,L,c,li,gl,sm){const w=sm?.86:1,B=(x0,x1,y0,y1,z0,z1,q,p)=>bx2(A,o,x0,x1,y+y0*w,y+y1*w,z+z0*w,z+z1*w,q,p),x1=-1.2+L,e=(x,q,h)=>ax(o,x,y+(q||0)*w,z+(h||0)*w);if(!sm)bx2(A,o,-.6,.35,y-.4,y+.4,0,z-.4,SB_);B(-1.2,-.1,-.52,.52,-.56,.6,c);A.rivets(e(-1.05,.53,.44),e(-.25,.53,.44),3,.8);A.rivets(e(-1.05,.53,-.4),e(-.25,.53,-.4),3,.8);
+ B(-.1,x1,-.3,.3,-.5,-.18,'#8a94a4');A.face([e(-.1,.16,-.18),e(x1-.05,.16,-.18),e(x1-.05,.16,.18),e(-.1,.16,.18)],li,{n:[0,1,0],flat:1,lw:0,both:1});A.line([e(-.1,.17,0),e(x1-.05,.17,0)],'#ffffff',up_(A,o,[1,y,z],.1*w),.9);B(-.1,x1,-.3,.3,.18,.5,'#a8b2c0');
+ for(let i=0;i<3;i++){const x=.42+i*(x1-.7)/3;B(x,x+.17,-.38,.38,-.6,.6,c,{w:0})}for(const t of[.35,.8]){const[x,y_]=A.p(e(x1*t,.2));A.glow(x,y_,up_(A,o,[1,y,z],.55*w),gl,.7)}const[tx,ty]=A.p(e(x1+.02));A.glow(tx,ty,up_(A,o,[x1,y,z],.72*w),gl);A.face([e(x1+.01,-.24,-.17),e(x1+.01,.24,-.17),e(x1+.01,.24,.17),e(x1+.01,-.24,.17)],li,{n:X1,flat:1,lw:0,both:1})}
+/* 邮筒侧面的信封 */
+const mailD=(A,o,y,z)=>A.decal(ax(o,-.08,(y||.82)+.02,z||.88),[-.62*o.k,0,0],[0,0,-.42*o.k],g=>{g.fillStyle='#f4ead0';g.fillRect(-.85,-.8,1.7,1.6);g.strokeStyle='#7c2a22';g.lineWidth=.1;g.strokeRect(-.85,-.8,1.7,1.6);g.beginPath();g.moveTo(-.85,-.8);g.lineTo(0,.15);g.lineTo(.85,-.8);g.stroke()});
+/* ---------- 装甲板 ---------- */
+const hexes=(g,w,h,r,c)=>{g.strokeStyle=c;g.lineWidth=r*.2;for(let j=0;(j+.5)*r*1.5<h+r*.4;j++)for(let i=0;(i+.5)*r*1.73<w+r;i++){const x=(i+.5+(j&1)*.5)*r*1.73,y=(j+.55)*r*1.5+r*.2;if(x>w-r*.7||y>h-r*.7)continue;g.beginPath();for(let k=0;k<6;k++){const a=k*1.0472+.5236;g[k?'lineTo':'moveTo'](x+Math.cos(a)*r*.86,y+Math.sin(a)*r*.86)}g.closePath();g.stroke()}};
+const PLC={p:'#8e8c92',h:'#c08c3e'};
+/* 侧面一块：x0-x1、z0-z1，贴在 y 上 */
+const plS=(A,k,x0,x1,z0,z1,y)=>{const c=PLC[k];A.box(x0,x1,y,y+.17,z0,z1,c,{w:.7});if(k==='h')A.decal([x1-.08,y+.18,z1-.06],[-1,0,0],[0,0,-1],g=>hexes(g,x1-x0-.16,z1-z0-.12,.2,'rgba(70,40,14,.8)'));for(const z of[z0+.14,z1-.14])A.rivets([x0+.14,y+.18,z],[x1-.14,y+.18,z],k==='h'?2:3,.95)};
+/* 任意四边形：P 逆时针，n 朝外 */
+const plF=(A,k,P,n)=>{const q=P.map(v=>_v.add(v,n,.14));for(let i=0;i<4;i++)A.face([P[i],P[(i+1)%4],q[(i+1)%4],q[i]],dk(PLC[k],.2),{both:1,w:0,lw:.8});A.face(q,PLC[k],{n,w:.7,in:k==='h'?Q=>{const g=A.g,u=[Q[1][0]-Q[0][0],Q[1][1]-Q[0][1]],v=[Q[3][0]-Q[0][0],Q[3][1]-Q[0][1]],a=Math.hypot(...u)/4.2/1.73,L=Math.hypot(...u),H=Math.hypot(...v);g.save();g.transform(u[0]/L,u[1]/L,v[0]/H,v[1]/H,Q[0][0],Q[0][1]);hexes(g,L,H,a,'rgba(70,40,14,.8)');g.restore()}:null});const m=i=>_v.mix(q[i],q[(i+2)%4],.12);A.rivets(m(0),m(1),3,.95);A.rivets(m(3),m(2),3,.95)};
+PD.plate=(A,o)=>{A.box(-.15,.05,-1.25,1.25,0,1.75,PLC.p);for(const z of[.2,1.55])A.rivets([.06,-1.05,z],[.06,1.05,z],5,1.1);A.line([[.06,-1.24,.88],[.06,1.24,.88]],A.LN,.8,.5)};
+PD.honey=(A,o)=>{A.box(-.35,.05,-1.25,1.25,0,1.75,PLC.h);A.decal([.06,-1.17,1.68],[0,1,0],[0,0,-1],g=>hexes(g,2.34,1.6,.25,'rgba(70,40,14,.85)'));for(const z of[.13,1.62])A.rivets([.06,-1.12,z],[.06,1.12,z],2,1.1)};
+const EXTRA={plate:{n:'普通装甲板',s:'pl'},honey:{n:'蜂窝装甲板',s:'pl'}},icOf=id=>PARTS[id]||EXTRA[id];
+/* ---------- 图标：画在透明底上，再裁到刚好大小 ---------- */
+function partIcon(id){return cached('pi_'+id,()=>{const W0=560,H0=400,c=mk(W0,H0),g=c.getContext('2d',{willReadFrequently:true}),out=mk(176,124);if(!PD[id])return out;g.lineJoin=g.lineCap='round';const S_=icOf(id).s,big=['eng','cu','ct','se','pl'].includes(S_);g.scale(1.75,1.75);const A=new Art3(g);A.seed=5;A.wear=.6;const gl=A.glow.bind(A);A.glow=(x,y,r,c,a)=>gl(x,y,r*.62,c,a);A.cam({az:S_==='pl'?28:big?42:34,el:S_==='se'?15:big?20:12,d:26,t:[S_==='se'?.4:big?0:S_==='main'?2.3:.9,0,S_==='se'?1.1:big?.8:.1],f:S_==='main'?640:S_==='se'?860:big?900:1050,cx:W0/3.5,cy:H0/3.5});PD[id](A,{at:[0,0,0],k:1,col:'#7c7a72',icon:1});
+ const d=g.getImageData(0,0,W0,H0).data;let x0=W0,x1=0,y0=H0,y1=0;for(let y=0;y<H0;y+=2)for(let x=0;x<W0;x+=2)if(d[(y*W0+x)*4+3]>26){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}if(x1<=x0)return out;const w=x1-x0+6,h=y1-y0+6,k=Math.min(168/w,116/h,1.25),q=out.getContext('2d');q.imageSmoothingEnabled=true;q.imageSmoothingQuality='high';q.drawImage(c,x0-3,y0-3,w,h,(176-w*k)/2,(124-h*k)/2,w*k,h*k);return out})}
 /* ---------- UI 系统 ---------- */
 const UIL=[];const uiRoot=$('#ui');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1605,7 +1751,7 @@ function menu(o){
   const bk=el.querySelector('.bk');if(bk)bk.onclick=e=>{e.stopPropagation();if(!L.busy&&topLayer()===L)o.onBack()};
   el.querySelectorAll('.it').forEach(d=>d.onclick=e=>{e.stopPropagation();if(topLayer()!==L)return;const i=+d.dataset.i;if(o.twoTap&&L.sel!==i){L.sel=i;L.render();return}L.sel=i;L.act()});
   const s=el.querySelector('.it.sel');if(s&&s.scrollIntoView)s.scrollIntoView({block:'nearest'});
-  if(el.querySelector('[data-art]'))fillArt(el);
+  if(el.querySelector('[data-art]'))fillArt(el);if(el.querySelector('[data-ic]'))icFill(el);
   if(B&&o.cls==='bm')B.tsel&&0;
  };
  L.act=async()=>{if(L.busy)return;const it=L.its[L.sel];if(!it||it.dis||!it.f)return;L.busy=true;try{await it.f(L)}catch(e){console.error(e)}L.busy=false;if(it.x)L.close&&L.close();else if(UIL.includes(L))L.render()};
@@ -1911,10 +2057,10 @@ const cmpOf=(bag,id)=>bag==='gear'?'<div class="cmp">'+gearCmp(id)+'</div>':bag=
 const betterFor=(bag,id)=>bag==='gear'?G.members.some(m=>{if(!canWear(m,id))return false;const g=GEAR[id],k=g.s==='w'?'atk':'def';return g[k]>((gearOf(m,g.s)||{})[k]||0)}):false;
 const DB={items:ITEMS,gear:GEAR,parts:PARTS};
 const descOf=(bag,id)=>bag==='items'?ITEMS[id].d:bag==='gear'?gearDesc(id):partDesc(id);
-function shopBuy(bag,list){return menuLoop({title:()=>`购买<span>持有 ${G.gold}G</span>`,twoTap:true,items:()=>list.map(id=>{const d=DB[bag][id];return {t:d.n+(G[bag][id]?` <span style="color:var(--dim);font-size:12px">持有${G[bag][id]}</span>`:''),r:(betterFor(bag,id)?'<span class="up">▲</span> ':'')+d.p+'G',d:descOf(bag,id)+cmpOf(bag,id),dis:G.gold<d.p,
+function shopBuy(bag,list){return menuLoop({title:()=>`购买<span>持有 ${G.gold}G</span>`,twoTap:true,items:()=>list.map(id=>{const d=DB[bag][id];return {t:(bag==='parts'?icTag(id,'pic'):'')+d.n+(G[bag][id]?` <span style="color:var(--dim);font-size:12px">持有${G[bag][id]}</span>`:''),r:(betterFor(bag,id)?'<span class="up">▲</span> ':'')+d.p+'G',d:descOf(bag,id)+cmpOf(bag,id),dis:G.gold<d.p,
   f:async()=>{G.gold-=d.p;addInv(bag,id);toast(`购买了 ${d.n}`);if(bag==='gear')await offerEquip(id)}}})})}
 function shopSell(bag){return menuLoop({title:()=>`出售<span>持有 ${G.gold}G</span>`,twoTap:true,items:()=>{const ks=Object.keys(G[bag]);if(!ks.length)return [{t:'（没有可出售的东西）',dis:1}];
- return ks.map(id=>{const d=DB[bag][id];const pr=Math.floor(d.p/2);return {t:`${d.n} ×${G[bag][id]}`,r:pr+'G',d:descOf(bag,id),f:()=>{addInv(bag,id,-1);G.gold+=pr;toast(`卖出 ${d.n}`)}}})}})}
+ return ks.map(id=>{const d=DB[bag][id];const pr=Math.floor(d.p/2);return {t:`${bag==='parts'?icTag(id,'pic'):''}${d.n} ×${G[bag][id]}`,r:pr+'G',d:descOf(bag,id),f:()=>{addInv(bag,id,-1);G.gold+=pr;toast(`卖出 ${d.n}`)}}})}})}
 async function offerEquip(id){const g=GEAR[id];const v=await menuPick(`现在装备「${g.n}」吗？`,[...G.members.map((m,i)=>({t:m.name,dis:!canWear(m,id),r:canWear(m,id)?`现：${(gearOf(m,g.s)||{n:'无'}).n}`:'不能使用',d:gearCmp(id,m),v:i})),{t:'先不装备',v:-1}]);if(v!=null&&v>=0)equipTo(G.members[v],id)}
 function equipTo(m,id){const s=GEAR[id].s;if(m[s])addInv('gear',m[s]);addInv('gear',id,-1);m[s]=id;const mh=mhp(m);if(m.hp>mh)m.hp=mh}
 function gearShop(){const sh=SHOP[CM.id];return menuLoop({title:'装备店',items:[{t:'购买',f:()=>shopBuy('gear',shopList('gear',sh.gear))},{t:'出售',f:()=>shopSell('gear')},{t:'整理装备',f:equipMenu},{t:'离开',x:1,f:()=>{}}]})}
@@ -1929,8 +2075,8 @@ function refill(t){for(const s in t.w){const w=t.w[s];if(w&&PARTS[w.p].ammo)w.am
 function garage(){const sh=SHOP[CM.id];return menuLoop({title:()=>`机械店<span>${G.gold}G</span>`,items:()=>[
  {t:'修理全部战车',r:repairCost()+'G',d:'恢复装甲SP，修好损坏的零件',dis:!G.tanks.length,f:()=>doRepair(1)},
  {t:'补充弹药',r:ammoCost()+'G',d:'补满所有战车的主炮与特装弹药',dis:!G.tanks.length,f:()=>{const c=ammoCost();if(!c)return toast('弹药已满');if(G.gold<c)return toast('钱不够');G.gold-=c;G.tanks.forEach(refill);toast('弹药补充完毕')}},
- {t:'改装战车',d:'更换主炮、副炮、特装、引擎与火控',dis:!G.tanks.length,f:()=>pickTank(modTank)},
- {t:'装甲板加装/拆除',r:`${PLATE.p}G/块`,d:'拆下来的装甲板会存进备件，可以免费装回去',dis:!G.tanks.length,f:()=>pickTank(plateMenu)},
+ {t:'改装战车',d:'更换主炮、副炮、特装、引擎与火控',dis:!G.tanks.length,f:()=>pickTank(t=>modTank(t))},
+ {t:'装甲板加装/拆除',r:`${PLATE.p}G/块`,d:'拆下来的装甲板会存进备件，可以免费装回去',dis:!G.tanks.length,f:()=>pickTank(t=>workshop(t,{tab:'pl'}))},
  {t:'零件调校',r:`废铁 ${G.scrap||0}`,d:'花钱和废铁强化武器：威力、弹仓或减重，每个型号最多 +5',f:tuneMenu},{t:'购买零件',f:()=>shopBuy('parts',shopList('parts',sh.parts))},{t:'出售零件',f:()=>shopSell('parts')},{t:'离开',x:1,f:()=>{}}]})}
 async function pickTank(fn){if(G.tanks.length===1)return fn(G.tanks[0]);const v=await menuPick('选择战车',G.tanks.map((t,i)=>({t:tname(t),r:`SP ${t.sp}/${tmaxsp(t)}`,v:i})));if(v!=null)return fn(G.tanks[v])}
 function tankInfo(t){const ch=CHASSIS[t.ch];const dn=t.driver>=0&&G.members[t.driver]?G.members[t.driver].name:'无';
@@ -1986,11 +2132,11 @@ async function useField(id){const it=ITEMS[id];let tg=null;if(it.t==='escape'){a
  else{if(!G.tanks.length)return toast('没有战车');tg=await menuPick('对哪辆战车？',G.tanks.map((t,i)=>({t:tname(t),r:`SP ${t.sp}/${tmaxsp(t)}`,v:i})));if(tg==null)return;const t=G.tanks[tg];
   if(it.t==='repair'){t.sp=Math.min(tmaxsp(t),t.sp+it.v);if(it.fix)for(const s in t.w)if(t.w[s])t.w[s].br=false}else refill(t)}
  addInv('items',id,-1);toast(`使用了 ${it.n}`)}
-function tankMenu(){return menuLoop({title:'战车',cls:'tks',items:()=>G.tanks.map(t=>({t:`${artTag(t.ch,1)}<span class="tkn">${tname(t)}<small>${CHASSIS[t.ch].k} · ${t.driver>=0&&G.members[t.driver]?esc(G.members[t.driver].name)+'驾驶':'无人驾驶'}</small></span>`,r:`SP ${t.sp}/${tmaxsp(t)}`,f:()=>tankSub(t)}))})}
-function tankSub(t){return menuLoop({title:tname(t),cls:'tkd',info:()=>artTag(t.ch)+tankInfo(t)+'<br>'+[...CHASSIS[t.ch].slots].map(s=>{const w=t.w[s];return `${SLOTN[s]}：${w?PARTS[w.p].n+(PARTS[w.p].ammo?` ${w.ammo}/${capA(t,s)}`:'')+(w.br?' <span style="color:#e8573e">损坏</span>':''):'—'}`}).join('<br>')+`<br>引擎：${PARTS[t.eng].n}　火控：${PARTS[t.cu].n}`,
+function tankMenu(){return menuLoop({title:'战车',cls:'tks',items:()=>G.tanks.map(t=>({t:`${artTag(t.ch,1,t)}<span class="tkn">${tname(t)}<small>${CHASSIS[t.ch].k} · ${t.driver>=0&&G.members[t.driver]?esc(G.members[t.driver].name)+'驾驶':'无人驾驶'}</small></span>`,r:`SP ${t.sp}/${tmaxsp(t)}`,f:()=>tankSub(t)}))})}
+function tankSub(t){return menuLoop({title:tname(t),cls:'tkd',info:()=>artTag(t.ch,0,t)+tankInfo(t)+'<br>'+[...CHASSIS[t.ch].slots].map(s=>{const w=t.w[s];return `${SLOTN[s]}：${w?PARTS[w.p].n+(PARTS[w.p].ammo?` ${w.ammo}/${capA(t,s)}`:'')+(w.br?' <span style="color:#e8573e">损坏</span>':''):'—'}`}).join('<br>')+`<br>引擎：${PARTS[t.eng].n}　火控：${PARTS[t.cu].n}`,
  items:()=>[{t:'更换驾驶员',f:async()=>{const v=await menuPick('谁来驾驶？',[...G.members.map((m,i)=>({t:m.name,dis:!canDrive(m),r:!canDrive(m)?'不肯开车':(G.tanks.find(x=>x.driver===i)?'驾驶 '+tname(G.tanks.find(x=>x.driver===i)):''),v:i})),{t:'无人驾驶',v:-1}]);if(v==null)return;
   if(v>=0){const o=G.tanks.find(x=>x.driver===v);if(o)o.driver=t.driver}t.driver=v}},
- {t:'装甲板',dis:!hasM('mira'),d:'用备件调整吨位，不花钱',f:()=>plateMenu(t,true)},{t:'改装',dis:!hasM('mira'),d:hasM('mira')?'米拉可以在野外帮你改装':'需要机械师同行，或前往机械店',f:()=>modTank(t)}]})}
+ {t:'装甲板',dis:!hasM('mira'),d:'用备件调整吨位，不花钱',f:()=>workshop(t,{field:true,tab:'pl'})},{t:'改装',dis:!hasM('mira'),d:hasM('mira')?'米拉可以在野外帮你改装':'需要机械师同行，或前往机械店',f:()=>modTank(t,{field:true})}]})}
 /* ===================== 支线任务 ===================== */
 /* 进度存在 G.q[任务]：0 未接，1.. 进行中，99 完成；G.saga 记录影响后续章节的选择 */
 const QS=id=>(G.q||(G.q={}))[id]||0,QSET=(id,v)=>{(G.q||(G.q={}))[id]=v;refreshEnts()},SAGA=()=>G.saga||(G.saga={});
@@ -2360,11 +2506,17 @@ async function victory(){MUS.jingle='win';let exp=0,gold=0;const drops=[];B.en.f
 /* ---------- 战斗特效 ---------- */
 function boom(x,y,s,mech){for(let i=0;i<(mech?18:12);i++){const a=rnd()*6.28,v=rf(.4,1)*s*2.4;B.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-s,life:rf(.35,.75),max:.75,c:mech?pick(['#ffe27a','#ff9a3a','#fff4cc','#5a4a4c']):pick(['#c8543c','#7a3026','#e0b468']),r:rnd()<.3?4:2})}
  if(mech)for(let i=0;i<8;i++)B.fx.push({fb:1,x:x+rf(-.5,.5)*s,y:y+rf(-.5,.4)*s,r:rf(.25,.5)*s,life:rf(.35,.6),max:.6});B.fx.push({ring:1,x,y,life:.3,max:.3,r:s})}
-function muzzle(mi){const p=B.pp[mi]||{x:W/2,y:B.bh};B.rec[mi]=1;return [p.x,p.y-68]}
-function shootFx(slot,tg,mi){const [ox,oy]=muzzle(mi);
- if(slot==='main'){B.fx.push({fb:1,x:ox,y:oy,r:18,life:.2,max:.2});for(const e of tg)B.fx.push({tr:1,x1:ox,y1:oy,x2:e.x,y2:e.y-e.s*.6,life:.16,max:.16,w:5,c:'#ffedb8'});B.shake=.3;B.white=.2;setTimeout(()=>{if(B)tg.forEach(e=>boom(e.x,e.y-e.s*.6,e.s*.8,true))},110/BSPD);return sleep(280)}
- if(slot==='sub'){for(let k=0;k<7;k++)setTimeout(()=>{if(!B)return;B.rec[mi]=.5;B.fx.push({fb:1,x:ox+(k&1?6:-6),y:oy+4,r:8,life:.08,max:.08});for(const e of tg){const tx=e.x+rf(-.4,.4)*e.s,ty=e.y-e.s*rf(.2,1);B.fx.push({tr:1,x1:ox+(k&1?6:-6),y1:oy,x2:tx,y2:ty,life:.07,max:.07,w:2,c:'#fff3b0'});for(let j=0;j<3;j++)B.fx.push({x:tx,y:ty,vx:rf(-120,120),vy:rf(-180,20),life:.22,max:.22,c:'#ffd668',r:2})}},k*50/BSPD);return sleep(400)}
- for(const e of tg)for(let k=0;k<3;k++)B.fx.push({rk:1,x1:ox+k*8-8,y1:oy+20,x2:e.x+rf(-.3,.3)*e.s,y2:e.y-e.s*rf(.4,.8),t:-k*.08,life:.7,max:.7});
+/* 战斗里的背影，和各门炮的炮口位置（霜牛的双管有两个炮口） */
+const batTank=t=>tankSprite(t.ch,0,0,2.3,.72,t);
+function muzzles(mi,slot){const p=B.pp[mi]||{x:W/2,y:B.bh},t=mTank(mi),z=t&&t.w[slot]&&batTank(t).mz[slot];B.rec[mi]=1;return z?z.map(([a,b])=>[p.x+a,p.y+b]):[[p.x,p.y-68]]}
+function muzzle(mi,slot){return muzzles(mi,slot)[0]}
+/* 能量武器的光束颜色 */
+const FXC={beam:'#9af4ff',arc:'#a8d8ff',flame:'#ff9a3a',rail:'#8ae8ff',rail2:'#c8a8ff',sun:'#ffe08a'};
+function shootFx(slot,tg,mi){const MZ=muzzles(mi,slot),[ox,oy]=MZ[0],tk=mTank(mi),gun=tk&&tk.w[slot]&&tk.w[slot].p,on=!!gun,bc=FXC[gun];
+ if(slot==='main'){for(const[x,y]of MZ){B.fx.push({fb:1,x,y,r:18,life:.2,max:.2});for(const e of tg)B.fx.push({tr:1,x1:x,y1:y,x2:e.x,y2:e.y-e.s*.6,life:.16,max:.16,w:5,c:'#ffedb8'})}B.shake=.3;B.white=.2;setTimeout(()=>{if(B)tg.forEach(e=>boom(e.x,e.y-e.s*.6,e.s*.8,true))},110/BSPD);return sleep(280)}
+ if(slot==='sub'){for(let k=0;k<7;k++)setTimeout(()=>{if(!B)return;B.rec[mi]=.5;B.fx.push({fb:1,x:ox+(k&1?1:-1)*(on?2:6),y:oy+(on?0:4),r:8,life:.08,max:.08});for(const e of tg){const tx=e.x+rf(-.4,.4)*e.s,ty=e.y-e.s*rf(.2,1);B.fx.push({tr:1,x1:ox+(k&1?1:-1)*(on?2:6),y1:oy,x2:tx,y2:ty,life:.07,max:.07,w:gun==='flame'?7:bc?3:2,c:bc||'#fff3b0'});for(let j=0;j<3;j++)B.fx.push({x:tx,y:ty,vx:rf(-120,120),vy:rf(-180,20),life:.22,max:.22,c:'#ffd668',r:2})}},k*50/BSPD);return sleep(400)}
+ if(slot==='se'&&bc){for(let k=0;k<4;k++)setTimeout(()=>{if(!B)return;B.fx.push({fb:1,x:ox,y:oy,r:12,life:.12,max:.12});for(const e of tg)B.fx.push({tr:1,x1:ox,y1:oy,x2:e.x,y2:e.y-e.s*.55,life:.12,max:.12,w:k&1?5:9,c:bc})},k*70/BSPD);setTimeout(()=>{if(B){tg.forEach(e=>boom(e.x,e.y-e.s*.5,e.s,true));B.shake=.4}},300/BSPD);return sleep(480)}
+ for(const e of tg)for(let k=0;k<3;k++)B.fx.push({rk:1,x1:ox+k*8-8,y1:oy+(on?0:20),x2:e.x+rf(-.3,.3)*e.s,y2:e.y-e.s*rf(.4,.8),t:-k*.08,life:.7,max:.7});
  setTimeout(()=>{if(B){tg.forEach(e=>boom(e.x,e.y-e.s*.5,e.s,true));B.shake=.4}},440/BSPD);return sleep(580)}
 function meleeFx(tg,big){for(const e of tg){B.fx.push({sl:1,x:e.x,y:e.y-e.s*.6,r:e.s*.8,life:.25,max:.25,big});for(let j=0;j<7;j++)B.fx.push({x:e.x,y:e.y-e.s*.6,vx:rf(-180,180),vy:rf(-220,60),life:.3,max:.3,c:'#fff0b8',r:j&1?4:2})}if(big)B.shake=.25;return sleep(220)}
 /* 5x7 点阵数字 */
@@ -2383,7 +2535,7 @@ function renderBattle(dt){
   if(e.alive&&e.d.boss){const w=Math.round(e.s*1.7),x=Math.round(e.x-w/2),yy=Math.round(e.y+e.s*.24),q=Math.round(w*e.hp/e.mhp);px(x-2,yy-2,w+4,11,'#1c1014');px(x-1,yy-1,w+2,9,'#c8883c');px(x,yy,w,7,'#3a2026');px(x,yy,q,7,'#d8502e');px(x,yy,q,2,'#ffb48a');px(x,yy+5,q,2,'#9c3424')}}
  // 我方（背影）
  G.members.map((_,i)=>i).sort((a,b)=>B.pp[a].y-B.pp[b].y).forEach(i=>{const m=G.members[i],p=B.pp[i],t=mTank(i);B.rec[i]=Math.max(0,(B.rec[i]||0)-dt*4);const r=Math.round((B.rec[i]||0)*8),a=B.actor===i;
-  if(t){shadow(p.x+2,p.y,72,30,.36);const s=tankSprite(t.ch,0,0,2.3,.72);if(m.ko)ctx.globalAlpha=.5;putA(s,p.x,p.y+r);ctx.globalAlpha=1;if(t.sp<tmaxsp(t)*.25)smoke(p.x+12,p.y-36,4,40,'70,60,62')}else{const vt=B.foot&&B.foot[i]&&G.tanks.find(q=>q.driver===i);if(vt){shadow(p.x+30,p.y-14,60,24,.3);const s=tankSprite(vt.ch,0,0,1.9,.72);ctx.globalAlpha=.8;putA(s,p.x+28,p.y-16);ctx.globalAlpha=1}drawHuman(m.id,p.x,p.y+6+r,0,a?1+((T*4|0)&1):0,m.ko)}
+  if(t){shadow(p.x+2,p.y,72,30,.36);const s=batTank(t);if(m.ko)ctx.globalAlpha=.5;putA(s,p.x,p.y+r);ctx.globalAlpha=1;if(t.sp<tmaxsp(t)*.25)smoke(p.x+12,p.y-36,4,40,'70,60,62');for(const k in t.w)if(t.w[k]&&t.w[k].br&&s.mz[k]){const[a,b]=s.mz[k][0],x=p.x+a*.85,y=p.y+b*.85;for(let j=0;j<2;j++)smoke(x+j*3,y-j*6,5,46,'44,36,40');if((T*8|0)%4<2){ell(x,y,4,3,'#e8602c');ell(x,y,2,2,'#ffd86a')}}}else{const vt=B.foot&&B.foot[i]&&G.tanks.find(q=>q.driver===i);if(vt){shadow(p.x+30,p.y-14,60,24,.3);const s=tankSprite(vt.ch,0,0,1.9,.72,vt);ctx.globalAlpha=.8;putA(s,p.x+28,p.y-16);ctx.globalAlpha=1}drawHuman(m.id,p.x,p.y+6+r,0,a?1+((T*4|0)&1):0,m.ko)}
   if(a&&!m.ko){const yy=Math.round(p.y-(t?86:82)+Math.sin(T*6)*2);for(let r=0;r<7;r++){px(p.x-7+r-1,yy+r,17-r*2,1,'#2a1410');px(p.x-7+r,yy+r,15-r*2,1,r<2?'#fff0b8':'#f0a840')}}});
  for(let i=B.fx.length-1;i>=0;i--){const f=B.fx[i];f.life-=dt;if(f.t!=null)f.t+=dt;if(f.life<=0){B.fx.splice(i,1);continue}const k=f.life/f.max;
   if(f.tr)line(f.x1,f.y1,f.x2,f.y2,k>.5?'#fffbe8':f.c,k>.4?f.w:1);
@@ -3799,18 +3951,14 @@ const TRAIT={wolf:['游骑底盘','换弹种后的第一炮：命中 +15%、暴�
 tankInfo=function(t){const ch=CHASSIS[t.ch],dn=t.driver>=0&&G.members[t.driver]?G.members[t.driver].name:'无',tr=TRAIT[t.ch],hv=theavy(t),ov=tover(t);return `<b>${ch.n}</b>（${ch.k}）　驾驶员：${esc(dn)}<br>SP ${t.sp}/${tmaxsp(t)}　装甲板 ${t.pl+(t.hc||0)}块　防御 ${tdef(t)}${t.ct?`　${PARTS[t.ct].n}`:''}<br>重量 <span style="color:${ov?'#e8573e':hv?'#ffb54a':'inherit'}">${tweight(t)}t / ${tload(t)}t</span>${ov?'（超重太多，无法行驶）':hv?'（偏重：不能回避，行动最慢）':''}${tr?`<br><span class="sg">${tr[0]}</span>　${tr[1]}`:''}`};
 /* ---------- 改装：加入涂层；拆下的炮会记住剩余弹药 ---------- */
 modTank=function(t){const slots=[...CHASSIS[t.ch].slots,'eng','cu','ct'];return menuLoop({title:'改装 · '+tname(t),info:()=>tankInfo(t),items:()=>slots.map(s=>{const w=t.w[s],cur=s==='eng'?t.eng:s==='cu'?t.cu:s==='ct'?t.ct:w&&w.p;return{t:`${SLOTN[s]}：${cur?PARTS[cur].n:'—'}${w&&w.br?'（损坏）':''}`,d:cur?partDesc(cur):s==='ct'?'可以涂一种功能涂层':'空槽',f:()=>swapPart(t,s)}}).concat(chipItems(t))})};
-swapPart=async function(t,s){const own=Object.keys(G.parts).filter(id=>PARTS[id].s===s),sp=s==='eng'||s==='cu'||s==='ct',get=()=>s==='eng'?t.eng:s==='cu'?t.cu:s==='ct'?t.ct||null:t.w[s],put=v=>{if(s==='eng')t.eng=v;else if(s==='cu')t.cu=v;else if(s==='ct'){if(v)t.ct=v;else delete t.ct}else t.w[s]=v},prev=get(),curId=sp?prev:prev&&prev.p;
+swapPart=async function(t,s){const own=Object.keys(G.parts).filter(id=>PARTS[id].s===s),curId=slotId(t,s);
  const opts=own.map(id=>({t:`${PARTS[id].n} ×${G.parts[id]}`,d:partDesc(id)+'<div class="cmp">'+partCmp(id,t)+'</div>',v:id}));if(s!=='eng'&&s!=='cu'&&curId)opts.push({t:'卸下',v:'__off'});
- if(!opts.length)return toast('没有可替换的零件');const v=await menuPick(`${SLOTN[s]}`,opts,{twoTap:true});if(v==null)return;const off=v==='__off',pa=G.pa=G.pa||{};
- if(off)put(null);else if(sp)put(v);else{const n=G.parts[v],L=(pa[v]||[]).slice(-n);t.w[s]={p:v,ammo:0,br:false};const full=capA(t,s);t.w[s].ammo=L.length>=n?Math.min(full,L.shift()):full;t.w[s].L=L}
- if(tover(t)&&!off){const nw=tweight(t),ld=tload(t);put(prev);return say(`太重了！（${nw}t / 承重 ${ld}t，最多撑到 ${Math.round(ld*HEAVY*10)/10}t）\n请先拆掉装甲板，或换更强的引擎。`)}
- if(!off&&!sp){pa[v]=t.w[s].L;delete t.w[s].L}
- if(curId){addInv('parts',curId);if(!sp&&PARTS[curId].ammo)(pa[curId]=pa[curId]||[]).push(prev.ammo)}if(!off)addInv('parts',v,-1);t.sp=Math.min(t.sp,tmaxsp(t));toast(theavy(t)?'改装完成（偏重：不能回避）':'改装完成')};
+ if(!opts.length)return toast('没有可替换的零件');const v=await menuPick(`${SLOTN[s]}`,opts,{twoTap:true});if(v==null)return;const r=fitPart(t,s,v==='__off'?null:v);if(!r.ok)return say(r.msg);toast(r.msg)};
 /* ---------- 装甲板：拆下来存进备件，可以免费装回 ---------- */
 const SPARE=()=>G.spare||(G.spare={p:0,h:0});
 plateMenu=function(t,field){const row=(k,nm,o,g)=>{const wt=o.wt,fit=()=>tweight(t)+wt<=tload(t)*HEAVY+1e-9,n=()=>g==='p'?t.pl:t.hc||0;return[
- {t:`装上${nm}`,r:SPARE()[g]?`备件 ${SPARE()[g]}`:field?'没有备件':o.p+'G',dis:!fit()||!SPARE()[g]&&(field||G.gold<o.p),d:!fit()?'承重不足，无法再加装':`+${PLATE.sp}SP，重 ${wt}t${tweight(t)+wt>tload(t)+1e-9?'　<span class="dn">装上后会偏重，不能回避</span>':''}`,f:()=>{if(SPARE()[g])SPARE()[g]--;else G.gold-=o.p;if(g==='p')t.pl++;else t.hc=(t.hc||0)+1;if(!field)t.sp+=PLATE.sp}},
- {t:`拆下${nm}`,r:`已装 ${n()}`,dis:n()<=0,d:'存进备件，以后可以免费装回',f:()=>{if(g==='p')t.pl--;else t.hc--;SPARE()[g]++;t.sp=Math.min(t.sp,tmaxsp(t))}}]};
+ {t:`装上${nm}`,r:SPARE()[g]?`备件 ${SPARE()[g]}`:field?'没有备件':o.p+'G',dis:!fit()||!SPARE()[g]&&(field||G.gold<o.p),d:!fit()?'承重不足，无法再加装':`+${PLATE.sp}SP，重 ${wt}t${tweight(t)+wt>tload(t)+1e-9?'　<span class="dn">装上后会偏重，不能回避</span>':''}`,f:()=>fitPlate(t,g,1,field)},
+ {t:`拆下${nm}`,r:`已装 ${n()}`,dis:n()<=0,d:'存进备件，以后可以免费装回',f:()=>fitPlate(t,g,-1,field)}]};
  return menuLoop({title:'装甲板 · '+tname(t),info:()=>tankInfo(t)+(field?'<br>野外只能用备件，新装上的装甲板要修理后才有 SP。':''),items:()=>[...row('p','普通装甲板',PLATE,'p'),...row('h','蜂窝装甲板',HONEY,'h')]})};
 /* ---------- 战斗内乘降与架设 ---------- */
 function rideCmd(mi,t){if(!G.ride||CM.noTank)return[];const L=[],own=G.tanks.find(x=>x.driver===mi&&!tover(x));if(!own)return L;if(t&&t.ch==='rhino'){const k=G.tanks.indexOf(t),on=!!(B.brace&&B.brace[k]);L.push({t:'架设模式',r:on?'开':'关',d:'不花行动。主炮 +25%，替其他战车分摊 30% 群体伤害，但不能回避',go:()=>{(B.brace=B.brace||{})[k]=!on;sfx(on?'back':'fix');return{type:'re'}}})}
@@ -3930,7 +4078,7 @@ const UP=id=>(G&&G.up||{})[id]||{a:0,m:0,w:0},upN=id=>{const u=UP(id);return u.a
 function applyUp(){for(const k in P0){const p=PARTS[k],o=P0[k],u=UP(k),n=u.a+u.m+u.w;p.n=o.n+(n?` +${n}`:'');if(o.atk!=null)p.atk=Math.round(o.atk*(1+.06*u.a));if(o.ammo)p.ammo=Math.round(o.ammo*(1+.18*u.m));if(o.wt!=null)p.wt=Math.max(.1,Math.round(o.wt*(1-.08*u.w)*10)/10)}}
 const upCost=id=>{const k=upN(id)+1,p=PARTS[id].p;return{g:Math.max(150,Math.round(p*.14*k/10)*10),s:k*(p>=30000?3:p>=9000?2:1)}};
 function tuneMenu(){const own=()=>{const S=new Set(Object.keys(G.parts));for(const t of G.tanks)for(const s in t.w)if(t.w[s])S.add(t.w[s].p);return[...S].filter(id=>['main','sub','se'].includes(PARTS[id].s)&&!PARTS[id].tac).sort((a,b)=>PARTS[b].p-PARTS[a].p)};
- return menuLoop({title:()=>`零件调校<span>${G.gold}G　废铁 ${G.scrap||0}</span>`,twoTap:true,info:()=>'废铁从机械敌人身上回收。调校按型号记录，同型号的武器共用。',items:()=>{const L=own();if(!L.length)return[{t:'没有可以调校的武器',dis:1}];return L.map(id=>{const c=upCost(id),mx=upN(id)>=5;return{t:PARTS[id].n,r:mx?'已到顶':`${c.g}G 废铁${c.s}`,d:partDesc(id),f:async()=>{if(upN(id)>=5)return toast('这个型号已经调校到顶了');const v=await menuPick(`${PARTS[id].n} · 调校方向`,[{t:'加强威力',r:'+6%',d:'攻击力提高 6%',v:'a'},...(P0[id].ammo?[{t:'扩大弹仓',r:'+18%',d:'弹药上限提高 18%',v:'m'}]:[]),{t:'减轻重量',r:'-8%',d:'重量减少 8%',v:'w'}].map(x=>Object.assign(x,{dis:G.gold<c.g||(G.scrap||0)<c.s})),{twoTap:true});if(v==null)return;G.gold-=c.g;G.scrap-=c.s;G.up=G.up||{};const u=G.up[id]=Object.assign({},UP(id));u[v]++;applyUp();sfx('fix');toast(`${PARTS[id].n} 调校完成`)}}})}})}
+ return menuLoop({title:()=>`零件调校<span>${G.gold}G　废铁 ${G.scrap||0}</span>`,twoTap:true,info:()=>'废铁从机械敌人身上回收。调校按型号记录，同型号的武器共用。',items:()=>{const L=own();if(!L.length)return[{t:'没有可以调校的武器',dis:1}];return L.map(id=>{const c=upCost(id),mx=upN(id)>=5;return{t:icTag(id,'pic')+PARTS[id].n,r:mx?'已到顶':`${c.g}G 废铁${c.s}`,d:partDesc(id),f:async()=>{if(upN(id)>=5)return toast('这个型号已经调校到顶了');const v=await menuPick(`${PARTS[id].n} · 调校方向`,[{t:'加强威力',r:'+6%',d:'攻击力提高 6%',v:'a'},...(P0[id].ammo?[{t:'扩大弹仓',r:'+18%',d:'弹药上限提高 18%',v:'m'}]:[]),{t:'减轻重量',r:'-8%',d:'重量减少 8%',v:'w'}].map(x=>Object.assign(x,{dis:G.gold<c.g||(G.scrap||0)<c.s})),{twoTap:true});if(v==null)return;G.gold-=c.g;G.scrap-=c.s;G.up=G.up||{};const u=G.up[id]=Object.assign({},UP(id));u[v]++;applyUp();sfx('fix');toast(`${PARTS[id].n} 调校完成`)}}})}})}
 const _bm3=buildMaps;buildMaps=function(){_bm3();applyUp();
  // 地下城里有一只箱子，箱底压着电池
  for(const k in MAPS){const m=MAPS[k];if(m.kind!=='dungeon'||!m.sp||k==='cave'||k==='sewer')continue;m.sp.chests.forEach((c,i)=>{if(i===3)c.c=Object.assign({},c.c,{cell:1})})}};
@@ -3981,7 +4129,7 @@ const _re4=refreshEnts;refreshEnts=function(){_re4();const p=parked();if(p&&!G.r
 const _ea4=entAt;entAt=function(x,y){const e=_ea4(x,y);return e&&e.type==='park'?ENTS.find(q=>q!==e&&q.x===x&&q.y===y&&!['spark','park'].includes(q.type)&&!(q.type==='chest'&&q.opened)):e};
 const _bf4=bossFight;bossFight=async function(e){if(parked()&&!G.ride&&!CM.puz&&await ask('','战车还停在别处。要徒步挑战吗？',['先回去开车','徒步挑战'])!==1)return;return _bf4(e)};
 /* 画面 */
-Object.assign(ENT2,{park(e,sx,sy,cx){const L=G.tanks.filter(t=>t.driver>=0&&!tover(t));L.slice(1,3).forEach((t,i)=>{ctx.globalAlpha=.9;drawTank(t.ch,cx+(i?-30:30),sy+8,2,0);ctx.globalAlpha=1});if(L[0])drawTank(L[0].ch,cx,sy+24,2,0);label('停车处',cx,sy-34,13,'#ffc4e4',{bg:1})}});
+Object.assign(ENT2,{park(e,sx,sy,cx){const L=G.tanks.filter(t=>t.driver>=0&&!tover(t));L.slice(1,3).forEach((t,i)=>{ctx.globalAlpha=.9;drawTank(t.ch,cx+(i?-30:30),sy+8,2,0,t);ctx.globalAlpha=1});if(L[0])drawTank(L[0].ch,cx,sy+24,2,0,L[0]);label('停车处',cx,sy-34,13,'#ffc4e4',{bg:1})}});
 Object.assign(TILE2,{
  n(x,y,sx,sy){const v=SOLID.has(tileAt(x-1,y)||'%')&&SOLID.has(tileAt(x+1,y)||'%');const P=(a,b,w,h)=>{px(sx+a,sy+b,w,h,'#241c20');px(sx+a+1,sy+b+1,w-2,h-2,'#6c6460');px(sx+a+1,sy+b+1,w-2,2,'#a89c90');for(let i=0;i<Math.max(w,h);i+=10)w>h?px(sx+a+i,sy+b+h-5,5,3,'#d8a840'):px(sx+a+w-5,sy+b+i,3,5,'#d8a840')};if(v){P(-2,-14,14,62);P(36,-14,14,62)}else{P(0,-16,48,18);P(0,36,48,14)}if(Math.abs(x-VIS.x)+Math.abs(y-VIS.y)<7)label('仅限步行',sx+24,sy-22,13,'#a8ecff',{bg:1})},
  p(x,y,sx,sy){const l=CM.links&&CM.links.find(l=>l.p[0]===x&&l.p[1]===y),on=l&&plateOn(l),o=on?3:0;px(sx+3,sy+5,42,40,'#1c181c');px(sx+4,sy+4+o,40,36,'#7c7468');px(sx+4,sy+4+o,40,2,'#c8bca4');px(sx+8,sy+8+o,32,28,on?'#5a8c4c':'#8c5a3c');for(let i=0;i<4;i++)px(sx+10+i*8,sy+12+o,4,20,on?'#8ad070':'#d89860');px(sx+4,sy+38+o,40,3,'#4a443e');if(!on&&Math.abs(x-VIS.x)+Math.abs(y-VIS.y)<6)label('压力板',sx+24,sy-8,13,'#ffd0a0',{bg:1})},
@@ -4663,6 +4811,160 @@ EN2.armor=pixE((p,u,c,t,d)=>{const s=Math.sin(t)*u*.02,f=d.id==='r_armor'?'bpm':
 {const say9=(k,who,tx)=>{const f=TALK2[k];if(!f)return;let n=0;TALK2[k]=async function(...a){if(!RS('r_armor').k&&n++%3===1){RS('r_armor').h=1;return sy([who,tx])}return f.apply(this,a)}};
  say9('k_girl3','女孩','矿井里有个穿盔甲的人，老是问还有没有人。我说有，它就走了。……它是不是在等谁呀？');say9('k_merc2','佣兵','听过无名猎人吗？穿着死人的装备，在洞里走了几十年。那身家伙可是极品，坐在车里的人，一辈子都见不着。');say9('k_mute','默城的人','（他在纸上写：避难所里，有铁甲走路的声音。它从来不上来。）')}
 MANUAL.push(['无名猎人','徒步洞穴里的稀有怪。每座洞穴每天早晚各有一次机会出现，在的时候左上角会显示「铁甲声」，走动遇敌就可能碰上。用「引敌铃」能更快遇到。\n它的三件装备「长刀、铠甲、面甲」，只在徒步时发挥全部效果。三件都完好地打倒它，会得到两件。']);
+/* ===================== 改装车间：从装备箱里挑零件，装到车上看样子 ===================== */
+/* 装上或卸下（v 是零件编号，null 是卸下）。返回 {ok,msg}；规则和原来的改装菜单完全一样 */
+const isSp=s=>s==='eng'||s==='cu'||s==='ct',slotGet=(t,s)=>s==='eng'?t.eng:s==='cu'?t.cu:s==='ct'?t.ct||null:t.w[s],slotId=(t,s)=>{const q=slotGet(t,s);return isSp(s)?q:q&&q.p||null},slotPut=(t,s,v)=>{if(s==='eng')t.eng=v;else if(s==='cu')t.cu=v;else if(s==='ct'){if(v)t.ct=v;else delete t.ct}else t.w[s]=v};
+function fitPart(t,s,v){const sp=isSp(s),prev=slotGet(t,s),curId=slotId(t,s),pa=G.pa=G.pa||{};if(!v&&(s==='eng'||s==='cu'))return{ok:0,msg:'这个零件不能空着'};if(v&&!(G.parts[v]>0))return{ok:0,msg:'箱子里没有这件零件'};
+ if(!v)slotPut(t,s,null);else if(sp)slotPut(t,s,v);else{const n=G.parts[v],L=(pa[v]||[]).slice(-n);t.w[s]={p:v,ammo:0,br:false};const full=capA(t,s);t.w[s].ammo=L.length>=n?Math.min(full,L.shift()):full;t.w[s].L=L}
+ if(v&&tover(t)){const nw=tweight(t),ld=tload(t);slotPut(t,s,prev);return{ok:0,over:1,msg:`太重了！${nw}t，最多撑到 ${Math.round(ld*HEAVY*10)/10}t。先拆装甲板，或换更强的引擎`}}
+ if(v&&!sp){pa[v]=t.w[s].L;delete t.w[s].L}
+ if(curId){addInv('parts',curId);if(!sp&&PARTS[curId].ammo)(pa[curId]=pa[curId]||[]).push(prev.ammo)}if(v)addInv('parts',v,-1);t.sp=Math.min(t.sp,tmaxsp(t));return{ok:1,msg:theavy(t)?'改装完成（偏重：不能回避）':'改装完成'}}
+/* 装甲板：n=1 装一块，n=-1 拆一块；g 是 p 普通 / h 蜂窝。野外只能用备件，新装的要修理后才有 SP */
+const plN=(t,g)=>(g==='p'?t.pl:t.hc)||0,plO=g=>g==='p'?PLATE:HONEY;
+function fitPlate(t,g,n,field){const o=plO(g),S=SPARE(),set=v=>{if(g==='p')t.pl=v;else t.hc=v};if(n<0){if(plN(t,g)<=0)return{ok:0,msg:'没有可以拆的装甲板'};set(plN(t,g)-1);S[g]++;t.sp=Math.min(t.sp,tmaxsp(t));return{ok:1,msg:'拆下来了，存进备件'}}
+ if(tweight(t)+o.wt>tload(t)*HEAVY+1e-9)return{ok:0,over:1,msg:'承重不够，装不下了'};if(!S[g]&&field)return{ok:0,msg:'没有备件。野外买不到装甲板'};if(!S[g]&&G.gold<o.p)return{ok:0,msg:'钱不够'};
+ if(S[g])S[g]--;else G.gold-=o.p;set(plN(t,g)+1);if(!field)t.sp+=PLATE.sp;return{ok:1,msg:theavy(t)?'装好了（偏重：不能回避）':'装好了'}}
+/* 假设装上以后的战车，用来预览外观和数值 */
+const tryOn=(t,s,v)=>{const q=Object.assign({},t,{w:Object.assign({},t.w)});slotPut(q,s,isSp(s)?v:v?{p:v,ammo:0,br:false}:null);return q};
+const tierOf=id=>{if(RGK[id])return'g';const p=PARTS[id].p||0;return p<3000?'a':p<9500?'b':p<24000?'c':p<40000?'d':'e'};
+const atkOf=id=>{const p=id&&PARTS[id];return p&&p.atk?p.atk*(p.hits||1):0};
+/* 图标一张一张补，打开时不会卡一下 */
+let _icQ=[],_icT=0;
+function icFill(el){el.querySelectorAll('canvas[data-ic]').forEach(c=>{_icQ.push(c)});if(_icT)return;const go=()=>{const t0=performance.now();while(_icQ.length&&performance.now()-t0<10){const c=_icQ.shift();if(!c.isConnected)continue;const s=partIcon(c.dataset.ic);c.width=s.width;c.height=s.height;c.getContext('2d').drawImage(s,0,0);c.removeAttribute('data-ic')}_icT=_icQ.length?setTimeout(go,0):0};go()}
+const icTag=(id,c)=>`<canvas data-ic="${id}"${c?` class="${c}"`:''} role="img" aria-label="${icOf(id).n}"></canvas>`;
+SLOTN.pl='装甲';
+/* opt：field 野外改装，tab 先打开哪一类 */
+function workshop(t,opt){opt=opt||{};const field=!!opt.field;return new Promise(res=>{
+ const S=[...CHASSIS[t.ch].slots,'eng','cu','ct','pl'],many=G.tanks.length>1&&G.tanks.includes(t),el=document.createElement('div');el.className='panel';el.id='wks';let s=S.includes(opt.tab)?opt.tab:S[0],sel=s!=='pl'&&slotId(t,s)?0:-1,cells=[],drag=null,quiet=0;
+ el.innerHTML=`<div class="hd"><b class="tl">改装车间</b>${many?'<button class="sw" data-d="-1" aria-label="上一辆战车">‹</button>':''}<span>${tname(t)}<i> · ${CHASSIS[t.ch].k}</i></span>${many?'<button class="sw" data-d="1" aria-label="下一辆战车">›</button>':''}<em class="gd"></em><button class="chp"><i>残响</i>芯片</button><div class="bk">✕ 返回</div></div><div class="bd"><div class="lf"><div class="stage"><canvas class="a"></canvas><canvas class="b"></canvas>${S.map(k=>{const m=mountAt(t.ch,k);return m?`<button class="hs" data-s="${k}" aria-label="${SLOTN[k]}安装位置" style="left:${m[0].toFixed(1)}%;top:${m[1].toFixed(1)}%"></button>`:''}).join('')}<div class="pvt">预览</div><i class="fl"></i></div><div class="wt"></div></div><div class="rt"><div class="tb"></div><div class="bx"></div><div class="if"></div></div></div>`;
+ uiRoot.appendChild(el);const $q=q=>el.querySelector(q),ca=$q('canvas.a'),cb=$q('canvas.b'),stage=$q('.stage'),box=$q('.bx');ca.width=cb.width=TAW*TAZ;ca.height=cb.height=TAH*TAZ;
+ const L={el},cur=()=>s==='pl'?null:slotId(t,s),pick_=()=>cells[sel],cand=()=>{const c=pick_();if(!c||c.cur)return null;if(c.g)return Object.assign({},t,c.g==='p'?{pl:plN(t,'p')+1}:{hc:plN(t,'h')+1});return tryOn(t,s,c.off?null:c.id)};
+ const list=()=>{if(s==='pl'){cells=[{id:'plate',g:'p'},{id:'honey',g:'h'}];return}const c=cur(),own=Object.keys(G.parts).filter(id=>PARTS[id]&&PARTS[id].s===s&&G.parts[id]>0).sort((a,b)=>(PARTS[b].p||0)-(PARTS[a].p||0));cells=[];if(c)cells.push({id:c,cur:1});for(const id of own)cells.push({id,n:G.parts[id]});if(c&&s!=='eng'&&s!=='cu')cells.push({off:1})};
+ const bar_=()=>{const q=cand()||t,w=tweight(q),ld=tload(q),mx=ld*HEAVY,f=clamp(w/mx,0,1)*100,m=ld/mx*100,cl=tover(q)?'ov':theavy(q)?'hv':'';$q('.wt').className='wt '+cl;$q('.wt').innerHTML=`<div class="g"><i style="width:${f.toFixed(1)}%"></i><u style="left:${m.toFixed(1)}%"></u></div><span>载重 <b>${w}</b> / ${ld}t${tover(q)?'　太重，开不动':theavy(q)?'　偏重，不能回避':''}</span>`};
+ const draw=()=>{const g=ca.getContext('2d');g.clearRect(0,0,ca.width,ca.height);g.drawImage(tankArt(t.ch,t),0,0);const p=cand();stage.classList.toggle('pv',!!p);if(p){const h=cb.getContext('2d');h.clearRect(0,0,cb.width,cb.height);h.drawImage(tankArt(t.ch,p),0,0)}el.querySelectorAll('.hs').forEach(b=>b.classList.toggle('on',b.dataset.s===s));bar_();$q('.gd').textContent=field?'':G.gold+'G'};
+ const df=(a,b,u)=>{const d=Math.round((b-a)*10)/10;return d?`<em class="${d>0===!u?'up':'dn'}">${d>0?'+':''}${d}</em>`:''};
+ const info=()=>{const c=pick_(),f=$q('.if');if(s==='pl'){const S_=SPARE();if(!c){f.innerHTML=`<p class="d">装甲板挂在车身上，每块 +${PLATE.sp} SP。已装 ${plN(t,'p')+plN(t,'h')} 块。</p>`;return}
+   const o=plO(c.g),n=plN(t,c.g),k=S_[c.g]||0;f.innerHTML=`<h4>${icOf(c.id).n}<small>已装 ${n} 块</small></h4><div class="st two"><span>耐久 <b>+${PLATE.sp} SP</b></span><span>重量 <b>${o.wt}t</b></span><span>${k?`备件 <b>${k} 块</b>`:field?'没有备件':`买一块 <b>${o.p}G</b>`}</span></div>${field?'<p class="d two">野外新装上的，修理后才有 SP</p>':''}<button class="go off l"${n?'':' disabled'}>拆下</button><button class="go"${k||!field?'':' disabled'}>${k||field?'装上':'买来装'}</button>`;return}
+  if(!c&&cells.length){f.innerHTML=`<p class="d">${SLOTN[s]}的位置空着。从箱子里挑一件，点两下或拖到车上。</p>`;return}if(!c){f.innerHTML=`<p class="d">箱子里还没有${SLOTN[s]}。可以去机械店购买，或在地下城里找。</p>`;return}
+  if(c.off){f.innerHTML=`<h4>卸下${SLOTN[s]}</h4><p class="d">放回装备箱，这个位置先空着。</p><button class="go">卸下</button>`;return}
+  const p=PARTS[c.id],o=c.cur?null:cur(),A=[];if(p.atk)A.push(['攻击',p.hits?`${p.atk}×${p.hits}`:p.atk,c.cur?'':df(atkOf(o),atkOf(c.id))]);if(p.ammo||p.atk)A.push(['弹药',p.ammo||'∞',!c.cur&&o&&p.ammo&&PARTS[o].ammo?df(PARTS[o].ammo,p.ammo):'']);if(p.load)A.push(['承重',p.load+'t',c.cur||!o?'':df(PARTS[o].load,p.load)]);if(p.hit!=null)A.push(['命中','+'+p.hit,c.cur||!o?'':df(PARTS[o].hit,p.hit)]);if(p.eva!=null&&p.s==='cu')A.push(['回避','+'+p.eva,c.cur||!o?'':df(PARTS[o].eva||0,p.eva)]);if(p.wt)A.push(['重量',p.wt+'t',c.cur?'':df(o&&PARTS[o].wt||0,p.wt,1)]);
+  const w=t.w&&t.w[s],nt=[p.all?'攻击全体':'',p.bio?'对生物特效':'',p.mech?'对机械特效':'',p.d||''].filter(x=>x).join(' · ');
+  f.innerHTML=`<h4 class="t-${tierOf(c.id)}">${p.n}${c.cur?`<small>${w&&w.br?'已装上 · 损坏':'已装上'}</small>`:''}</h4><div class="st">${A.map(([k,v,d])=>`<span>${k} <b>${v}</b>${d}</span>`).join('')}</div>${nt?`<p class="d">${nt}</p>`:c.cur&&cells.some(x=>x.n)?'<p class="d">想换的话，从箱子里点两下，或直接拖到车上</p>':''}${c.cur?(s==='eng'||s==='cu'?'':'<button class="go off">卸下</button>'):'<button class="go">装上</button>'}`};
+ const boxR=()=>{list();sel=clamp(sel,-1,cells.length-1);$q('.tb').innerHTML=S.map(k=>{const c=k==='pl'?plN(t,'h')?'honey':plN(t,'p')?'plate':null:slotId(t,k);return`<button data-s="${k}" class="${k===s?'on':''}" aria-pressed="${k===s}" aria-label="${SLOTN[k]}">${c?icTag(c):'<i class="no"></i>'}<small>${SLOTN[k]}</small></button>`}).join('');
+  box.innerHTML=cells.map((c,i)=>c.g?`<button class="cl ${c.g==='h'?'t-e':''}" data-i="${i}">${icTag(c.id)}<b class="n">${SPARE()[c.g]?'备件 '+SPARE()[c.g]:field?'无备件':plO(c.g).p+'G'}</b>${plN(t,c.g)?`<b class="e">${plN(t,c.g)}</b>`:''}</button>`:c.off?`<button class="cl off" data-i="${i}" aria-label="卸下"><i class="no"></i></button>`:`<button class="cl t-${tierOf(c.id)}${c.cur?' cur':''}" data-i="${i}">${icTag(c.id)}${c.n>1?`<b class="n">${c.n}</b>`:''}${c.cur?'<b class="e">E</b>':''}</button>`).join('')||'<p class="em">空的</p>';icFill(el);mark()};
+ const mark=()=>{box.querySelectorAll('.cl').forEach(b=>b.classList.toggle('on',+b.dataset.i===sel));const b=box.querySelector('.on');if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'});info();draw()};
+ const choose=i=>{sel=i;sfx('move');mark()},tab=k=>{if(k===s)return;s=k;sel=cur()?0:-1;sfx('move');boxR();const b=$q('.tb .on');if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'})};
+ const shake=c=>{stage.classList.remove('clank','nope');void stage.offsetWidth;stage.classList.add(c)};
+ const spark=dn=>{const m=mountAt(t.ch,s)||[50,50],fl=$q('.fl');fl.style.left=m[0]+'%';fl.style.top=m[1]+'%';sfx(dn?'brk':'fix');shake('clank')};
+ const fit=dn=>{const c=pick_();if(!c)return;if(c.g){const r=fitPlate(t,c.g,dn?-1:1,field);if(!r.ok){sfx('no');shake('nope');toast(r.msg);return}spark(dn);boxR();toast(r.msg);return}const v=c.off||c.cur?null:c.id;if(c.cur&&(s==='eng'||s==='cu'))return;const r=fitPart(t,s,v);if(!r.ok){sfx('no');shake('nope');toast(r.msg);return}spark(!v);sel=v?0:-1;boxR();toast(r.msg)};
+ L.done=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(drag&&drag.g)drag.g.remove();popLayer(L);res()};
+ const ok=()=>topLayer()===L;
+ el.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{if(!ok())return;const T=G.tanks,n=T[(T.indexOf(t)+ +b.dataset.d+T.length)%T.length],r0=res;res=()=>{workshop(n,{field,tab:s}).then(r0)};L.done()});
+ $q('.bk').onclick=()=>{if(ok())L.done()};$q('.chp').onclick=async()=>{if(!ok())return;await menuLoop({title:'残响芯片 · '+tname(t),items:()=>{const I=chipItems(t);return I.length?I:[{t:'先装上武器，才能装芯片',dis:1}]}});boxR()};
+ el.addEventListener('click',e=>{if(!ok()||performance.now()<quiet)return;const h=e.target.closest('.hs'),b=e.target.closest('.tb button'),c=e.target.closest('.cl'),g=e.target.closest('.go');if(h){if(h.dataset.s===s&&cand())fit();else tab(h.dataset.s)}else if(b)tab(b.dataset.s);else if(c){const i=+c.dataset.i;if(i===sel&&!cells[i].cur)fit();else choose(i)}else if(g)fit(g.classList.contains('l'))});
+ /* 拖动：手机竖屏往上拖，横屏往左拖；鼠标随便拖 */
+ box.addEventListener('pointerdown',e=>{const c=e.target.closest('.cl');if(!c||!ok()||e.button>0)return;const i=+c.dataset.i;if(!cells[i]||cells[i].cur||cells[i].off)return;drag={i,x:e.clientX,y:e.clientY,id:e.pointerId,t:e.pointerType}});
+ const over=e=>{const r=stage.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom};
+ const mv=e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.g){const side=$q('.rt').getBoundingClientRect().left>stage.getBoundingClientRect().left+20,go=drag.t==='mouse'?Math.hypot(dx,dy)>8:side?dx<-10&&Math.abs(dx)>Math.abs(dy):dy<-10&&Math.abs(dy)>Math.abs(dx);if(!go)return;if(sel!==drag.i){sel=drag.i;mark()}const s_=partIcon(cells[drag.i].id),c=mk(s_.width,s_.height);c.getContext('2d').drawImage(s_,0,0);c.className='wkg';uiRoot.appendChild(c);drag.g=c;el.classList.add('dg');sfx('move')}
+  drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';stage.classList.toggle('ov',over(e));e.preventDefault()};
+ const up=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.g)return;d.g.remove();el.classList.remove('dg');stage.classList.remove('ov');quiet=performance.now()+260;if(e.type==='pointerup'&&over(e))fit()};
+ addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ /* 键盘：方向键在格子里走，走到头就换一类 */
+ L.nav=d=>{const B_=[...box.querySelectorAll('.cl')];if(sel<0&&B_.length)return choose(0);const a=B_[Math.max(0,sel)];if(!a)return tab(S[(S.indexOf(s)+(d===1||d===2?1:S.length-1))%S.length]);const r=a.getBoundingClientRect(),V=[[0,-1],[1,0],[0,1],[-1,0]][d];let best=null,bd=1e9;B_.forEach((b,i)=>{const q=b.getBoundingClientRect(),x=q.left-r.left,y=q.top-r.top,al=x*V[0]+y*V[1],off=Math.abs(x*V[1])+Math.abs(y*V[0]);if(al>4&&off<al+4&&al+off*3<bd){bd=al+off*3;best=i}});if(best!=null)choose(best);else if(d===1||d===3)tab(S[(S.indexOf(s)+(d===1?1:S.length-1))%S.length])};
+ L.key=k=>{if(k==='A'){if(cand())fit()}else if(cand()){sel=cur()?0:-1;sfx('move');mark()}else L.done()};
+ pushLayer(L);boxR();sfx('ok')})}
+modTank=function(t,opt){return workshop(t,opt)};
+/* ===================== 战斗和地图上的小战车：跟着装备变样（体素） ===================== */
+/* 坐标：X 左右，Y 向前，Z 向上。每个零件函数 (q,x,y,z,s,C)：安装点、大小、上色（损坏时会熏黑） */
+const VC_='rgb(110,236,254)',VP_='rgb(186,130,254)',VW_='rgb(255,250,254)',VK='#3a363e',VG_='#5a555e';
+const VD={};
+const vY=(q,x,z,y0,y1,r,c)=>q.cylY(y0,y1,x,z,r,c);
+/* 单管炮：L 长 r 半径 bk 炮口形状 col 颜色 bd 色环 */
+const vGun=S=>(q,x,y,z,s,C,hc)=>{const L=S.L*1.32*s,r=S.r*s,c=C(S.col||hc),m=C(S.mc||VK),e=y+L;vY(q,x,z,y,y+2.2*s,r*1.5,c);vY(q,x,z,y,e,r,c);if(S.ev)vY(q,x,z,y+L*.4,y+L*.4+2.2*s,r*1.4,C(dk(S.col||hc,.12)));for(const[p,w,b]of S.bd||[])vY(q,x,z,y+L*p,y+L*p+Math.max(.5,w*s),r+.32*s,C(b));const k=S.bk||0;if(k<2)vY(q,x,z,e-(k?2:1.1)*s,e,r+(k?.65:.4)*s,m);else{const R=r+(k===3?1.05:.7)*s;vY(q,x,z,e-3.4*s,e-2.2*s,R*.94,m);vY(q,x,z,e-1.5*s,e,R,m)}if(S.fx)S.fx(q,x,y,z,s,C,L,r);vY(q,x,z,e-.5,e,r*.66,'#0c080e');return[x,e,z]};
+const vRap=(L,r)=>(q,x,y,z,s,C,hc)=>{const l=L*1.3*s,R=r*s,o=R*1.25,P=[[-o,-o*.7],[o,-o*.7],[0,o]];vY(q,x,z,y,y+2*s,R*2.7,C(hc));for(const[a,b]of P)vY(q,x+a,z+b,y,y+l,R,C(VK));for(const p of[.5,.93])vY(q,x,z,y+l*p-.4,y+l*p+.4,R*2.5,C(VG_));for(const[a,b]of P){vY(q,x+a,z+b,y+l*.93,y+l+.6,R*1.05,C('#2e2a32'));vY(q,x+a,z+b,y+l+.2,y+l+.6,R*.6,'#0c080e')}return[x,y+l,z]};
+const vMor=(L,r,c,bd)=>(q,x,y,z,s,C,hc)=>{const l=L*s,R=r*s,a=.84,b=.542,ed=C(VK),bc=C(c||hc),bb=C(bd||VG_);q.box(x-R,y-.5,z-R*.8,R*2,2.6*s,R*1.3,C(VG_));q.fill(x-R*1.4,x+R*1.4,y-1,y+l+R,z-R,z+l*b+R*1.4,(X,Y,Z)=>{const u=Y-y,v=Z-z,t=u*a+v*b,d=Math.hypot(X-x,-u*b+v*a);if(t<0||t>l)return null;const rr=t>l-1.3*s?R*1.3:R;if(d>rr)return null;if(t>l-.8&&d<R*.92)return'#0c080e';return t>l-1.3*s?ed:t>l*.5&&t<l*.5+1*s?bb:bc});return[x,y+l*a,z+l*b]};
+Object.assign(VD,{c37:vGun({L:9,r:1.15}),c57:vGun({L:10.2,r:1.3,bk:1}),c75:vGun({L:11.2,r:1.4,bk:2}),c90:vGun({L:12,r:1.55,bk:2,ev:1}),c120:vGun({L:13.2,r:1.8,bk:1,ev:1,bd:[[.72,.8,'#8a8478']]}),
+ c75h:vGun({L:14.6,r:1.25,bk:2,col:'#7a8a94',bd:[[.3,.9,'#4a9ad8'],[.46,.9,'#4a9ad8'],[.62,.9,'#4a9ad8']]}),c105:vGun({L:12.8,r:1.7,bk:3,col:'#5c5a64',bd:[[.3,.7,'#ffd23a'],[.46,.7,'#ffd23a'],[.62,.7,'#ffd23a']]}),
+ c128:vGun({L:14,r:1.9,bk:2,col:'#c8dcea',mc:'#7c98b4',bd:[[.42,.8,'#6ac0f0'],[.6,.8,'#6ac0f0']]}),c155:vGun({L:15,r:2.1,bk:3,col:'#3e4660',mc:'#2a2e40',bd:[[.4,.8,VC_],[.54,.8,VC_],[.68,.8,VP_]]}),
+ zero:vGun({L:12.4,r:1.45,bk:1,col:'#ded8c8',mc:'#6c6870',bd:[[.45,.6,'#c8402c'],[.58,.6,'#c8402c'],[.71,.6,'#c8402c']],fx(q,x,y,z,s,C){q.box(x-.8*s,y+1.4*s,z+1.4*s,1.6*s,3*s,1.5*s,C('#4c4a54')).box(x-.6*s,y+4.2*s,z+1.7*s,1.2*s,.6,1*s,C(GLOW))}}),
+ r57:vRap(9.4,.72),r75:vRap(10.6,.86),r120:vRap(11.8,1.06),m75:vMor(6,1.9),m120:vMor(7,2.3,null,'#b8863c'),m155:vMor(8,2.75,'#5a5662','#d8582c')});
+/* 副炮 */
+const vPost=(q,x,y,z,s,C)=>{q.cylZ(x,y,1.5*s,z,z+.7*s,C(VG_)).cylZ(x,y,.8*s,z,z+1.5*s,C(VG_));return z+2*s};
+const vGat=(R,L,n,c)=>(q,x,y,z,s,C)=>{const h=vPost(q,x,y,z,s,C)+.4*s;q.box(x-R*s,y-2.6*s,h-R*s,R*2*s,3.4*s,R*2*s,C(c));for(let i=0;i<n;i++){const a=i/n*6.283+.4;vY(q,x+Math.cos(a)*R*.68*s,h+Math.sin(a)*R*.68*s,y,y+L*s,R*.36*s,C(i&1?VK:'#55505a'))}for(const p of[.45,.92])vY(q,x,h,y+L*p*s-.4,y+L*p*s+.4,R*1.08*s,C('#7a7680'));return[h,y+L*s]};
+Object.assign(VD,{
+ mg(q,x,y,z,s,C){const h=vPost(q,x,y,z,s,C);q.box(x-.9*s,y-2.8*s,h-.7*s,1.8*s,3.8*s,1.6*s,C('#5c5a62')).box(x+.9*s,y-1.6*s,h-1*s,1.6*s,2.2*s,1.7*s,C('#6c7a50'));vY(q,x,h,y+1*s,y+4.6*s,.72*s,C(VK));vY(q,x,h,y+4*s,y+7*s,.5*s,C(VK));return[x,y+7*s,h]},
+ mg2(q,x,y,z,s,C){const h=vPost(q,x,y,z,s,C);q.box(x-1.7*s,y-2.8*s,h-.7*s,3.4*s,3.8*s,1.7*s,C('#5c5a62')).box(x+1.7*s,y-1.8*s,h-1*s,1.6*s,2.4*s,1.9*s,C('#6c7a50'));for(const a of[-1,1]){vY(q,x+a*s,h,y+1*s,y+4.8*s,.74*s,C(VK));vY(q,x+a*s,h,y+4*s,y+7.4*s,.52*s,C(VK))}return[x,y+7.4*s,h]},
+ gat(q,x,y,z,s,C){const[h,e]=vGat(1.35,6.6,5,'#6c6a72')(q,x,y,z,s,C);q.box(x+1.3*s,y-2*s,h-1.4*s,1.7*s,2.6*s,2.2*s,C('#8a7848'));return[x,e,h]},
+ gat2(q,x,y,z,s,C){const[h,e]=vGat(1.85,8.2,6,'#4c4a56')(q,x,y,z,s,C);q.cylX(x+1.6*s,x+3.6*s,y-1.4*s,h-.6*s,2*s,C('#8a7848')).cylX(x+3.5*s,x+3.8*s,y-1.4*s,h-.6*s,.9*s,C('#d8b04c'));return[x,e,h]},
+ flame(q,x,y,z,s,C){const h=vPost(q,x,y,z,s,C);for(const a of[-1.15,1.15])q.cylZ(x+a*s,y-2*s,1.1*s,h-1.2*s,h+2.6*s,C('#d0442e')).cylZ(x+a*s,y-2*s,.6*s,h+2.6*s,h+3.1*s,C('#8a8890'));vY(q,x,h,y-1*s,y+4.6*s,.72*s,C('#6c6a72'));vY(q,x,h,y+4.4*s,y+6.4*s,1.2*s,C('#c88f3c'));q.ball(x,y+7.4*s,h,.95*s,1.7*s,.95*s,C(GLOWY)).ball(x,y+8.4*s,h,.6*s,1.3*s,.6*s,C(GLOW));return[x,y+8*s,h]},
+ arc(q,x,y,z,s,C){const h=vPost(q,x,y,z,s,C);q.box(x-1.5*s,y-3*s,h-1.2*s,3*s,3.6*s,2.8*s,C('#4c5a68'));vY(q,x,h,y+.4*s,y+5.6*s,.7*s,C('#6c5a4c'));for(let i=0;i<4;i++)vY(q,x,h,y+(.9+i*1.25)*s,y+(1.6+i*1.25)*s,1.3*s,C('#d08a3c'));q.ball(x,y+6.8*s,h,1.6*s,1.6*s,1.6*s,C(VC_));return[x,y+7.6*s,h]},
+ beam(q,x,y,z,s,C){const h=vPost(q,x,y,z,s,C)+.3*s;q.box(x-1.5*s,y-3.4*s,h-1*s,3*s,7*s,2.3*s,C('#e4e8ee')).box(x-1.7*s,y-2.4*s,h-.3*s,3.4*s,4.6*s,.7*s,C('#3a9ad8')).box(x-.5*s,y-2.4*s,h+1.3*s,1*s,3.4*s,.8*s,C('#3a9ad8'));vY(q,x,h,y+3.6*s,y+5.4*s,.8*s,C('#5c6a7c'));vY(q,x,h,y+5.2*s,y+6.6*s,1.4*s,C('#4c5a6c'));vY(q,x,h,y+6*s,y+6.9*s,1.05*s,C(VC_));return[x,y+7*s,h]}});
+/* 特装：底座中心，占地约 10x6 */
+const vCap=(q,a,b,r,c)=>{const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],L=d[0]**2+d[1]**2+d[2]**2;q.fill(Math.min(a[0],b[0])-r,Math.max(a[0],b[0])+r,Math.min(a[1],b[1])-r,Math.max(a[1],b[1])+r,Math.min(a[2],b[2])-r,Math.max(a[2],b[2])+r,c,(X,Y,Z)=>{const t=clamp(((X-a[0])*d[0]+(Y-a[1])*d[1]+(Z-a[2])*d[2])/L,0,1);return Math.hypot(X-a[0]-d[0]*t,Y-a[1]-d[1]*t,Z-a[2]-d[2]*t)<=r})};
+const vRail=(q,x,y,z,s,C,c,g,L,w)=>{q.box(x-1.7*w*s,y-3.4*s,z-1.7*w*s,3.4*w*s,3.2*s,3.4*w*s,C(c));q.box(x-1*w*s,y-.4*s,z-1.5*w*s,2*w*s,L*s,1.1*w*s,C('#8a94a4')).box(x-1*w*s,y-.4*s,z+.4*w*s,2*w*s,L*s,1.1*w*s,C('#b0bac8')).box(x-.7*w*s,y-.4*s,z-.4*w*s,1.4*w*s,(L-.2)*s,.8*w*s,C(g));for(const p of[.25,.55,.85])q.box(x-1.3*w*s,y+(L*p-.4)*s,z-1.8*w*s,2.6*w*s,.8*s,3.5*w*s,C(c));return[x,y+L*s,z]};
+const vMail=(q,x,y,z,s,C,c,gold)=>{q.box(x-1.4*s,y-1.6*s,z,2.8*s,3*s,1*s,C(VG_));q.fill(x-2.7*s,x+2.7*s,y-3.6*s,y+2.6*s,z+.8*s,z+6.7*s,(X,Y,Z)=>gold&&(Math.abs(Y-y+2.6*s)<.5*s||Math.abs(Y-y-1.4*s)<.5*s)?C('#d8b04c'):C(c),(X,Y,Z)=>Z<z+4*s||(X-x)**2+(Z-z-4*s)**2<(2.7*s)**2);q.box(x+2.5*s,y-1.8*s,z+1.9*s,.5*s,2.8*s,2*s,C('#f4ead0')).box(x-3*s,y-1.8*s,z+1.9*s,.5*s,2.8*s,2*s,C('#f4ead0')).box(x-1.2*s,y-3.9*s,z+3.4*s,2.4*s,.6*s,.7*s,C('#2a1a1c'))};
+Object.assign(VD,{
+ rocket(q,x,y,z,s,C,hc,bc){q.box(x-5*s,y-2.6*s,z,10*s,5*s,5.4*s,C(bc||'#74704c'));for(let i=0;i<3;i++)for(let j=0;j<2;j++){const a=x+(i-1)*3.2*s,b=z+(1.5+j*2.5)*s;vY(q,a,b,y+2*s,y+2.7*s,1.25*s,'#1c161c');vY(q,a,b,y+2.2*s,y+3.8*s,.95*s,C('#d8502e'));vY(q,a,b,y-2.8*s,y-2.2*s,.95*s,'#1c161c')}return[x,y+4*s,z+3*s]},
+ missile(q,x,y,z,s,C){q.box(x-4.8*s,y-3*s,z,9.6*s,5.6*s,1.3*s,C('#4c5468'));for(let i=0;i<4;i++){const a=x+(i-1.5)*2.5*s,b=z+2.5*s;vY(q,a,b,y-4*s,y+2.6*s,1.15*s,C('#f0ece4'));vY(q,a,b,y-2.6*s,y-1.6*s,1.3*s,C('#3c4a6c'));vY(q,a,b,y+2.4*s,y+3.8*s,.95*s,C('#e0603a'));vY(q,a,b,y+3.8*s,y+4.9*s,.5*s,C('#e0603a'));vY(q,a,b,y-4.2*s,y-3.6*s,.7*s,'#1c161c')}return[x,y+4*s,z+3*s]},
+ missile2(q,x,y,z,s,C){q.box(x-2*s,y-1.6*s,z,4*s,3*s,1.4*s,C(VG_));const R=4*s,cz=z+4.6*s,hex=(X,Z)=>{const a=Math.abs(X-x),b=Math.abs(Z-cz);return b<R*.866&&a*.866+b*.5<R*.866};q.fill(x-R,x+R,y-3.2*s,y+3*s,cz-R,cz+R,(X,Y,Z)=>Y>y+2.5*s?C('#d8a030'):Math.abs(Y-y+1.4*s)<.7*s?C('#e0a830'):Y<y-2.8*s?C('#55515c'):C('#3c3a44'),(X,Y,Z)=>hex(X,Z));for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=x+(i*2.1+(j&1?1.05:0)-.35*Math.abs(j))*s,b=cz+j*2*s;vY(q,a,b,y+2.4*s,y+3.2*s,.85*s,'#1c161c');vY(q,a,b,y+2.6*s,y+3.7*s,.6*s,C((i+j)&1?'#e0603a':'#f0ece4'))}return[x,y+3.6*s,cz]},
+ rail(q,x,y,z,s,C){q.box(x-1.3*s,y-1.6*s,z,2.6*s,3*s,3*s,C(VG_));return vRail(q,x,y,z+4.6*s,s,C,'#4c5a70',VC_,9,1.05)},
+ rail2(q,x,y,z,s,C){q.box(x-3.6*s,y-2*s,z,7.2*s,3.6*s,1.6*s,C(VG_));vRail(q,x-2.3*s,y,z+3.6*s,s,C,'#4a4468',VP_,10,1);const r=vRail(q,x+2.3*s,y,z+3.6*s,s,C,'#4a4468',VP_,10,1);return[x,r[1],r[2]]},
+ mailgun(q,x,y,z,s,C){vMail(q,x,y,z,s,C,'#d03c2e');const h=z+3.8*s;vY(q,x,h,y+2.4*s,y+5*s,1.7*s,C('#8c2a24'));vY(q,x,h,y+4.4*s,y+5.6*s,2.1*s,C(VK));vY(q,x,h,y+5*s,y+5.8*s,1.4*s,'#0c080e');q.box(x+2.3*s,y-2.4*s,z+5*s,.9*s,.8*s,3*s,C('#e8c04a')).box(x+2.3*s,y-1.8*s,z+6.8*s,.9*s,1.6*s,1.2*s,C('#e8c04a'));return[x,y+6*s,h]},
+ stampgun(q,x,y,z,s,C){vMail(q,x,y,z,s*1.12,C,'#357058',1);const h=z+4.2*s;vY(q,x,h,y+2.8*s,y+4.4*s,1.8*s,C(VK));vY(q,x,h,y+4.2*s,y+5.4*s,3.2*s,C('#d8b04c'));q.fill(x-3*s,x+3*s,y+5.2*s,y+5.9*s,h-3*s,h+3*s,(X,Y,Z)=>{const d=Math.hypot(X-x,Z-h)/s;return d>2.9?null:d>2.1&&d<2.7||d<1.5&&Math.abs(((Z-h)/s+9)%1.3-.5)<.4?C('#c03a2e'):C('#f0e6d0')});return[x,y+6*s,h]},
+ sun(q,x,y,z,s,C){q.box(x-2.4*s,y-1.6*s,z,4.8*s,3*s,1.4*s,C('#5c4a3c'));const h=z+5.2*s;for(let i=0;i<8;i++){const a=i*.785+.39;vCap(q,[x+Math.cos(a)*3.4*s,y,h+Math.sin(a)*3.4*s],[x+Math.cos(a)*4.9*s,y,h+Math.sin(a)*4.9*s],.55*s,C(i&1?'#f0b83c':'#e0882c'))}vY(q,x,h,y-1.1*s,y+1.1*s,3.7*s,C('#d8a03c'));vY(q,x,h,y-1.5*s,y+1.6*s,2.5*s,C(GLOWY));vY(q,x,h,y-1.7*s,y+1.9*s,1.2*s,C(VW_));return[x,y+2*s,h]},
+ smk(q,x,y,z,s,C){q.box(x-4.6*s,y-2.4*s,z,9.2*s,4.8*s,1.8*s,C('#5c6450'));for(let i=0;i<3;i++)for(const b of[-1.2,1.2]){const a=x+(i-1)*3*s;vCap(q,[a,y+b*s,z+1.6*s],[a+(i-1)*.8*s,y+(b+1.4)*s,z+4.6*s],1*s,C('#7c8468'));q.ball(a+(i-1)*.9*s,y+(b+1.6)*s,z+5.2*s,.8*s,.8*s,.6*s,'#16121a')}return[x,y+3*s,z+5*s]},
+ decoy(q,x,y,z,s,C){q.box(x-4.4*s,y-2.4*s,z,8.8*s,4.8*s,2.2*s,C('#4c5a68'));for(const a of[-3.2,-1.2])for(const b of[-1.1,1.1])q.cylZ(x+a*s,y+b*s,.8*s,z+2.2*s,z+3.6*s,C('#8a94a0')).cylZ(x+a*s,y+b*s,.6*s,z+3.6*s,z+4.8*s,C('#e8c04a'));const c=[x+2.2*s,y,z+7*s],R=3*s;q.cylZ(c[0],y,.5*s,z+2*s,z+5*s,C('#b8c0c8'));q.fill(c[0]-R,c[0]+R,y-R,y+R,c[2]-R,c[2]+R,(X,Y,Z)=>Z>c[2]?C('#eef6fc'):C('#9cb0c0'),(X,Y,Z)=>Math.abs(X-c[0])+Math.abs(Y-y)+Math.abs(Z-c[2])*.9<R);return[x,y+2*s,z+5*s]},
+ weld(q,x,y,z,s,C){q.box(x-2.8*s,y-2.4*s,z,5.6*s,4.8*s,1.2*s,C(VG_)).cylZ(x,y,2*s,z+1.2*s,z+2.2*s,C('#e08a2c'));const a=[x,y-.4*s,z+2*s],b=[x,y-2.4*s,z+7*s],c=[x,y+3.6*s,z+8*s],d=[x,y+5*s,z+5.4*s];vCap(q,a,b,1.05*s,C('#e08a2c'));vCap(q,b,c,.9*s,C('#e89a3c'));vCap(q,c,d,.6*s,C('#8a8890'));for(const p of[b,c])q.cylX(x-1.4*s,x+1.4*s,p[1],p[2],1.15*s,C('#4c464e'));q.ball(x,d[1]+.2*s,d[2]-.6*s,.8*s,.8*s,.8*s,C(VC_));return d}});
+/* 引擎：露在车尾 */
+const vEng=(c,t,n,o)=>(q,x,y,z,s,C)=>{o=o||{};const w=(4.6+n*.35)*s;q.box(x-w/2,y-1.5*s,z,w,3*s,1.7*s,C(c)).box(x-w/2+.5*s,y-.6*s,z+1.7*s,w-1*s,1.2*s,.9*s,C(t));for(let i=0;i<n;i++){const a=x-w/2+(i+.5)*w/n;for(const b of[-1.1,1.1])q.cylZ(a,y+b*s,Math.min(.55*s,w/n*.42),z+1.7*s,z+2.6*s,C(o.cy||'#a4a2aa'))}for(let i=0;i<(o.p||2);i++){const a=x+(i-((o.p||2)-1)/2)*(w/(o.p||2));vCap(q,[a,y-1.4*s,z+.6*s],[a,y-2*s,z+(o.h||2.4)*s],.45*s,C(o.pc||'#6c6468'))}if(o.tb)q.cylX(x+w/2-.4*s,x+w/2+1.2*s,y,z+1.6*s,1.6*s,C('#a8b0b8')).cylX(x+w/2+1*s,x+w/2+1.4*s,y,z+1.6*s,.7*s,'#17141c')};
+Object.assign(VD,{v8:vEng('#6c7a5c','#c8402c',3),v12:vEng('#5c7a8c','#c8402c',4,{p:3}),v16:vEng('#8c5a48','#e8b43c',5,{p:4,pc:'#d8a83c',h:3}),turbo:vEng('#5a5c68','#4a9ad8',4,{tb:1}),ghost:vEng('#3a3448','#9a78e0',4,{cy:'#5a5270',pc:'#3a3448',h:1.4}),
+ gas(q,x,y,z,s,C){const h=z+2.1*s;q.cylX(x-3.2*s,x+3.4*s,y,h,1.9*s,C('#8a94a0')).cylX(x-1.6*s,x-1*s,y,h,2.15*s,C('#5c6470')).cylX(x+1.2*s,x+3.2*s,y,h,2.2*s,C('#c87a3c')).cylX(x+3*s,x+3.6*s,y,h,1.5*s,C(GLOWY)).cylX(x-3.5*s,x-3*s,y,h,1.4*s,C('#d8e0e8')).box(x-.6*s,y-2.4*s,z+1.4*s,1.2*s,1*s,1.4*s,C(GLOW))},
+ fusion(q,x,y,z,s,C){q.cylZ(x,y,2.2*s,z,z+1.1*s,C('#4c5a70')).cylZ(x,y,1.5*s,z+1.1*s,z+4.4*s,C(VC_)).cylZ(x,y,2*s,z+4.4*s,z+5.2*s,C('#4c5a70'));for(const a of[-1.9,1.9])q.cylZ(x+a*s,y,.45*s,z+1*s,z+4.6*s,C('#c8d0dc'))}});
+/* 火控 */
+const vCu=(k,c,l)=>(q,x,y,z,s,C)=>{q.box(x-1.5*s,y-1.3*s,z,3*s,2.6*s,1.5*s,C(c));for(const a of k?[-.75,.75]:[0])vY(q,x+a*s,z+.8*s,y+1.1*s,y+1.8*s,.62*s,C(l));if(k===1)q.box(x-1.9*s,y-.6*s,z+1.5*s,3.8*s,1.3*s,.9*s,C('#5c6e34')).cylZ(x+1.2*s,y-.6*s,.35*s,z+2.4*s,z+4.4*s,C('#d8d0c0')).box(x+.8*s,y-1*s,z+4.2*s,.9*s,.9*s,.9*s,C('#e8902c'));if(k===2||k===3){q.cylZ(x,y-.3*s,.4*s,z+1.5*s,z+2.7*s,C('#8a8890'));q.fill(x-2.1*s,x+2.1*s,y-2.4*s,y+1.8*s,z+2.6*s,z+3.8*s,C(k===3?'#6cd8b4':'#d4d8e0'),(X,Y,Z)=>Math.hypot(X-x,Y-y+.3*s)<(1.1+(Z-z-2.6*s)/s*.9)*s);if(k===3)q.cylZ(x,y-.3*s,.45*s,z+3.7*s,z+4.9*s,C('#7af0c0'))}if(k===4){const h=z+3.2*s;q.ball(x,y,h,1.8*s,1.8*s,1.8*s,C('#eee6fa'));q.fill(x-1.1*s,x+1.1*s,y,y+2*s,h-1.1*s,h+1.1*s,C(VP_),(X,Y,Z)=>Y>y+.9*s&&Math.hypot(X-x,Z-h)<1.05*s&&Math.hypot(X-x,Y-y,Z-h)<1.95*s);vY(q,x,h,y+1.6*s,y+2.1*s,.45*s,'#1c1028')}};
+['#6c6a72','#86a04c','#5c6a7c','#4c5a70','#5a4c78'].forEach((c,i)=>VD['cu'+(i+1)]=vCu(i,c,['#9ce0e8','#9ce0e8','#ffd27a','#7af0c0','#d8a8ff'][i]));
+/* 车身：只画底盘和炮塔，零件另外装。fr 前装甲斜面 [Y0,斜率,x0,x1,z顶] */
+const VW={
+ wolf:{d:[24,26,16],m:{main:[12,16.6,9.8,1],sub:[15.4,12.4,13,.86],cu:[9.4,8.6,14.4,.95],eng:[15.4,2.7,7,.92]},fr:[23.6,1.1,4.5,19.5,6.6],rr:[.8,4.4,19.6,3.2,6.4],sd:[5,18.2,4.2,2.4,4.2]},
+ rhino:{d:[28,29,18],m:{main:[14,17.4,11,1.12],sub:[17.4,8,16.4,.95],se:[10.2,7.4,15,.82],cu:[10.4,13.6,15,.95],eng:[16.8,2.6,8,1.1]},fr:[27.4,1.2,5.5,22.5,7.6],rr:[.6,6.4,21.6,3.2,7.6],sd:[5,20,4,2.6,4.2]},
+ mouse:{d:[24,28,17],m:{sub:[12,17.4,9,1.08],se:[12,3.9,7,.95],cu:[16,9.4,16.4,.85],eng:[21,4.4,7.2,.74],eng2:3},fr:[27,.9,5.5,18.5,6.4],rr:[.2,5.4,18.6,3.2,6.8],bc:1},
+ bison:{d:[32,33,21],m:{main:[16,20.8,13,.94,4],sub:[20.4,8,20.4,1.02],se:[11.4,8,18.2,.92],cu:[11.6,14.2,18.2,1],eng:[16,2.5,9.4,1.2]},fr:[32,1.2,6.5,25.5,9],rr:[.6,8.4,23.6,3.2,8.8],sd:[8,20.2,2.4,2.8,4.6]},
+ sled:{d:[26,34,16],m:{main:[13,13.4,17.2,.86],sub:[13,21.6,8.4,.98],se:[13,5.2,13,.84],cu:[17.6,10.8,15.2,.82],eng:[23.2,5.4,6.2,.78],eng2:2.8},fr:[31.6,.8,5.5,20.5,6.4],rr:[.8,5.4,20.6,3.2,7.4],sd:[4,13.4,3.9,1.8,4]}};
+const VH={
+ wolf(q,C,L,D,tk){tk(0,5,1,23,6);tk(19,5,1,23,6);q.box(4,1.6,3,16,20,4,C).fill(4,20,18,23.4,3,7,L,(X,Y,Z)=>Z-3<(23.6-Y)*1.1).box(0,2,6,5,19,1.2,D).box(19,2,6,5,19,1.2,D).cylZ(12,11,7,7,11.6,C).cylZ(12,10.6,5.6,11.6,13,L).cylZ(9.4,8.6,2,13,14.4,D).box(17,4,13,.9,.9,6,'#d8d0c0').box(17.6,4.2,17,.6,3.4,1.6,'#e07a2c').box(6,22.6,5,2,.9,1.6,'#ffe49a').box(16,22.6,5,2,.9,1.6,'#ffe49a').box(6,2,7,5,3,2.4,'#8a6a42').fill(5.4,8,9,12.6,8,10.6,'#f0e4c8',(X,Y,Z)=>X<5.9)},
+ rhino(q,C,L,D,tk){tk(0,6,1,26,7);tk(22,6,1,26,7);q.box(5,1.4,3,18,24,5,C).box(0,1.4,6,28,24,2,D).fill(5,23,22,27,3,8,L,(X,Y,Z)=>Z-3<(27.4-Y)*1.2).box(0,6,2.6,.8,14,4,L).box(27.2,6,2.6,.8,14,4,L).fill(6,22,4,19,8,14,C,(X,Y,Z)=>Math.abs(X-14)<8.2-(Z-8)*.35&&Y<19-(Z-8)*.4).box(8,5,14,12,10.6,1,L).cylZ(17.4,8,2.4,14,16.4,D).box(7,26,5,2.4,1,2,'#ffe49a').box(18.6,26,5,2.4,1,2,'#ffe49a').box(6,1.8,8,5,2.4,3,'#7a5c3c').box(21,4.6,14,.9,.9,7,'#d8d0c0');for(let i=0;i<6;i++)q.box(13-i*.05+i*.15,26.4+i*.42,3.2+i*i*.13,2.2-i*.3,1,1.7-i*.2,i<1?'#b09a7c':'#efe4d0')},
+ mouse(q,C,L,D,tk,fr){const wh=(x,y)=>{q.cylX(x,x+5,y,3.6,3.6,(X,Y,Z)=>((Math.atan2(Z-3.6,Y-y)*3+fr*2)|0)%2?'#332e30':'#443e3e').cylX(x,x+5,y,3.6,1.5,'#b0a898')};wh(0,5);wh(19,5);wh(0,20);wh(19,20);const T_='#5c5650';q.box(5,1,3,14,23,4,C).fill(5,19,18,26,3,8.6,L,(X,Y,Z)=>Z-3<(27-Y)*.9).box(5,8,7,1,9,4,C).box(18,8,7,1,9,4,C).box(6,8,7,12,8,1,'#4c3a30').box(5,7,7,1,1,9,T_).box(18,7,7,1,1,9,T_).box(5,7,15.4,14,1,1,T_).box(5,15,7,1,1,8,T_).box(18,15,7,1,1,8,T_).box(5,15,15.4,14,1,1,T_).box(5,7,15.4,1,9,1,T_).box(18,7,15.4,1,9,1,T_).box(6,14.6,8,12,.7,4,'#9cc4cc').box(7,25.4,5,2,1,1.8,'#ffe49a').box(15,25.4,5,2,1,1.8,'#ffe49a');for(const x of[8.4,14])q.cylY(14.8,16.4,x+.8,17.4,1.1,'#ffe49a');q.box(18.4,1.4,6.6,5.2,7.4,.8,D).box(.4,1.4,6.6,5.2,7.4,.8,D)},
+ bison(q,C,L,D,tk){tk(0,8,1,30,8);tk(24,8,1,30,8);q.box(7,1.4,3,18,28,6,C).box(0,1.4,7,32,28,2.4,D).fill(6,26,26,31.6,3,9.4,L,(X,Y,Z)=>Z-3<(32-Y)*1.2).box(0,5,3,.9,18,4,L).box(31.1,5,3,.9,18,4,L).fill(6,26,3,22,9.4,17,C,(X,Y,Z)=>Math.abs(X-16)<10-(Z-9)*.4&&Y<22-(Z-9)*.4).box(8,4,17,16,13,1.2,L).cylZ(20.4,8,2.6,18,20.4,D).box(9,20.4,10.4,14,2,5,D).box(3,30,6,3,1,2,'#ffe49a').box(26,30,6,3,1,2,'#ffe49a').box(23.4,3.8,17,1,1,7,'#d8d0c0');for(const s of[-1,1]){vCap(q,[16+s*8.4,16,13],[16+s*12.4,17.6,14.4],1.25,'#b8a890');vCap(q,[16+s*12.4,17.6,14.4],[16+s*13.6,18.4,19.4],.85,'#efe4d0')}},
+ sled(q,C,L,D,tk){const B_='#46557a',O='#e0603a';tk(0,5,1,18,6);tk(21,5,1,18,6);for(const x of[2,20])q.fill(x,x+4,18,33,0,1.6,O).fill(x,x+4,31,34,0,4,O,(X,Y,Z)=>Z<(Y-30.4)*1.2).box(x+1,22,1.6,2,2,4,'#d8b45c');q.box(5,1.6,3,16,26,5,C).box(4.9,3,5.2,16.2,17,1,O).fill(5,21,22,31,3,8,L,(X,Y,Z)=>Z-3<(31.6-Y)*.8).fill(8,18,22,31.4,3,8.3,B_,(X,Y,Z)=>Z-3<(32-Y)*.8&&Z-3>(30.6-Y)*.8&&Math.abs(X-13)>1.3).box(6,9,8,14,10,6,C).box(7,18.4,9.6,12,.8,3.6,'#7cc0d8').box(5.9,11,10,.4,6,2.8,'#5ca4c0').box(19.7,11,10,.4,6,2.8,'#5ca4c0').box(6,8.6,14,14,10.8,1.2,L).box(6,1.6,8,14,7,5,B_).box(6,29,5,2.4,1,2,'#ffe49a').box(17.6,29,5,2.4,1,2,'#ffe49a').box(7,2,13,.8,.8,6,'#d8d0c0').box(6.8,1.8,18.6,1.2,1.2,1.2,GLOW);for(const s of[-1,1])q.fill(13+s*5-1.6,13+s*5+1.6,15,17.4,15,19.6,(X,Y,Z)=>Y>16.6?'#f2b8a4':B_,(X,Y,Z)=>Math.abs(X-13-s*5)<(19.6-Z)*.36)}};
+/* 组装：o 是 lookOf 的结果 */
+function tankVox(ch,fr,k,o){const V=VW[ch],[w,l0,h0]=V.d,M=V.m,base=CHASSIS[ch].col,t=o.ct,col=t==='ct_acid'?mix_(base,'#7ec24a',.45):t==='ct_mirror'?mix_(base,'#d4e6f2',.75):t==='ct_hush'?mix_(base,'#46406a',.66):base,D=dk(col,.22),L=lt(col,.16);
+ const gl=o.main&&M.main?21*M.main[3]:0,H=Math.ceil(Math.max(h0+4,M.sub[2]+6*M.sub[3],M.cu[2]+5.2*M.cu[3],M.main?M.main[2]+(o.main&&o.main[0]==='m'?8:4)*M.main[3]:0,M.se&&o.se?M.se[2]+10.4*M.se[3]:0)),Len=Math.ceil(Math.max(l0,M.main?M.main[1]+gl:0,M.sub[1]+9*M.sub[3]+1)),q=new Vox(w,Len,H,k);
+ const tread=(X,Y,Z)=>((Y+fr*1.5)%3+3)%3<1.5?'#332e30':'#575054',tk=(x,W_,y0,y1,h)=>{q.fill(x,x+W_,y0,y1,0,h,tread,(X,Y,Z)=>{const e=Math.min(Y-y0,y1-Y);return Z>2-e*1.1&&Z<h-2+e*1.1});for(let y=y0+3;y<y1-1;y+=4.5)q.fill(x,x+W_,y-1.8,y+1.8,.6,4.4,'#8a8078',(X,Y,Z)=>(X<x+.9||X>x+W_-.9)&&(Y-y)**2+(Z-2.5)**2<3)};
+ VH[ch](q,col,L,D,tk,fr);if(t)vCoat(q,t,[col,L,D]);
+ /* 装甲板 */
+ const pc=c=>c==='h'?(X,Y,Z)=>((Math.floor((X+Y)*.9)+Math.floor(Z*.9))&1)?'#d09a44':'#8a5c26':(X,Y,Z)=>'#beb8b0',FR=V.fr,front=(c,x0,x1)=>q.fill(x0,x1,FR[0]-9,FR[0]+2,3,FR[4],pc(c),(X,Y,Z)=>{const s=FR[0]-(Z-3)/FR[1];return Y>=s-.2&&Y<s+.9}),P=o.pls,mid=(FR[2]+FR[3])/2;
+ P.forEach((c,i)=>{if(V.sd){const[n,y,st,z,h]=V.sd;if(i<n){for(const x of[0,w-1])q.fill(x,x+1,y-i*st,y-i*st+st-.6,z,z+h,pc(c))}else if(i===n)front(c,mid+.3,FR[3]);else front(c,FR[2],mid-.3)}else if(i<2)front(c,i?FR[2]:mid+.3,i?mid-.3:FR[3]);else if(i===2)q.box(6,15.2,8,12,.7,1.9,c==='h'?'#c08c3e':'#beb8b0');else for(const x of[4.2,18.8])q.fill(x,x+1,i===3?13:10.4,i===3?15.4:12.7,4,9.6,pc(c))});
+ /* 车尾也挂几块，战斗里看背影时才看得到 */
+ {const[y,x0,x1,z0,z1]=V.rr,wd=(x1-x0)/3;[1,2,0].forEach((j,i)=>{const c=P[i*2];if(c)q.fill(x0+j*wd+.2,x0+(j+1)*wd-.2,y,y+1.2,z0,z1,pc(c))})}
+ /* 零件 */
+ const mz={},put_=(s,f)=>{const m=M[s];if(!m)return;const id=o[s],C=o.br[s]?c=>/254|,1\)/.test(c)?'#3a2c2a':dk(c,.5):c=>c;f(m,id&&VD[id],C)};
+ put_('eng',(m,f,C)=>{if(!f)return;f(q,m[0],m[1],m[2],m[3],C);if(M.eng2)f(q,M.eng2,m[1],m[2],m[3],C)});put_('cu',(m,f,C)=>f&&f(q,m[0],m[1],m[2],m[3],C));
+ put_('se',(m,f,C)=>{if(f)mz.se=[f(q,m[0],m[1],m[2],m[3],C,D,V.bc?D:null)];else q.box(m[0]-3*m[3],m[1]-2.4*m[3],m[2],6*m[3],4.8*m[3],.6,VG_)});
+ if(ch==='sled'){q.cylZ(13,11,2.6,15.2,15.8,'#46557a');if(o.main)q.box(10.8,9,15.2,4.4,4.6,3.8,'#46557a')}
+ put_('main',(m,f,C)=>{const X=m[4]?[m[0]-m[4],m[0]+m[4]]:[m[0]],hc=dk(base,.16);if(f)mz.main=X.map(x=>f(q,x,m[1],m[2],m[3],C,hc));else if(ch!=='sled')for(const x of X)vY(q,x,m[2],m[1]-.6,m[1]+.9,1.9*m[3],'#4a444a')});
+ put_('sub',(m,f,C)=>{if(f)mz.sub=[f(q,m[0],m[1],m[2],m[3],C)];else vPost(q,m[0],m[1],m[2],m[3],c=>c)});
+ q.mz=mz;const wl=q.w*q.l;let z=q.h-1;for(;z>0;z--){let i=z*wl,e=i+wl;while(i<e&&q.c[i]<0)i++;if(i<e)break}q.h=z+1;return q}
+/* 涂层花纹：只改车身颜色的格子 */
+function vCoat(q,t,cs){const S=new Set(cs.map(c=>{const r=rgb(c);return(r[0]<<16)|(r[1]<<8)|r[2]})),en=c=>{const r=rgb(c);return(r[0]<<16)|(r[1]<<8)|r[2]},A=en(t==='ct_acid'?'#a4e052':t==='ct_mirror'?'#ffffff':'#2a2444'),k=q.k,w=q.w,l=q.l,c=q.c;for(let z=0;z<q.h;z++)for(let y=0;y<l;y++)for(let x=0;x<w;x++){const i=(z*l+y)*w+x;if(!S.has(c[i]))continue;const X=x/k,Y=y/k,Z=z/k;let on;if(t==='ct_mirror'){const u=(X+Y*.8+Z+40)%8;on=u<1.1||u>1.9&&u<2.4}else if(t==='ct_acid'){const n=hash(Math.floor((X+.01)*.8),Math.floor((Y+.01)*.8),5);on=n<.34&&((Z+n*17)%5)<3.2}else{const a=(X+Y+Z+40)%3,b=(X-Y+Z+80)%3;on=a<.55||b<.55}if(on)c[i]=A}}
+/* 换掉原来的取图函数：同样的样子只画一次，太久不用的丢掉 */
+const _vs=new Map(),_vm=new Map();
+/* 同一辆车的四个方向共用一个模型 */
+const voxOf=(ch,fr,k,o,key)=>{let q=_vm.get(key);if(q)return q;q=tankVox(ch,fr,k,o);_vm.set(key,q);if(_vm.size>8)_vm.delete(_vm.keys().next().value);return q};
+tankSprite=function(ch,dir,fr,k,fy,t){const o=lookOf(ch,t),lk=[ch,fr,k||2,o.main,o.sub,o.se,o.eng,o.cu,o.ct,o.pls.join(''),Object.keys(o.br).join('+')].join('|'),key=dir+'|'+(fy||.86)+'|'+lk;let s=_vs.get(key);if(s){_vs.delete(key);_vs.set(key,s);return s}k=k||2;fy=fy||.86;const q=voxOf(ch,fr,k,o,lk);s=q.render(dir,fy,null,12);
+ /* 炮口在图上的位置（相对脚下的点） */
+ s.mz={};const w=VW[ch].d[0];for(const a in q.mz)s.mz[a]=q.mz[a].map(([X,Y,Z])=>{const u=X-w/2,v=Y-12;return dir===0?[-u*k,-(v*fy+Z)*k]:dir===2?[u*k,(v*fy-Z)*k]:dir===1?[v*k,(-u*fy-Z)*k]:[-v*k,(u*fy-Z)*k]});
+ _vs.set(key,s);if(_vs.size>140)_vs.delete(_vs.keys().next().value);return s};
+drawTank=function(ch,cx,cy,dir,fr,t){const s=tankSprite(ch,dir,fr||0,2,.86,t),side=dir===1||dir===3;shadow(cx+2,cy+10,side?68:58,side?40:48,.34);putA(s,cx,cy+2)};
 /* ===================== 音效（实时合成，原创） ===================== */
 const SFX={vol:0,last:{},nz:null,out:null};
 const SVOL=[[1,'开'],[.45,'小'],[0,'关']];
