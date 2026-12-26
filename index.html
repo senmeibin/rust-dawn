@@ -46,6 +46,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0a0806;color:var(--ui
 #bmsg{padding:9px 12px;font-size:14.5px;min-height:44px;line-height:1.45;pointer-events:auto}
 #bparty{display:flex;gap:6px}
 .pc{flex:1;position:relative;padding:6px 8px;font-size:12px;line-height:1.35;pointer-events:auto;transition:transform .15s}
+.pc .ms{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}.pc .ms i{font-style:normal;font-size:11px;line-height:1.3;padding:0 4px;background:#1a1218;border:1px solid currentColor}.menu.note .info{font-size:14px;line-height:1.6;white-space:normal}
 .pc .nm{font-size:13.5px;color:var(--ui);display:flex;justify-content:space-between}.pc .nm span{color:var(--dim);font-size:11.5px}
 .pc .tk{color:var(--blu);margin-top:3px}.pc.ko{opacity:.5;filter:grayscale(1)}.pc.act{border-color:var(--hl);transform:translateY(-4px)}
 .pc.hit{animation:shk .3s}@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -316,7 +317,7 @@ const BOUNTY={
 /* 建议等级（按模拟玩家的数据定） */
 const REC={b_rat:4,b_sludge:6,b_dog:10,b_scorp:12,b_worm:14,b_wander:16,b_red:18,b_radio:19,b_jaw:20};
 const partyLv=()=>Math.max(...G.members.map(m=>m.lv));
-const recTag=id=>{const r=REC[id],d=r-partyLv();return `建议等级 ${r}　<span class="${d>=2?'dn':'up'}">${d>=4?'现在太危险':d>=2?'有些吃力':'可以挑战'}</span>（当前 ${partyLv()}）`};
+let recTag=id=>{const r=REC[id],d=r-partyLv();return `建议等级 ${r}　<span class="${d>=2?'dn':'up'}">${d>=4?'现在太危险':d>=2?'有些吃力':'可以挑战'}</span>（当前 ${partyLv()}）`};
 const SHOP={
  town1:{gear:['pistol','shotgun','vest','hardhat'],items:['ration','beacon','potion','kit','grenade','molotov','smoke','shell'],parts:['c37','mg','mg2','v12','cu2']},
  town2:{gear:['pistol','smg','rifle','shotgun','vest','combat','hardhat','milhelm'],items:['ration','beacon','potion','potion2','revive','kit','kit2','grenade','molotov','emp','smoke','shell'],parts:['c57','mg2','flame','rocket','v12','cu2']},
@@ -1056,7 +1057,7 @@ function drawEntity(e,sx,sy){const cx=sx+24,fy=sy+40;if(ENT2[e.type])return ENT2
  case 'dock':{shadow(cx+2,sy+32,46,24);putA(propSprite('mach',2),cx,sy+28);const g=.5+Math.sin(T*4)*.5;ell(cx+12,sy-6,5,5,`rgba(110,240,200,${(.35+g*.5).toFixed(2)})`);label('维修台',cx,sy-34,14,'#a8f0dc',{bg:1});break}
  case 'key':shadow(cx+2,sy+32,40,20);putA(propSprite('jack',0),cx,sy+30);spark(cx+10,sy-6,3);break;
  case 'spark':spark(cx,sy+26,e.x+e.y);break;
- case 'boss':case 'bounty':{const d=EN[e.id],p=.5+Math.sin(T*4)*.5;ell(cx,sy+36,40,16,`rgba(200,40,24,${(.14+p*.18).toFixed(2)})`);const s=enemySprite(d,Math.round(27*Math.min(1.5,.55+d.sz*.36)),(T*4|0)%4);putA(s,cx,sy+40+(d.fly?-8:0));label((e.type==='bounty'?'WANTED':'!!')+(REC[e.id]?' Lv'+REC[e.id]:''),cx,sy-60-d.sz*10,17,p>.5?'#ff7a54':'#ffc8a0',{bg:1});break}
+ case 'boss':case 'bounty':{const d=EN[e.id],p=.5+Math.sin(T*4)*.5;ell(cx,sy+36,40,16,`rgba(200,40,24,${(.14+p*.18).toFixed(2)})`);const s=enemySprite(d,Math.round(27*Math.min(1.5,.55+d.sz*.36)),(T*4|0)%4);putA(s,cx,sy+40+(d.fly?-8:0));label((e.type==='bounty'?'WANTED':'!!')+(REC[e.id]?' Lv'+bossLv(e.id):''),cx,sy-60-d.sz*10,17,p>.5?'#ff7a54':'#ffc8a0',{bg:1});break}
  case 'mira':drawHuman('mira',cx,fy,3,0);break}}
 function spark(x,y,s){const g=(T*1.1+s*.37)%1;if(g>.75)return;const r=Math.round(2+Math.sin(g/.75*3.14)*8);x=Math.round(x);y=Math.round(y);ctx.fillStyle='rgba(255,236,170,.35)';ctx.fillRect(x-1,y-r+1,3,r*2-1);ctx.fillRect(x-r+1,y-1,r*2-1,3);ctx.fillStyle='#fffbe0';ctx.fillRect(x,y-r,1,r*2+1);ctx.fillRect(x-r,y,r*2+1,1);if(r>4)ctx.fillRect(x-2,y-2,5,5)}
 let CAM={x:0,y:0};
@@ -1364,6 +1365,7 @@ function dlgFrame(who,cls){const k=faceKey(who);dlg.className='panel'+(cls||'')+
  if(k){const s=faceSprite(k),c=mk(s.width,s.height);c.getContext('2d').drawImage(s,0,0);c.setAttribute('role','img');c.setAttribute('aria-label',who+'的头像');dlg.querySelector('.face').appendChild(c)}return dlg.querySelector('.tx')}
 function say(lines,opt){
  if(typeof lines==='string')lines=[['',lines]];
+ if(!Array.isArray(lines)||!(lines=lines.filter(l=>typeof l==='string'||l&&l[1]!=null)).length){console.error('空对话',lines);return Promise.resolve()}
  return new Promise(res=>{
   let i=0,shown=0,full='',tm=null,tx=null;const L={el:dlg,keepEl:true};
   const draw=()=>{tx.innerHTML=esc(full.slice(0,shown)).replace(/\n/g,'<br>')+(shown>=full.length?'<span class="more">▼</span>':'')};
@@ -1421,7 +1423,9 @@ function entAt(x,y){return ENTS.find(e=>e.x===x&&e.y===y&&e.type!=='spark'&&!(e.
 function sparkAt(x,y){return ENTS.find(e=>e.type==='spark'&&e.x===x&&e.y===y)}
 /* n 是只有徒步才能过的窄缝 */
 function solidAt(x,y){const c=tileAt(x,y);return c===undefined||SOLID.has(c)||c==='n'&&G.ride}
-function run(p){busy=true;updateControls();return Promise.resolve(p).catch(e=>console.error(e)).finally(()=>{busy=false;refreshEnts();hud()})}
+/* 某段对话或事件出错时，收起残留的窗口，把操作还给玩家，不让画面卡死 */
+function unstick(){try{while(UIL.length)popLayer(topLayer());dlg.style.display='none';$('#fade').style.opacity=0;if(mode==='battle'){$('#battle').style.display='none';$('#chips').style.display='none';AUTO=false;B=null;G.encCD=Math.max(G.encCD||0,20)}if(mode!=='title'&&G&&CM)mode='map';updateControls()}catch(e){console.error(e)}}
+function run(p){busy=true;updateControls();return Promise.resolve(p).catch(e=>{console.error(e);unstick()}).finally(()=>{busy=false;refreshEnts();hud()})}
 function tryMove(d){
  G.dir=d;const nx=G.x+DX[d],ny=G.y+DY[d];
  if(nx<0||ny<0||nx>=CM.w||ny>=CM.h){if(CM.kind==='town')run(exitToWorld());return}
@@ -1498,11 +1502,13 @@ async function useDock(){const r=await ask('','一台战前维修台，指示灯
 async function getTank(e){
  const lines={wolf:[['','一辆覆满锈迹的轻战车静静地停在坑道尽头。车身上喷着褪色的编号：W-07。'],['','你拂去仪表盘上的灰，按下启动钮——'],['','引擎咳嗽了两声……轰隆隆！竟然发动了！'],['','获得了战车「灰狼」！']],
   rhino:[['','厂房深处，一辆中型战车被铁链吊在维修架上。'],['米拉','「犀牛」……战前最结实的中战车！装甲厚得像城墙。'],['米拉','我来接线……好了，能开！'],['','获得了战车「犀牛」！']],
-  mouse:[['','沙丘下的车库里，一辆轻便的越野车半埋在沙里。'],['','加满燃料，它立刻欢快地吼叫起来。'],['','获得了战车「沙鼠」！']]};
- await say(lines[e.ch]);const t=mkTank(e.ch);
+  mouse:[['','沙丘下的车库里，一辆轻便的越野车半埋在沙里。'],['','加满燃料，它立刻欢快地吼叫起来。'],['','获得了战车「沙鼠」！']],
+  bison:[['','你走到那辆双管重战车跟前。霜灰色的漆面光滑得能照出人影，履带上连一粒沙都没有。'],...(hasM('mira')?[['米拉','两门主炮，全新的。四十年了，它一次都没有开过火……']]:[]),...(hasM('kaz')?[['卡兹','没赶上那场仗，是它运气好。']]:[]),['','你按下启动钮。引擎只响了一声，就稳稳地转了起来。'],['','获得了战车「霜牛」！']]};
+ await say(lines[e.ch]||[['',`获得了战车「${CHASSIS[e.ch].n}」！`]]);const t=mkTank(e.ch);
  const free=G.members.findIndex((m,i)=>canDrive(m)&&!G.tanks.some(t=>t.driver===i));t.driver=free;G.tanks.push(t);G.flags['tank_'+CM.id]=1;
  if(e.ch==='wolf'){G.ride=true;await say([['','（从菜单的【乘降】可以上下车。乘车时敌人的攻击会先削减战车的装甲SP。）'],['','（战车的主炮和特装有弹药限制，可以在机械店补充。）'],['','（主炮有三种弹，战斗中可以随时切换。先后用两种不同的弹打中同一个敌人，会触发「连锁」！）'],['','（详细说明在菜单的【战斗手册】里。）']]);addInv('items','beacon');addInv('items','ration',2);await say([['','车座底下还压着一只旧背包。'],['','得到了 归途信标 ×1、露营食材 ×2！'],['','（归途信标能从洞窟直接回到荒原。在荒原上打开菜单选【扎营】，可以休息和聊天。）']])}
- else if(!CM.noTank)G.ride=true;
+ else if(!CM.noTank&&!(G.park&&G.park.m===CM.id))G.ride=true;
+ if(free<0)await say([['','（能开车的人都已经有车了。想换开这一辆，可以从菜单的【战车】里更换驾驶员。）']]);hud();
 }
 async function sewerGate(){
  const r=await ask('',hasM('mira')?'下水道入口。要下去吗？':'锈蚀的井盖下传来恶臭和水声。要下去吗？',['下去','算了']);
@@ -1681,7 +1687,7 @@ function plateMenu(t){return menuLoop({title:'装甲板 · '+tname(t),info:()=>t
 /* ---------- 主菜单 ---------- */
 function openMainMenu(){run(menuLoop({title:()=>`${G.gold} G<span>${fmtTime(G.time)}</span>`,info:()=>'▸ '+esc(objective())+'<br><span style="color:var(--dim)">'+fameLine()+'</span>',items:()=>[
  {t:'状态',f:statusMenu},{t:'道具',f:fieldItems},{t:'装备',f:equipMenu},{t:'专精',r:talPend()?`<span class="up">${talPend()} 项可选</span>`:'',f:talMenu},{t:'战车',dis:!G.tanks.length,f:tankMenu},
- {t:G.ride?'全员下车':'全员上车',dis:!G.tanks.length,f:toggleRide,x:1},{t:'支线任务',r:(()=>{const n=Object.keys(QN).filter(k=>QS(k)&&QS(k)<99).length;return n?n+' 件':''})(),f:questList},{t:'地图',f:openMap},{t:musLabel(),r:'切换',f:musCycle},{t:sfxLabel(),r:'切换',f:sfxCycle},{t:'战斗手册',f:()=>say(G.flags.c2?[...MANUAL,...MAN2]:MANUAL)},...(G.flags.c2?[{t:'队伍',r:`${G.members.length} 人出战`,f:rosterMenu}]:[]),{t:'扎营',r:`食材 ${G.items.ration||0}`,dis:!campHere(),f:askCamp},{t:'存档',f:saveMenu},
+ {t:G.ride?'全员下车':'全员上车',dis:!G.tanks.length,f:toggleRide,x:1},{t:'支线任务',r:(()=>{const n=Object.keys(QN).filter(k=>QS(k)&&QS(k)<99).length;return n?n+' 件':''})(),f:questList},{t:'地图',f:openMap},{t:musLabel(),r:'切换',f:musCycle},{t:sfxLabel(),r:'切换',f:sfxCycle},{t:'战斗手册',f:manualMenu},...(G.flags.c2?[{t:'队伍',r:`${G.members.length} 人出战`,f:rosterMenu}]:[]),{t:'扎营',r:`食材 ${G.items.ration||0}`,dis:!campHere(),f:askCamp},{t:'存档',f:saveMenu},
  {t:'回到标题',f:async()=>{const r=await ask('','未存档的进度会丢失。确定回到标题吗？',['回到标题','取消']);if(r===0){while(UIL.length)popLayer(UIL[UIL.length-1]);toTitle()}}}]}))}
 function fmtTime(s){s=Math.floor(s);return `${Math.floor(s/3600)}:${String(Math.floor(s/60)%60).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
 async function toggleRide(){if(CM.noTank)return toast('这里战车进不来');if(!G.ride){const ok=G.tanks.filter(t=>t.driver>=0);if(!ok.length)return toast('没有指定驾驶员');G.ride=true;
@@ -1793,7 +1799,7 @@ async function questObj(e){switch(e.id){
   const r=await ask('','要怎么做？',['让它继续守着','拆掉它，取走零件','先离开']);if(r===0){SAGA().gun='spare';await say([['炮台','「谢谢您。老师说，她马上就回来。」'],['','你在花圃边放下一壶水，悄悄退了出去。']])}else if(r===1){SAGA().gun='scrap';await say([['炮台','「请……放低……音量……」'],['','它没有反抗。灯灭之前，炮管一直朝着花圃外面。']]);await reward({parts:['rocket'],gold:600})}else return;if(QS('gun')===1)QSET('gun',2);else refreshEnts();if(QS('gun')===2)await say('回滤水站，把这件事告诉守卫吧。');return}
  case 'tool':await say([['','货架底下压着一只掉漆的红色工具箱，锁扣上刻着「给米拉」。'],...(hasM('mira')?[['米拉','……就是它。'],['','米拉抱着箱子，好一会儿没有说话。']]:[]),['','找到了「母亲的工具箱」！']]);QSET('tool',2);return;
  case 'box1':case 'box2':case 'box3':{const i=+e.id[3];await say('沙土里露出一只橙色的黑匣子，指示灯还在一闪一闪。');const F={2:[['hdrone','pbot'],'waste2'],3:[['swarm','atank'],'se']}[i];if(F){await say('刚碰到它，附近的机器就围了上来！');if(!await questFight(F[0],{bg:F[1]}))return}
-  const first=!QS('box');G.flags[e.id]=1;if(first)QSET('box',1);const n=boxN();await say(BOXT[n-1].map(x=>['黑匣子',x]));if(n===3)await say([[me_(),'雷……是父亲的姓？'],...(hasM('kaz')?[['卡兹','他从没提过。那时候，他父亲应该还在指挥部。']]:[])]);await reward([{gold:300,items:[['kit',2]],chips:['clock'],exp:120},{gold:900,items:[['kit2',1],['emp',2]],chips:['nurse'],exp:420},{gold:1500,items:[['potion2',3],['shell',2]],parts:['cu3'],exp:600}][n-1]);await say(`黑匣子 ${n}/7。${n===3?'\n剩下的四只，不在这片荒原上。':''}`);SAGA().box=n;refreshEnts();if(saveGame())autoToast();return}
+  const first=!QS('box');G.flags[e.id]=1;if(first)QSET('box',1);const n=boxN();await say(BOXT[n-1].map(x=>['黑匣子',x]));if(n===3)await say([[me_(),'雷……是父亲的姓？'],...(hasM('kaz')?[['卡兹','他从没提过。那时候，他父亲应该还在指挥部。']]:[])]);await reward([{gold:300,items:[['kit',2]],chips:['clock'],exp:120},{gold:900,items:[['kit2',1],['emp',2]],chips:['nurse'],exp:420},{gold:1500,items:[['potion2',3],['shell',2]],parts:['cu3'],exp:600}][[1,2,3].filter(k=>G.flags['box'+k]).length-1]);await say(`黑匣子 ${n}/7。${n===3&&!G.flags.c2?'\n剩下的四只，不在这片荒原上。':n===6?'\n还差最后一只。它不在地面上。':''}`);SAGA().box=n;refreshEnts();if(saveGame())autoToast();return}
  case 'red1':await say([['','路边的岩石上有一道新鲜的红漆，高度正好是一辆战车的侧裙。'],...(hasM('kaz')?[['卡兹','赤隼的左侧裙有个凹痕，会在石头上留下双线。……这是双线。']]:[]),['','痕迹往东南延伸，指向黑岩据点的东边。']]);QSET('red',2);return;
  case 'red2':await say([['','废车的门上蹭着红漆。旁边的沙地上，有人用树枝画了一只隼。'],['','画的下面，写着你的名字。'],['','痕迹继续往南，一直通向东南角的荒地。']]);QSET('red',3);return;
  case 'red3':{if(!await warnLevel('b_red'))return;await say([['','红色的战车静静停在荒地中央，车身上的隼形标志崭新得刺眼。'],[hn(),'……父亲？'],['','引擎轰鸣。炮塔转了过来。'],['赤影','「目标确认。血缘匹配率，百分之九十九点八。」'],['赤影','「请随我前往北方。拒绝，则予以回收。」']]);if(!await questFight(['b_red'],{boss:1,bg:'se'}))return;await say([['','红色的战车停了下来。舱盖弹开，里面空无一人。'],['','座椅还是温的。'],['','从炮塔上拆下了还能用的主炮。']]);await reward({parts:['c105'],items:[['shell',1]]});QSET('red',4);if(saveGame())autoToast()}}}
@@ -1961,14 +1967,14 @@ function autoActs(){const boss=!!B.opt.boss,acts=[];G.members.forEach((m,i)=>{if
 function repeatActs(){const old=LASTACT||[],acts=[];G.members.forEach((m,i)=>{if(m.ko)return;const a=old.find(x=>x.mi===i);if(!a||(a.type==='tw'&&!canFire(mTank(i),a.slot))||(a.type==='item'&&!G.items[a.id])||(a.type==='skill'&&!skReady(a.id,i))||(['atk','smash'].includes(a.type)&&mTank(i))){acts.push(basicAct(i,true));return}acts.push(Object.assign({},a))});return acts}
 const inDanger=()=>G.members.some((m,i)=>!m.ko&&m.hp<mhp(m)*.3)||G.members.filter(m=>m.ko).length>(B.koN||0);
 const bmsgEl=$('#bmsg');let bmsgSkip=null;
-function bmsg(t,ms){bmsgEl.textContent=t;return new Promise(r=>{const tm=setTimeout(()=>{bmsgSkip=null;r()},(ms==null?750:ms)/BSPD);bmsgSkip=()=>{clearTimeout(tm);bmsgSkip=null;r()}})}
+function bmsg(t,ms){bmsgEl.textContent=t;if(B)document.documentElement.style.setProperty('--bh',(($('#battle').offsetHeight||CH*.35)+6)+'px');return new Promise(r=>{const tm=setTimeout(()=>{bmsgSkip=null;r()},(ms==null?750:ms)/BSPD);bmsgSkip=()=>{clearTimeout(tm);bmsgSkip=null;r()}})}
 bmsgEl.onclick=()=>{if(bmsgSkip&&!UIL.length)bmsgSkip()};
 function layoutBattle(){if(!B)return;const el=$('#battle');const bh=el.offsetHeight||CH*.35;document.documentElement.style.setProperty('--bh',(bh+6)+'px');
  const land=CW>CH*1.1;document.body.classList.toggle('land',land);B.bh=Math.round(H-bh/U);B.hy=Math.round(B.bh*(land?.36:.27));const n=B.en.length,aw=land?W*.64:W;
  B.en.forEach((e,i)=>{e.x=Math.round(aw*(i+1)/(n+1));const far=n>2&&i%2===1;e.y=Math.round(B.bh*(land?(far?.6:.7):(far?.5:.6)));if(e.d.boss)e.y+=12;e.s=Math.round(clamp(Math.min(aw/(n+.6)*.46,B.bh*(e.d.boss?.24:.17))*Math.pow(e.d.sz,.6),26,e.d.boss?132:88))});
  const m=G.members.length;B.pp=G.members.map((_,i)=>({x:Math.round(aw*(i+1)/(m+1)),y:B.bh-(i&1?26:14)}));B.bgc=null}
 function renderParty(){if(!B)return;$('#bparty').innerHTML=G.members.map((m,i)=>{const t=mTank(i);const f=m.hp/mhp(m);
- return `<div class="pc panel ${m.ko?'ko':''} ${B.actor===i?'act':''}" id="pc${i}"><div class="nm">${esc(m.name)}<span>Lv${m.lv}</span></div>${t?`<div class="tk">${tname(t)} SP ${t.sp}</div>${bar(t.sp/tmaxsp(t),'#62b6dc')}`:''}<div>HP ${m.hp}/${mhp(m)}</div>${bar(f,f<.3?'#e8573e':'#86c96f')}</div>`}).join('')}
+ return `<div class="pc panel ${m.ko?'ko':''} ${B.actor===i?'act':''}" id="pc${i}"><div class="nm">${esc(m.name)}<span>Lv${m.lv}</span></div>${t?`<div class="tk">${tname(t)} SP ${t.sp}</div>${bar(t.sp/tmaxsp(t),'#62b6dc')}`:''}<div>HP ${m.hp}/${mhp(m)}</div>${bar(f,f<.3?'#e8573e':'#86c96f')}${msTags(i)}</div>`}).join('')}
 function pop(i,v,col){const el=document.getElementById('pc'+i);if(!el)return;el.classList.remove('hit');void el.offsetWidth;if(typeof v==='number')el.classList.add('hit');const p=document.createElement('div');p.className='pop';p.textContent=v;p.style.color=col||'#ff6a4a';el.appendChild(p);setTimeout(()=>p.remove(),1000)}
 function num(e,v,col,big){B.nums.push({x:e.x+rf(-.2,.2)*e.s,y:e.y-e.s*1.1,v:String(v),col:col||'#fff',life:1,big})}
 function aliveEn(){return B.en.filter(e=>e.alive)}
@@ -2011,6 +2017,7 @@ function chooseFor(mi,canBack){return new Promise(res0=>{const res=v=>{B.pick=nu
  it.push(...rideCmd(mi,t));
  if(CMD2[m.id])it.push(...CMD2[m.id](mi,t));
  if(m.id==='mira'){const pt=presentTanks();it.push({t:'抢修',d:'恢复一辆战车的SP，并修好一个损坏零件',dis:!pt.length,go:async()=>{const v=await menuPick('抢修哪辆？',pt.map(x=>({t:tname(x),r:`SP ${x.sp}/${tmaxsp(x)}`,v:G.tanks.indexOf(x)})),{cls:'bm'});return v==null?null:{type:'repair',tg:v}}})}
+ if(bossOf().length)it.push({t:'头目笔记',d:'不花行动。看看这个头目的习性和应对方法',go:battleNote});
  it.push({t:'道具',go:pickItemBattle});it.push({t:'防御',d:'本回合受到的伤害减半',go:()=>({type:'guard'})});
  if(!B.opt.boss||B.opt.hunt)it.push({t:'逃跑',go:()=>({type:'run'})});
  const L=menu({title:`${esc(m.name)}${t?' · '+tname(t):''}`,cls:'bm',keep:1,items:()=>it.map(x=>Object.assign({},x,{f:async()=>{const r=await x.go();if(r){r.mi=mi;popLayer(L);res(r)}}})),onBack:canBack?()=>{popLayer(L);res('back')}:null});
@@ -2358,7 +2365,7 @@ async function learnCheck(){G.skn=G.skn||{};const L=[];for(const m of G.members)
 function strike(e,o){if(!e||!e.alive)return 0;if(!e.lock&&!o.sure&&rnd()*100>o.acc){num(e,'MISS','#aaa');return 0}
  let d=o.base*rf(.9,1.1),df=e.d.def*o.def;const mk=e.mark;if(mk&&mk.el==='K')df*=.5;if(o.el==='F'&&e.d.kind==='bio'||o.el==='E'&&e.d.kind==='mech')d*=hasEcho('mimic')?1.22:1.15;d=Math.max(1,d-df);
  const r=o.el&&mk&&mk.el!==o.el?RX[[mk.el,o.el].sort().join('')]:null;if(r)d*=r.m*(o.singer?1+.3*bf('singer'):1)*(hasEcho('singer')?1.1:1);if(e.lock)d*=1.25;if(e.charge)d*=1.4;if(B.ember)d*=1.3;
- if(e.frz&&o.el==='F'){e.frz=0;num(e,'冰壳融化','#ffb070')}const guard=o.pierce?1:e.frz?.35:e.dig?.15:e.id==='b_wander'&&B.en.some(x=>x!==e&&x.alive)?.4:1;d*=guard;if(guard<1&&!e.told){e.told=1;num(e,'被挡住了','#c8ccd8')}
+ if(e.frz&&o.el==='F'){e.frz=0;num(e,'冰壳融化','#ffb070')}const guard=o.pierce?1:e.frz?.35:e.dig?.15:e.id==='b_wander'&&B.en.some(x=>x!==e&&x.alive)?.4:1;d*=guard*(o.gm==null?1:o.gm);if(guard<1&&!e.told){e.told=1;num(e,'被挡住了','#c8ccd8')}
  if((e.id==='b_red'||e.d.adapt)&&o.el){if(e.res===o.el){d*=.45;num(e,'已适应','#ff9a8a')}e.res=o.el}
  const cr=B.lcr=rnd()<(o.cr||.07)+(hasEcho('clock')?.03:0);if(cr)d*=o.cm||1.5;d=Math.max(1,Math.round(d));e.tk=(e.tk||0)+d;hurtEn(e,d,cr||!!r);
  if(r){e.mark=null;B.rx=(B.rx||0)+1;B.fx.push({ring:1,x:e.x,y:e.y-e.s*.6,life:.35,max:.35,r:e.s*1.3});num(e,r.n+'！',r.c);sfx('brk');if(r===RX.EF)for(const x of B.en)if(x!==e&&x.alive){boom(x.x,x.y-x.s*.5,x.s*.7,true);hurtEn(x,Math.max(1,Math.round(d*.45)),false)}if(r===RX.EK&&e.alive){if(e.d.boss)e.weak=1;else e.stun=1}}
@@ -2384,7 +2391,7 @@ doMember=async function(a){const m=G.members[a.mi];if(m.ko)return;const t=mTank(
 async function useSkill(a){const m=G.members[a.mi],t=mTank(a.mi),s=SK[a.id];B.actor=a.mi;renderParty();if(!skReady(a.id,a.mi))return bmsg(`${m.name} 还不能使用${s.n}。`,500);(B.cd[a.mi]=B.cd[a.mi]||{})[a.id]=s.cd+1;const e=s.tg?retarget(a.tg):null;
  switch(a.id){
  case 'lock':e.lock=2;sfx('ok');return bmsg(`${m.name} 锁定了 ${e.n}！全队伤害 +25%！`,800);
- case 'over':B.hot[G.tanks.indexOf(t)]=B.round+1;return fireTank({mi:a.mi,slot:'main',tg:a.tg},{name:'过载射击',mul:1.9,ammo:TQ('hero','cool')?1:2});
+ case 'over':await fireTank({mi:a.mi,slot:'main',tg:a.tg},{name:'过载射击',mul:1.9,ammo:TQ('hero','cool')?1:2});if(B)B.hot[G.tanks.indexOf(t)]=B.round+1;return;
  case 'ember':B.ember=3;sfx('up');return bmsg(`${m.name}：「灰里还有火。」 全队伤害 +30%！`,900);
  case 'last':{const r=t?Math.min(t.sp/tmaxsp(t),m.hp/mhp(m)):m.hp/mhp(m),mul=1+2*(1-r);if(t&&canFire(t,'main'))return fireTank({mi:a.mi,slot:'main',tg:a.tg},{name:'绝地反击',mul});await bmsg(`${m.name} 绝地反击！`,300);await meleeFx([e],true);strike(e,{base:atk(m)*1.3*mul,def:.4,sure:1,el:gEl(m)});await sleep(330);const k=killNotes();if(k)await bmsg(k,650);return}
  case 'shield':{const v=Math.round((50+m.lv*8)*(TQ('mira','shield2')?1.7:1));G.members.forEach((x,i)=>{if(!x.ko){B.sh[i]=v;pop(i,'护盾','#8ae0ff')}});return bmsg(`${m.name} 展开了应急护盾！`,800)}
@@ -2398,11 +2405,13 @@ const _hitMember=hitMember;
 hitMember=function(e,i,pw){if(!B.aoe&&B.cover!=null&&!G.members[B.cover].ko)i=B.cover;let p=pw;if(e.mark&&e.mark.el==='E')p*=.8;if(B.calm)p*=.5;if(hasEcho('sentry'))p*=.97;{const g=gearOf(G.members[i],'b');if(g&&g.ev){if(!mTank(i)&&rnd()*100<g.ev){pop(i,'MISS','#ccc');return}if(mTank(i))p*=.92}if(g&&g.hush)p*=.8}if(B.cover===i)p*=.65;if(e.weak)p*=.5;
  if(B.sh[i]>0){const v=e.d.atk*p,ab=Math.min(B.sh[i],v);B.sh[i]-=ab;p*=(v-ab)/v;if(p<.05){pop(i,'护盾','#8ae0ff');return}}_hitMember(e,i,p);
  const t=mTank(i);if(!B.aoe&&t&&!G.members[i].ko&&e.alive&&chipAny(t,'sentry')&&rnd()<.3*bf('sentry')){bondUse('sentry');const s=['sub','main','se'].find(s=>t.w[s]&&!t.w[s].br);if(s){strike(e,{base:PARTS[t.w[s].p].atk*(1+drv(G.members[i])/220),def:.25,acc:95,el:null});B.notes.push(`哨兵残响：${CHIP.sentry.q}`)}}};
-const mkEn=(id,n)=>{const d=EN[id];return {id,d,n:n||d.n,hp:d.hp,mhp:d.hp,alive:true,fl:0,ln:0,dead:0,x:0,y:0,s:1,ph:rnd()*6}};
+let minEn=d=>d;
+const mkEn=(id,n)=>{const d=minEn(EN[id]);return {id,d,n:n||d.n,hp:d.hp,mhp:d.hp,alive:true,fl:0,ln:0,dead:0,x:0,y:0,s:1,ph:rnd()*6}};
 function callIn(ids){B.en=B.en.filter(e=>e.alive);ids.forEach((id,i)=>{const n=EN[id].n+' 增援'+(ids.length>1?'AB'[i]:'');B.en.push(mkEn(id,n))});layoutBattle();renderParty()}
 async function warn_(e,n,msg){e.charge={n};e.tk=0;sfx('no');await bmsg(`⚠ ${e.n}：${msg}`,1500);return true}
 /* 蓄力释放：受到足够伤害、被黑入或满足特殊条件就会中断 */
-async function burst(e,n,pw){const c=e.charge;e.charge=null;if(c.broken||e.tk>=e.mhp*.16){e.tk=0;sfx('down');await bmsg(`${e.n} 的「${n}」被打断了！`,1000);return true}e.ln=1;B.notes=[];await bmsg(`${e.n} 释放了「${n}」！！`,700);B.red=.7;B.shake=.6;sfx('main');sfx('boom',.1);B.aoe=1;G.members.forEach((m,i)=>{if(!m.ko)hitMember(e,i,pw)});B.aoe=0;renderParty();await sleep(500);if(B.notes.length)await bmsg(B.notes.join(' '),900);return true}
+const BRK=e=>e.mhp*(e.d.blv?.1:.16);
+async function burst(e,n,pw){const c=e.charge;e.charge=null;if(c.broken||e.tk>=BRK(e)){e.tk=0;sfx('down');await bmsg(`${e.n} 的「${n}」被打断了！`,1000);return true}e.ln=1;B.notes=[];await bmsg(`${e.n} 释放了「${n}」！！`,700);B.red=.7;B.shake=.6;sfx('main');sfx('boom',.1);B.aoe=1;G.members.forEach((m,i)=>{if(!m.ko)hitMember(e,i,pw)});B.aoe=0;renderParty();await sleep(500);if(B.notes.length)await bmsg(B.notes.join(' '),900);return true}
 async function single(e,i,pw,msg){B.notes=[];e.ln=1;await bmsg(msg,600);B.red=.6;B.shake=.4;hitMember(e,i,pw);renderParty();await sleep(450);if(B.notes.length)await bmsg(B.notes.join(' '),900);return true}
 const aliveM=()=>G.members.map((m,i)=>i).filter(i=>!G.members[i].ko);
 const BAI={
@@ -2413,13 +2422,13 @@ const BAI={
  async b_worm(e){if(!e.sum&&e.hp<e.mhp*.55){e.sum=1;B.acid=4;await bmsg('腐蚀巨蚯喷出酸雾！战车 SP 会持续下降！（米拉的「全面检修」可以清除）',1500);return true}},
  async b_wander(e){if(!e.sum&&e.hp<e.mhp*.45){e.sum=1;callIn(['swarm','swarm']);e.told=0;await bmsg('游荡者-07 呼叫了护卫！护卫还在时，它的护盾不会消失！',1400);return true}},
  async b_red(e){if(!e.sum){e.sum=1;await bmsg('赤影：「战术记录中。」（它会适应上一次的弹种，请轮换使用）',1500)}if(e.charge)return burst(e,'强制回收',1.35);if(e.t%5===4)return warn_(e,'回收','「回收程序启动。」炮口开始发光！')},
- async b_radio(e){if(e.charge){const br=e.charge.broken||e.tk>=e.mhp*.16;const r=await burst(e,'熟悉的歌声',1.15);if(!br&&B){for(let i=0;i<G.members.length;i++){const c=B.cd[i]=B.cd[i]||{};for(const k of skills(G.members[i]))c[k]=Math.max(c[k]||0,3)}await bmsg('歌声在脑子里转个不停……全员的技能暂时用不出来！',1200)}return r}if(e.t%4===3)return warn_(e,'歌声','喇叭里传来熟悉的声音……（打断它！否则技能会被封住）')},
+ async b_radio(e){if(e.charge){const br=e.charge.broken||e.tk>=BRK(e);const r=await burst(e,'熟悉的歌声',1.15);if(!br&&B){for(let i=0;i<G.members.length;i++){const c=B.cd[i]=B.cd[i]||{};for(const k of skills(G.members[i]))c[k]=Math.max(c[k]||0,3)}await bmsg('歌声在脑子里转个不停……全员的技能暂时用不出来！',1200)}return r}if(e.t%4===3)return warn_(e,'歌声','喇叭里传来熟悉的声音……（打断它！否则技能会被封住）')},
  async b_jaw(e){if(e.rd===B.round)return false;e.rd=B.round;const cy=e.hp<e.mhp*.4?3:4;if(e.charge)return burst(e,'颚炮轰击',1.25);if(B.round%cy===cy-1)return warn_(e,'颚炮','巨颚张开，颚炮正在蓄力！（黑入可打断；张嘴时受到的伤害增加）')}};
 /* 稀有怪的行动在 c5.js */
 const _doEnemy=doEnemy;
-doEnemy=async function(e){if(!e.alive)return;if(e.stun){e.stun=0;return bmsg(`${e.n} 短路了，动弹不得！`,650)}e.t=(e.t||0)+1;const f=e.d.rare?rareAI:BAI[e.id];if(f&&await f(e)){e.weak=0;return}await _doEnemy(e);e.weak=0};
+doEnemy=async function(e){if(!e.alive)return;if(e.stun){e.stun--;return bmsg(e.stg>0?`${e.n} 还没缓过来！`:`${e.n} 短路了，动弹不得！`,650)}e.t=(e.t||0)+1;const f=e.d.rare?rareAI:BAI[e.id];if(f&&await f(e)){e.weak=0;return}await _doEnemy(e);e.weak=0};
 execTurn=async function(acts){B.round++;for(const e of B.en)if(!e.charge)e.tk=0;const pri=a=>a.type==='guard'||a.type==='skill'&&SK[a.id].pri||isTac(a);const q=[];acts.forEach(a=>{if(a.type==='guard')G.members[a.mi].guard=true;q.push({m:1,a,sp:spd(G.members[a.mi])*rf(.8,1.2)+(pri(a)?99:0)+spAdj(a.mi)})});
- B.en.forEach(e=>{if(!e.alive)return;q.push({e,sp:e.d.spd*rf(.8,1.2)});if(e.d.act2)q.push({e,sp:e.d.spd*rf(.8,1.2)-6})});q.sort((a,b)=>b.sp-a.sp);
+ B.en.forEach(e=>{if(!e.alive)return;const lt=e.charge&&e.d.blv?-60:0;q.push({e,sp:e.d.spd*rf(.8,1.2)+lt});if(e.d.act2)q.push({e,sp:e.d.spd*rf(.8,1.2)-6+lt})});q.sort((a,b)=>b.sp-a.sp);
  for(const it of q){if(endCheck())break;if(it.m)await doMember(it.a);else await doEnemy(it.e);renderParty()}
  // 回合结束：印记、酸液、芯片、冷却
  if(!endCheck()){let burn=0;for(const e of B.en){if(!e.alive)continue;if(e.mark){if(e.mark.el==='F'){hurtEn(e,Math.max(2,Math.round(e.mhp*(e.d.boss?.012:.06))),false);burn=1}if(--e.mark.n<=0)e.mark=null}if(e.lock)e.lock--}if(burn){sfx('splat');await sleep(320);const k=killNotes();if(k)await bmsg(k,600)}
@@ -2430,10 +2439,14 @@ execTurn=async function(acts){B.round++;for(const e of B.en)if(!e.charge)e.tk=0;
 const BCHIP={b_dog:'hound',b_wander:'sentry',b_red:'mimic',b_jaw:'miser'};
 const _victory=victory;
 victory=async function(){if(B.fled){MUS.jingle=null;return}if(presentTanks().some(t=>Object.values(t.w).some(w=>w&&PARTS[w.p].post))){const x=Math.round(B.en.reduce((s,e)=>s+e.d.g,0)*.3);G.gold+=x;if(x)await bmsg(`邮筒炮额外收回了 ${x}G。`,600)}const got=[];for(const e of B.en){if(BCHIP[e.id])got.push(BCHIP[e.id]);else if(e.d.kind==='mech'&&rnd()<.05)got.push(pick(['hound','nurse','sentry','clock','miser']))}G.kc=(G.kc||0)+B.en.filter(e=>!e.d.boss).length;{const g0=G.gold;await _victory();if(hasEcho('miser'))G.gold+=Math.round((G.gold-g0)*.08);if(hasEcho('nurse'))for(const t of G.tanks)t.sp=Math.min(tmaxsp(t),t.sp+Math.round(tmaxsp(t)*.06));if(hasEcho('gardener'))for(const m of G.members)if(!m.ko)m.hp=Math.min(mhp(m),m.hp+Math.round(mhp(m)*.1))}if(B.opt.rare)await rareDrop(B.opt.rare);for(const c of got){addChip(c);sfx('get');await bmsg(`残骸里传来微弱的声音……得到了「${CHIP[c].n}」！`,1300)}};
+/* 一排状态标签：按字宽排开，放不下就换行 */
+const tagW=t=>([...t].reduce((s,c)=>s+(c.charCodeAt(0)>255?13:7.4),0)+9)/U;
+function tagRow(L,x,y,d){const n=B.en.filter(e=>e.alive).length,mx=n>1?W/n*1.1:W*.94,R=[[]];let w=0;for(const l of L){const k=tagW(l[0]);if(w&&w+k>mx){R.push([]);w=0}R[R.length-1].push(l);w+=k}
+ R.forEach((r,j)=>{const T_=r.reduce((s,l)=>s+tagW(l[0]),0);let a=clamp(x-T_/2,3,Math.max(3,W-T_-3));for(const[t,c]of r){const k=tagW(t);label(t,a+k/2,y+d*j*20/U,13,c,{bg:1});a+=k}})}
 /* 画面：印记、蓄力和状态提示 */
 const _renderBattle=renderBattle;
-renderBattle=function(dt){_renderBattle(dt);if(!B)return;for(const e of B.en){if(e.alive&&e.d.rare)for(let k=0;k<9;k++){const q=(T*.6+k/9)%1,a=k*2.4+T*.7;px(e.x+Math.cos(a)*e.s*(.7+q*.5),e.y-e.s*(.1+q*1.7),q<.5?3:2,q<.5?3:2,`rgba(255,240,180,${(1-q).toFixed(2)})`)}if(!e.alive)continue;const L=[];if(e.mark)L.push([EL[e.mark.el].m+(e.mark.n>1?e.mark.n:''),EL[e.mark.el].c]);if(e.lock)L.push(['锁定','#ff8a8a']);if(e.stun)L.push(['短路','#8ae8ff']);if(e.dig)L.push(['潜沙','#e8c88a']);if(e.weak)L.push(['减弱','#c8d0ff']);if(e.vir>0)L.push(['后门','#8affc0']);L.push(...rareTags(e));if(e.snv>0)L.push(['破绽','#ffd0e0']);if((e.id==='b_red'||e.d.adapt)&&e.res)L.push(['适应'+EL[e.res].n,'#ff9a8a']);const up=W<H,y=up?Math.max(64,e.y-enemySprite(e.d,e.s,0).ay-(e.charge||e.aim!=null?42:12)-(e.d.fly?e.s*.3:0)):e.y+e.s*.24+(e.d.boss?20:10),w=46;L.forEach(([t,c],i)=>label(t,e.x+(i-(L.length-1)/2)*w,y,13,c,{bg:1}));
-  if(e.charge||e.aim!=null){const s=enemySprite(e.d,e.s,0);label('⚠ '+(e.charge?e.charge.n+'蓄力':'锁定 '+G.members[e.aim].name),e.x,Math.max(20,e.y-s.ay-16+Math.sin(T*8)*3),17,Math.sin(T*8)>0?'#ff6a4a':'#ffd86a',{bg:1})}}
+renderBattle=function(dt){_renderBattle(dt);if(!B)return;for(const e of B.en){if(e.alive&&e.d.rare)for(let k=0;k<9;k++){const q=(T*.6+k/9)%1,a=k*2.4+T*.7;px(e.x+Math.cos(a)*e.s*(.7+q*.5),e.y-e.s*(.1+q*1.7),q<.5?3:2,q<.5?3:2,`rgba(255,240,180,${(1-q).toFixed(2)})`)}if(!e.alive)continue;const L=[];if(e.mark)L.push([EL[e.mark.el].m+(e.mark.n>1?e.mark.n:''),EL[e.mark.el].c]);if(e.lock)L.push(['锁定','#ff8a8a']);if(e.stun)L.push(['短路','#8ae8ff']);if(e.dig)L.push(['潜沙','#e8c88a']);if(e.weak)L.push(['减弱','#c8d0ff']);if(e.vir>0)L.push(['后门','#8affc0']);L.push(...rareTags(e));if(e.snv>0)L.push(['破绽','#ffd0e0']);if((e.id==='b_red'||e.d.adapt)&&e.res)L.push(['适应'+EL[e.res].n,'#ff9a8a']);const up=W<H,y=up?Math.max(64,e.y-enemySprite(e.d,e.s,0).ay-(e.charge||e.aim!=null?42:12)-(e.d.fly?e.s*.3:0)):e.y+e.s*.24+(e.d.boss?20:10);tagRow(L,e.x,y,up?-1:1);
+  if(e.charge||e.aim!=null){const s=enemySprite(e.d,e.s,0);label('⚠ '+(e.charge?e.charge.n+(e.charge.broken?' 已打断':'蓄力'+(e.tk>0?' 打断'+Math.min(99,Math.floor(e.tk/BRK(e)*100))+'%':'')):'锁定 '+G.members[e.aim].name),e.x,Math.max(20,e.y-s.ay-16+Math.sin(T*8)*3),17,Math.sin(T*8)>0?'#ff6a4a':'#ffd86a',{bg:1})}}
  G.members.forEach((m,i)=>{const p=B.pp&&B.pp[i];if(!p||m.ko)return;const L=[];if(B.sh[i]>0)L.push('护盾');if(B.cover===i)L.push('掩护');if(B.hot[G.tanks.indexOf(mTank(i))]>=B.round+1)L.push('过热');if(L.length)label(L.join(' '),p.x,p.y-(mTank(i)?100:96),12,'#a8ecff',{bg:1})});if(B.ember)label('余烬 +30%',60,70,13,'#ffb060',{bg:1})};
 /* 战斗手册 */
 const MANUAL=[['弹种','主炮有三种弹，在战斗里选「弹种」就能切换，不花回合。\n穿甲弹留下「裂甲」（防御减半），燃烧弹留下「灼烧」（持续掉血），电磁弹留下「过载」（攻击减弱）。'],['连锁','目标身上有印记时，用另一种弹命中，就会触发连锁：\n穿甲＋燃烧＝熔穿，伤害 1.6 倍。\n燃烧＋电磁＝电浆爆，波及所有敌人。\n穿甲＋电磁＝短路，敌人停止行动一回合（头目则减弱）。'],['连锁','手雷是穿甲，燃烧瓶是燃烧，电磁雷是电磁；火箭巢算燃烧，电磁炮算电磁。\n机枪不会留下印记，也不会触发连锁。'],['残响芯片','有些机械里还残存着意识。击败它们，或完成一些支线，就能得到「残响芯片」。\n在「改装战车」里装进武器，每枚都有自己的脾气和效果。'],['芯片羁绊','芯片装在武器上使用，会慢慢和你熟悉起来。熟了以后效果更强，也会想和你说话。\n扎营时，坐在篝火边听它讲讲自己的事吧。'],['露营','在荒原上打开菜单选「扎营」，花一份露营食材，就能恢复 HP、聊天和过夜。'],['技能','角色升级会学到技能，用完要等几回合才能再用。'],['昼夜','走路时时间会前进，大约 300 步换一次昼夜。夜里机械更多、更强一些，经验和金钱也多两成半。\n在旅馆和维修台可以睡到早上或晚上。有些人和事，只在夜里出现。'],['头目','头目行动前会有⚠预警。蓄力时，打出足够伤害、用「黑入」，或满足特定条件就能打断；打不断就防御。']];
@@ -2588,11 +2601,11 @@ function xfClean(raw){if(!raw||typeof raw!=='object'||Array.isArray(raw))return 
   t.w={};for(const k of c.slots){const q=w[k];t.w[k]=q&&XFOWN(PARTS,q.p)&&PARTS[q.p].s===k?Object.assign(q,{ammo:int(q.ammo,0,PARTS[q.p].ammo?60:0,0),br:!!q.br}):null}
   t.sp=int(t.sp,0,tmaxsp(t),tmaxsp(t));t.driver=int(t.driver,-1,s.members.length-1,-1);if(t.chip){const h=obj(t.chip);t.chip={};for(const k in h)if(c.slots.includes(k)&&XFOWN(CHIP,h[k]))t.chip[k]=h[k]}}
  const bag=(k,T)=>{const b=obj(s[k]),o={};for(const i in b)if(XFOWN(T,i)&&b[i]>0)o[i]=int(b[i],1,999,1);s[k]=o};bag('items',ITEMS);bag('gear',GEAR);bag('parts',PARTS);if(s.chips)bag('chips',CHIP);
- for(const k of['keys','flags','bounty'])s[k]=obj(s[k]);for(const k of['q','saga','rare','bond','echo'])if(k in s)s[k]=obj(s[k]);for(const k in s.keys)if(!XFOWN(KEYS,k))delete s.keys[k];
+ for(const k of['keys','flags','bounty'])s[k]=obj(s[k]);for(const k of['q','saga','rare','bond','echo','bn'])if(k in s)s[k]=obj(s[k]);for(const k in s.keys)if(!XFOWN(KEYS,k))delete s.keys[k];
  if(s.fog){const f=obj(s.fog);s.fog={};for(const k in f)if(XFOWN(SLOTMAP,k)&&/^[0-9a-f]*$/.test(f[k]))s.fog[k]=f[k]}
  if(s.camp){s.camp=obj(s.camp);s.camp.seen=obj(s.camp.seen)}
  s.name=s.members[0].name;s.gold=int(s.gold,0,99999999,0);s.x=int(s.x,0,999,0);s.y=int(s.y,0,999,0);s.dir=int(s.dir,0,3,0);s.time=num(s.time,0,1e8,0);s.steps=int(s.steps,0,1e9,0);s.encCD=int(s.encCD,0,99,16);s.saved=num(s.saved,0,Date.now(),0);s.ride=!!s.ride&&s.tanks.length>0;if(!XFOWN(TOWN_SPAWN,s.lastTown))s.lastTown='town1';
- for(const t of s.tanks){if('hc' in t)t.hc=int(t.hc,0,99,0);if('ct' in t&&!(XFOWN(PARTS,t.ct)&&PARTS[t.ct].s==='ct'))delete t.ct}if('up' in s){const u=obj(s.up);s.up={};for(const k in u)if(XFOWN(PARTS,k)&&u[k]&&typeof u[k]==='object')s.up[k]={a:int(u[k].a,0,5,0),m:int(u[k].m,0,5,0),w:int(u[k].w,0,5,0)}}if('tal' in s){const u=obj(s.tal);s.tal={};for(const k in u)if(XFOWN(TAL,k)&&Array.isArray(u[k]))s.tal[k]=u[k].slice(0,6).map(v=>v===0||v===1?v:null)}if('lure' in s){const l=obj(s.lure),n=int(l.n,0,LUREN,0);if((l.k===2||l.k===.5)&&n>0)s.lure={k:l.k,n};else delete s.lure}if('talv' in s)s.talv=int(s.talv,0,99,0);if('spare' in s){const u=obj(s.spare);s.spare={p:int(u.p,0,999,0),h:int(u.h,0,999,0)}}if('pa' in s){const u=obj(s.pa);s.pa={};for(const k in u)if(XFOWN(PARTS,k)&&Array.isArray(u[k]))s.pa[k]=u[k].slice(0,20).map(v=>int(v,0,60,0))}if('park' in s&&!(s.park&&XFOWN(SLOTMAP,s.park.m)&&Number.isInteger(s.park.x)&&Number.isInteger(s.park.y)))delete s.park;if('scrap' in s)s.scrap=int(s.scrap,0,99999,0);
+ for(const t of s.tanks){if('own' in t&&!XFOWN(CLASSES,t.own))delete t.own;if('hc' in t)t.hc=int(t.hc,0,99,0);if('ct' in t&&!(XFOWN(PARTS,t.ct)&&PARTS[t.ct].s==='ct'))delete t.ct}if('up' in s){const u=obj(s.up);s.up={};for(const k in u)if(XFOWN(PARTS,k)&&u[k]&&typeof u[k]==='object')s.up[k]={a:int(u[k].a,0,5,0),m:int(u[k].m,0,5,0),w:int(u[k].w,0,5,0)}}if('tal' in s){const u=obj(s.tal);s.tal={};for(const k in u)if(XFOWN(TAL,k)&&Array.isArray(u[k]))s.tal[k]=u[k].slice(0,6).map(v=>v===0||v===1?v:null)}if('lure' in s){const l=obj(s.lure),n=int(l.n,0,LUREN,0);if((l.k===2||l.k===.5)&&n>0)s.lure={k:l.k,n};else delete s.lure}if('talv' in s)s.talv=int(s.talv,0,99,0);if('spare' in s){const u=obj(s.spare);s.spare={p:int(u.p,0,999,0),h:int(u.h,0,999,0)}}if('pa' in s){const u=obj(s.pa);s.pa={};for(const k in u)if(XFOWN(PARTS,k)&&Array.isArray(u[k]))s.pa[k]=u[k].slice(0,20).map(v=>int(v,0,60,0))}if('park' in s&&!(s.park&&XFOWN(SLOTMAP,s.park.m)&&Number.isInteger(s.park.x)&&Number.isInteger(s.park.y)))delete s.park;if('scrap' in s)s.scrap=int(s.scrap,0,99999,0);
  for(const k of['clk','kc','frank'])if(k in s&&typeof s[k]!=='number')delete s[k];return s}
 /* 写入；中途失败就全部恢复原样 */
 function xfWrite(list){const old=[];try{for(const x of list){const k=slotKey(x.slot);old.push([k,localStorage.getItem(k)]);localStorage.setItem(k,JSON.stringify(Object.assign({},x.save,{slot:x.slot})))}return true}
@@ -3089,7 +3102,7 @@ async function useTele(){if(!G.flags.c2)return say([['','一座圆形的台子�
 const PMAX=4;
 const allM=()=>[...G.members,...(G.bench||[])];
 /* 换人时，战车驾驶员跟着人走 */
-function setParty(act,ben){const who=G.tanks.map(t=>t.driver>=0&&G.members[t.driver]?G.members[t.driver].id:null);G.members=act;G.bench=ben;G.tanks.forEach((t,i)=>{t.driver=who[i]?act.findIndex(m=>m.id===who[i]):-1});act.forEach((m,i)=>{if(!canDrive(m)||G.tanks.some(t=>t.driver===i))return;const t=G.tanks.find(t=>t.driver<0);if(t)t.driver=i});trail=[];for(let i=0;i<5;i++)trail.push({x:G.x,y:G.y,dir:G.dir})}
+function setParty(act,ben){const who=G.tanks.map(t=>t.driver>=0&&G.members[t.driver]?G.members[t.driver].id:null);G.members=act;G.bench=ben;G.tanks.forEach((t,i)=>{t.driver=who[i]?act.findIndex(m=>m.id===who[i]):-1});act.forEach((m,i)=>{if(!canDrive(m)||G.tanks.some(t=>t.driver===i))return;const t=G.tanks.find(t=>t.driver<0&&t.own===m.id)||G.tanks.find(t=>t.driver<0);if(t)t.driver=i});trail=[];for(let i=0;i<5;i++)trail.push({x:G.x,y:G.y,dir:G.dir})}
 /* 正式加入：同伴等级不低于主角 */
 function joinM(id,lv){if(hasM(id))return;const m=mkMember(id,Math.max(lv||1,G.members[0].lv));if(G.members.length<PMAX)setParty([...G.members,m],G.bench||[]);else setParty(G.members.slice(),[...(G.bench||[]),m])}
 /* 临时同行：只在一段剧情里一起战斗 */
@@ -3153,11 +3166,11 @@ const _hm2=hitMember;hitMember=function(e,i,pw){if(onRoof(i))pw*=.65;if(B.cover=
 /* 睡眠：下一回合不能行动，挨打会醒 */
 async function putSleep(e,n,msg){const L=aliveM().filter(i=>!(B.slp&&B.slp[i]>0)&&!(mTank(i)&&mTank(i).ct==='ct_hush'));B.slp=B.slp||{};const hit=[];for(let k=0;k<n&&L.length;k++)hit.push(L.splice(Math.floor(rnd()*L.length),1)[0]);sfx('text');await bmsg(msg,900);for(const i of hit){B.slp[i]=1;pop(i,'睡着了','#c8b0ff')}if(hit.length)await bmsg(hit.map(i=>G.members[i].name).join('、')+' 睡着了……',800);return true}
 /* 头目通用模板：预警→蓄力→释放，半血召唤，特殊动作 */
-const GB=o=>async e=>{if(o.open&&!e.op){e.op=1;const r=await o.open(e);if(r)return true}if(o.sum&&!e.sum&&e.hp<e.mhp*o.sum.at){e.sum=1;callIn(o.sum.ids);await bmsg(o.sum.msg,1300);return true}if(e.charge){if(o.brk&&o.brk(e))e.charge.broken=1;const br=e.charge.broken||e.tk>=e.mhp*.16,r=await burst(e,o.n,o.pw);if(!br&&B&&o.after)await o.after(e);return r}if(o.sp){const r=await o.sp(e);if(r)return true}if(e.t%o.cy===o.cy-1)return warn_(e,o.n,o.msg)};
+const GB=o=>async e=>{if(o.open&&!e.op){e.op=1;const r=await o.open(e);if(r)return true}if(o.sum&&!e.sum&&e.hp<e.mhp*o.sum.at){e.sum=1;callIn(o.sum.ids);await bmsg(o.sum.msg,1300);return true}if(e.charge){if(o.brk&&o.brk(e))e.charge.broken=1;const br=e.charge.broken||e.tk>=BRK(e),r=await burst(e,o.n,o.pw);if(!br&&B&&o.after)await o.after(e);return r}if(o.sp){const r=await o.sp(e);if(r)return true}if(e.t%o.cy===o.cy-1)return warn_(e,o.n,o.msg)};
 const _rb2=renderBattle;renderBattle=function(dt){_rb2(dt);if(!B)return;const ear=B.ear&&Object.values(B.ear).some(v=>v>0);for(const e of B.en){if(!e.alive)continue;const y=e.y+e.s*.24+(e.d.boss?34:24)+(W<H?-8:0),L=[];if(e.pile)L.push(['▮'.repeat(e.pile),'#cfe0ff']);if(e.frz)L.push(['冰壳','#a8ecff']);if(ear)L.push(['HP '+e.hp,'#ffe0a0']);L.forEach(([t,c],i)=>label(t,e.x+(i-(L.length-1)/2)*54,y,13,c,{bg:1}))}
  G.members.forEach((m,i)=>{const p=B.pp&&B.pp[i];if(!p||m.ko)return;if(B.slp&&B.slp[i]>0)label('睡眠',p.x,p.y-(mTank(i)?114:110),13,'#d8c0ff',{bg:1});else if(B.ear&&B.ear[i])label('静听 '+B.ear[i],p.x,p.y-110,13,'#a8f0dc',{bg:1})})};
-/* 自动战斗：目标有冰壳时改用燃烧弹；会适应弹种的头目则轮流换弹 */
-const _aa2=autoActs;autoActs=function(){const e=aliveEn().reduce((a,b)=>b.hp>a.hp?b:a);for(const t of presentTanks())if(t.w.main){if(e.frz)t.shell='F';else if(e.d.adapt&&e.res)t.shell=e.res==='K'?'F':'K'}return _aa2()};
+/* 自动战斗：普通敌人有冰壳时改用燃烧弹；头目的机制要自己应对 */
+const _aa2=autoActs;autoActs=function(){const e=aliveEn().reduce((a,b)=>b.hp>a.hp?b:a);for(const t of presentTanks())if(t.w.main&&!e.d.blv){if(e.frz)t.shell='F';else if(e.d.adapt&&e.res)t.shell=e.res==='K'?'F':'K'}return _aa2()};
 /* ===================== 第二章 · 城市、人物与头目（含剧透，开发者以外请勿阅读） ===================== */
 Object.assign(LOOK,{
  k_gate:{style:'short',hair:'#3a3038',body:'#5a5468',pants:'#3c3a48',shoes:'#22202a',helm:'#6a6478',belt:'#2c2a34',gun:1,coat:1},
@@ -3762,7 +3775,7 @@ function huntTick(dt){if(window.NOHUNT||!CM||CM.kind!=='world'||busy||UIL.length
  const go=(d,dur)=>{h.fx=h.x;h.fy=h.y;h.x+=DX[d];h.y+=DY[d];h.d=d;h.t=0;h.dur=dur;e.x=h.x;e.y=h.y};
  if(h.mode==='rest'){if(h.tm<=0)h.mode='back';continue}
  if(h.mode==='alert'){if(h.tm<=0){h.mode='chase';h.tm=9}continue}
- if((h.mode==='walk'||h.mode==='back')&&ds<=SIGHT()&&(ds<=4||(h.d===0&&dy<0)||(h.d===2&&dy>0)||(h.d===1&&dx>0)||(h.d===3&&dx<0))){const r=hPath(h.x,h.y,G.x,G.y,400);if(r&&r.length<=SIGHT()+4){h.mode='alert';h.tm=.75;sfx('no');shakeT=Math.max(shakeT,.25);if(!G.flags.huntTip){G.flags.huntTip=1;run(say([['',`「${EN[h.id].n}」发现你们了！`],['',`它的建议等级是 ${REC[h.id]}，你们现在最高 ${partyLv()} 级。\n打不过就快跑！拉开距离，它就会放弃。`],['','（被追上也能逃跑。烟雾弹可以让它立刻跟丢。）']]))}continue}}
+ if((h.mode==='walk'||h.mode==='back')&&ds<=SIGHT()&&(ds<=4||(h.d===0&&dy<0)||(h.d===2&&dy>0)||(h.d===1&&dx>0)||(h.d===3&&dx<0))){const r=hPath(h.x,h.y,G.x,G.y,400);if(r&&r.length<=SIGHT()+4){h.mode='alert';h.tm=.75;sfx('no');shakeT=Math.max(shakeT,.25);if(!G.flags.huntTip){G.flags.huntTip=1;run(say([['',`「${EN[h.id].n}」发现你们了！`],['',`它现在的等级是 ${bossLv(h.id)}，你们最高 ${rareLv()} 级。\n打不过就快跑！拉开距离，它就会放弃。`],['','（被追上也能逃跑。烟雾弹可以让它立刻跟丢。）']]))}continue}}
  if(h.mode==='chase'){let rd=99;for(const[x,y]of h.R)rd=Math.min(rd,Math.abs(x-h.x)+Math.abs(y-h.y));if(h.tm<=0||ds>12||rd>14){h.mode='rest';h.tm=2;toast('它放弃了追赶');continue}const r=hPath(h.x,h.y,G.x,G.y,500);if(!r){h.mode='rest';h.tm=2;continue}if(r.length<=1){h.mode='rest';h.tm=3;input.dir=null;run(huntCatch(e));return}go(r[0],.175);if(ds<6)shakeT=Math.max(shakeT,.05);continue}
  if(h.mode==='back'){let b=null;h.R.forEach(([x,y],i)=>{const d=Math.abs(x-h.x)+Math.abs(y-h.y);if(!b||d<b.d)b={d,i}});if(!b.d){h.k=b.i;h.mode='walk';continue}const q=h.R[b.i],r=hPath(h.x,h.y,q[0],q[1],2500);if(!r||!r.length){h.k=b.i;[h.x,h.y]=q;h.fx=h.x;h.fy=h.y;h.mode='walk';continue}go(r[0],.34);continue}
  if(h.R.length<2)continue;const n=(h.k+1)%h.R.length,[x,y]=h.R[n];if(x===G.x&&y===G.y)continue;const d=[0,1,2,3].find(d=>h.x+DX[d]===x&&h.y+DY[d]===y);h.k=n;if(d==null){h.x=x;h.y=y;h.fx=x;h.fy=y;continue}go(d,.42)}}
@@ -3771,22 +3784,24 @@ const _um4=updateMap;updateMap=function(dt){_um4(dt);huntTick(dt)};
 /* 更大的身影 */
 ENT2.bounty=function(e,sx,sy,cx){const d=EN[e.id],h=e.h,p=.5+Math.sin(T*4)*.5;let ox=0,oy=0;if(h){const q=clamp(h.t/h.dur,0,1);ox=(h.fx-h.x)*(1-q)*TS;oy=(h.fy-h.y)*(1-q)*TS}const X=cx+ox,Y=sy+oy,ch=h&&h.mode==='chase',al=h&&h.mode==='alert',u=h?Math.round(34+d.sz*7):Math.round(27*Math.min(1.5,.55+d.sz*.36));
  ell(X,Y+36,h?70:40,h?26:16,`rgba(200,40,24,${((ch?.3:.14)+p*.18).toFixed(2)})`);if(h)shadow(X+6,Y+36,u*2.6,u*.8,.42);const s=enemySprite(d,u,(T*(ch?8:4)|0)%4);putA(s,X,Y+40+(d.fly?-10:0));if(ch)for(let i=0;i<7;i++){const q=(T*2+i/7)%1;ell(X+(hash(i,1,9)-.5)*u*2,Y+38-q*14,4+q*10,3+q*7,`rgba(190,160,130,${(.4-q*.4).toFixed(2)})`)}
- const ty=Y+40-s.ay-14;label(al||ch?'！':'WANTED Lv'+(REC[e.id]||'?'),X,ty,al||ch?34:17,al||ch?'#ff3a24':p>.5?'#ff7a54':'#ffc8a0',al||ch?undefined:{bg:1})};
+ const ty=Y+40-s.ay-14;label(al||ch?'！':'WANTED Lv'+(REC[e.id]?bossLv(e.id):'?'),X,ty,al||ch?34:17,al||ch?'#ff3a24':p>.5?'#ff7a54':'#ffc8a0',al||ch?undefined:{bg:1})};
 const _rm4=renderMap;renderMap=function(){_rm4();const c=Object.values(HU).find(h=>h.mode==='chase');if(!c)return;const a=(.22+Math.sin(T*9)*.1).toFixed(2),g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.68);g.addColorStop(0,'rgba(160,20,10,0)');g.addColorStop(1,`rgba(160,20,10,${a})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)};
 const _wt4=wantTrack;wantTrack=function(){return mode==='map'&&!MUS.jingle&&hunted()?'boss':_wt4()};
 MANUAL.push(['人车分流','地下城里下车后，战车会停在原地，要走回去才能再上车。\n窄缝只有徒步能过；碎石要用主炮轰开；带电的地板坐在战车里才安全；把战车停在压力板上，门就会一直开着。'],['巡逻的赏金首','有些赏金首会在荒原上走来走去，看见你就会追过来。实力不够时别硬拼，拉开距离它就会放弃；被追上也可以逃跑。']);
 /* ===================== 稀有怪：动态等级 · 战斗特性 · 专属装备 ===================== */
 /* ---------- 随等级变化的曲线（取自同等级头目） ---------- */
 const crv=(T,x)=>{if(x<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++)if(x<=T[i][0]){const[a,p]=T[i-1],[b,q]=T[i];return p*Math.pow(q/p,(x-a)/(b-a))}return T[T.length-1][1]};
-const RCV={hp:[[1,70],[4,180],[6,380],[8,700],[10,1000],[14,2700],[18,4300],[22,5900],[26,8800],[30,12800],[36,20000],[42,25000],[48,38000],[60,68000]],
- atk:[[1,9],[4,16],[6,25],[8,43],[10,60],[14,110],[18,150],[23,180],[30,243],[36,288],[42,328],[48,376],[60,460]],
- def:[[1,1.5],[4,3],[6,8],[10,20],[20,34],[30,50],[40,74],[50,90],[60,105]],
- gold:[[1,150],[5,400],[10,900],[20,2200],[30,5000],[40,8000],[50,11000],[60,14000]]};
+const RCV={hp:[[1,70],[4,180],[6,380],[8,700],[10,1000],[14,2700],[18,4300],[22,5900],[26,8800],[30,12800],[36,20000],[42,25000],[48,38000],[60,68000],[63,77500]],
+ atk:[[1,9],[4,16],[6,25],[8,43],[10,60],[14,110],[18,150],[23,180],[30,243],[36,288],[42,328],[48,376],[60,460],[63,481]],
+ def:[[1,1.5],[4,3],[6,8],[10,20],[20,34],[30,50],[40,74],[50,90],[60,105],[63,109]],
+ gold:[[1,150],[5,400],[10,900],[20,2200],[30,5000],[40,8000],[50,11000],[60,14000],[63,14800]]};
 /* 队伍里最高的等级；临时同行的人不算 */
 const rareLv=()=>G&&G.members&&G.members.length?Math.max(1,...G.members.filter(m=>!m.guest).map(m=>m.lv)):1;
 /* 各自的倍率：hp 血 atk 攻 def 防 spd 速度 a2 从多少级起每回合行动两次 */
 const RQ={r_gold:{hp:.58,atk:.85,def:1,spd:24,a2:12},r_mirror:{hp:.76,atk:.98,def:1.3,spd:13,a2:18},r_rider:{hp:.82,atk:.98,def:1.1,spd:21,a2:20},r_lantern:{hp:.54,atk:.92,def:.9,spd:26,a2:1},r_echo:{hp:.6,atk:.9,def:.7,spd:30,a2:1},r_moon:{hp:.74,atk:1.05,def:.7,spd:10,a2:1},r_mail:{hp:.64,atk:.92,def:.8,spd:27,a2:1},r_house:{hp:.82,atk:.95,def:1.25,spd:14,a2:1},r_night:{hp:.86,atk:1.02,def:1,spd:17,a2:1},r_zero:{hp:.8,atk:1.05,def:1,spd:18,a2:1},r_white:{hp:.76,atk:1.02,def:.8,spd:32,a2:1}};
-function rareEn(id){const lv=rareLv(),d=EN[id],q=RQ[id],c=k=>crv(RCV[k],lv);return Object.assign({},d,{boss:1,rlv:lv,hp:Math.round(c('hp')*q.hp),atk:Math.round(c('atk')*q.atk),def:Math.round(c('def')*q.def),spd:q.spd,act2:q.a2&&lv>=q.a2?1:0,exp:Math.round((need(lv+1)-need(lv))*.8)+8,g:Math.round(c('gold')/10)*10})}
+/* 头目重做以后，稀有怪也跟着提高：仍然接近头目，略低一些 */
+const RUP={hp:[[1,1],[26,1],[31,1.22],[42,1.3],[60,1.4]],atk:[[1,1],[26,1],[31,1.24],[42,1.32],[60,1.4]]};
+function rareEn(id){const lv=rareLv(),d=EN[id],q=RQ[id],c=k=>crv(RCV[k],lv)*(RUP[k]?crv(RUP[k],lv):1);return Object.assign({},d,{boss:1,rlv:lv,hp:Math.round(c('hp')*q.hp),atk:Math.round(c('atk')*q.atk),def:Math.round(c('def')*q.def),spd:q.spd,act2:q.a2&&lv>=q.a2?1:0,exp:Math.round((need(lv+1)-need(lv))*.8)+8,g:Math.round(c('gold')/10)*10})}
 const _ne5=nightEn;nightEn=function(id,o){return o.rare&&RARE[id]?rareEn(id):_ne5(id,o)};
 /* ---------- 战斗特性：它在战斗里怎么打，掉的装备就有什么本事 ---------- */
 const rOn=v=>v!=null&&v>=B.round;
@@ -3809,7 +3824,7 @@ const RAI={
 async function rareAI(e){const R=RARE[e.id];if(R.flee&&!e.charge){if(B.round>=R.flee){if(e.lock)await bmsg(`${e.n} 想逃，但被锁定住了！`,700);else{RS(e.id).w=Math.max(.15,Math.round(e.hp/e.mhp*100)/100);B.en=B.en.filter(x=>x!==e);B.fled=1;sfx('run');await bmsg(`${e.n} 带着伤，消失在了风沙里……（下次碰上，伤还在）`,1500);return true}}else if(B.round===R.flee-1&&!e.fw){e.fw=1;await bmsg(`${e.n} 左右张望，似乎想逃走！`,900)}}
  return RAI[e.id]?RAI[e.id](e):false}
 /* 敌人身上的状态标签 */
-const rareTags=e=>{const L=[];if(!B)return L;if(e.stamp)L.push(['邮戳'+e.stamp,'#ffb0a0']);if(!e.d.rare)return L;if(e.wd>1)L.push(['发条'+e.wd,'#ffd86a']);if(rOn(e.mir))L.push(['镜面','#d8f0ff']);if(rOn(e.dark))L.push(['熄灯','#a8a8c8']);if(rOn(e.lit))L.push(['亮灯','#ffe9a0']);return L};
+let rareTags=e=>{const L=[];if(!B)return L;if(e.stamp)L.push(['邮戳'+e.stamp,'#ffb0a0']);if(!e.d.rare)return L;if(e.wd>1)L.push(['发条'+e.wd,'#ffd86a']);if(rOn(e.mir))L.push(['镜面','#d8f0ff']);if(rOn(e.dark))L.push(['熄灯','#a8a8c8']);if(rOn(e.lit))L.push(['亮灯','#ffe9a0']);return L};
 /* ---------- 专属装备：攻防跟着队伍最高等级走，略低于同期商店货 ---------- */
 const RGT={atk:[[1,8],[5,14],[10,28],[20,55],[30,90],[40,120],[50,142],[60,165]],body:[[1,3],[5,8],[10,16],[20,29],[30,44],[40,56],[50,66],[60,76]],head:[[1,1.5],[5,4.5],[10,9],[20,16],[30,26],[40,34],[50,39],[60,45]],main:[[1,32],[5,50],[10,70],[15,98],[20,135],[30,220],[40,280],[50,345],[60,405]],se:[[1,36],[10,68],[20,104],[30,150],[40,198],[50,260],[60,308]],load:[[1,6.5],[10,9],[18,13.5],[24,16],[31,18.5],[36,22],[44,27],[60,30.5]]};
 const RGK={spring:'atk',echo:'atk',mirror:'body',nightcoat:'body',lampcoat:'body',moonhat:'head',score:'head',zero:'main',mailgun:'se',stampgun:'se',ghost:'load'};
@@ -3870,6 +3885,283 @@ const lureTag=()=>G.lure?`<span class="tod ${G.lure.k>1?'d':'n'}">${G.lure.k>1?'
 async function useLure(id){const it=ITEMS[id],l=G.lure;if(l&&l.k===it.k&&l.n>LUREN-10)return toast('效果才刚开始');
  if(l&&l.k!==it.k&&await ask('',`${l.k>1?'引敌铃':'隐匿喷雾'}还剩 ${l.n} 步，要换成${it.n}吗？`,['换','算了'])!==0)return;
  addInv('items',id,-1);G.lure={k:it.k,n:LUREN};sfx(it.k>1?'coin':'run');hud();toast(it.k>1?`铃声传得很远。${LUREN} 步内遇敌率翻倍`:`气味盖住了。${LUREN} 步内遇敌率减半`)}
+/* ===================== 头目：动态等级 · 专属技能与机制 ===================== */
+/* ---------- 等级：不低于最低挑战等级；队伍等级超过（最低 - 3）以后，头目永远高 3 级 ---------- */
+const BLV=3;
+const bossLv=id=>{const r=REC[id]||1,p=rareLv();return p>r-BLV?p+BLV:r};
+/* 每回合行动两次的头目 */
+for(const k of['q_wein','q_echo','b2_moth','q_clerk'])EN[k].act2=1;
+/* 各头目的倍率：hp 血 atk 攻，mh/ma 是一起出场的小怪 */
+const BQ={b_rat:{hp:.47,atk:1.52,mh:.77,ma:1.24},b_sludge:{hp:.85,atk:1.05,mh:1.07,ma:1.1},b_dog:{hp:.5,atk:1.95,mh:.83,ma:1.43},b_scorp:{hp:0.95,atk:2.55,mh:1.13,ma:1.78},b_valet:{hp:.62,atk:1.52,mh:.92,ma:1.34},
+ b_worm:{hp:1.21,atk:2.13,mh:1.28,ma:1.61},b_wander:{hp:.92,atk:1.97,mh:1.09,ma:1.53},b_red:{hp:1.09,atk:1.68,mh:1.17,ma:1.38},b_radio:{hp:1.24,atk:1.96,mh:1.37,ma:1.53},b_jaw:{hp:1.07,atk:1.46,mh:1.34,ma:1.34},
+ q_train:{hp:1.86,atk:1.43,mh:1.48,ma:1.24},q_mother:{hp:1.28,atk:1.01,mh:1.35,ma:1.08},q_clerk:{hp:1.21,atk:1.65,mh:1.28,ma:1.38},b2_moth:{hp:1.71,atk:1.69,mh:1.47,ma:1.36},q_index:{hp:.77,atk:1.41,mh:.94,ma:1.24},
+ q_fore:{hp:.81,atk:1.99,mh:.99,ma:1.49},b2_crab:{hp:.45,atk:1.35,mh:.86,ma:1.05},q_ship:{hp:.6,atk:1.4,mh:.95,ma:1.15},q_echo:{hp:1.4,atk:1.85,mh:1.46,ma:1.36},q_wein:{hp:2.7,atk:3.2,mh:1.87,ma:1.89},
+ b2_stag:{hp:1.02,atk:1.41,mh:1.12,ma:1.22},q_keeper:{hp:1.24,atk:.83,mh:1.17,ma:.89},q_tower:{hp:1.92,atk:1.52,mh:1.58,ma:1.29}};
+/* 队伍的真实实力：火力取每个人最强的一种攻击，耐久把装甲和 HP 折算到一起 */
+const pOff=()=>G.members.reduce((s,m,i)=>{const t=CM&&CM.noTank?null:mTank(i),f=atk(m)*(m.id==='kaz'?1.35:m.id==='wein'?1.7:m.id==='shiqi'?1.5:1);return s+(t?Math.max(f*.6,...CHASSIS[t.ch].slots.map(k=>{const w=t.w[k],p=w&&PARTS[w.p];return p&&p.atk?p.atk*(p.hits||1)*(k==='sub'?.8:1)*(1+drv(m)/220):0})):f)},0);
+const pBulk=A=>G.members.reduce((s,m,i)=>{const t=CM&&CM.noTank?null:mTank(i),k=d=>1/Math.max(.4,1-d/A);return s+(t?(tmaxsp(t)+2.5*mhp(m))*k(tdef(t)*.5):mhp(m)*k(dfn(m)*.6))},0);
+/* 每个头目的基准队伍：[等级, 火力, 耐久]，难度就是照着这支队伍调的 */
+const REF={b_rat:[3.5,24,87],b_sludge:[5,35,142],b_dog:[9,75,1191],b_scorp:[13.5,125,2327],b_valet:[13.5,90,384],b_worm:[15,199,3429],b_wander:[16.5,203,3786],b_red:[19.5,219,4019],b_radio:[21.5,228,4174],b_jaw:[23,336,5811],q_train:[22.5,864,5420],q_mother:[28.5,645,5806],q_clerk:[30.5,661,6186],b2_moth:[30.5,661,6159],q_index:[35.5,815,6554],q_fore:[35.5,478,1415],b2_crab:[35.5,815,6601],q_ship:[40,1234,7313],q_echo:[44,1158,7129],q_wein:[45,1165,7181],b2_stag:[42.5,1034,7044],q_keeper:[42.5,1034,7190],q_tower:[49.5,1819,8326]};
+function bossK(id){const a=REC[id],b=bossLv(id),q=BQ[id]||{},r=REF[id],A=EN[id].atk*(q.atk||1),n=b-(r?r[0]:a)-BLV,L=(d,u)=>Math.pow(n<0?d:u,n);let h=L(1.03,1.012),k=L(1.02,1.008);
+ if(r){const e=r[0]<10;h=Math.max(h,Math.pow(pOff()/r[1],e?.72:.87));k=Math.max(k,Math.pow(pBulk(A*k)/r[2],e?.55:.84))}
+ return{id,lv:b,hp:h*(q.hp||1),atk:k*(q.atk||1),def:1.15*Math.pow(h,.45),mh:h*(q.mh||1),ma:k*(q.ma||1),ex:Math.max(1,(need(b+1)-need(b))/(need(a+1)-need(a)))}}
+function bossEn(d,k){const m=d.id===k.id;return Object.assign({},d,{hp:Math.round(d.hp*(m?k.hp:k.mh)),atk:Math.round(d.atk*(m?k.atk:k.ma)),def:Math.round(d.def*k.def),exp:Math.round(d.exp*k.ex)},m?{blv:k.lv}:{})}
+const _ne6=nightEn;nightEn=function(id,o){const d=_ne6(id,o);return o.bk?bossEn(d,o.bk):d};
+minEn=d=>B&&B.opt.bk?bossEn(d,B.opt.bk):d;
+/* ---------- 工具 ---------- */
+const BX={},ms=i=>{B.ms=B.ms||{};return B.ms[i]||(B.ms[i]={})},msv=(i,k)=>B&&B.ms&&B.ms[i]&&B.ms[i][k]||0;
+const MSN={psn:['中毒','#b8e070'],pol:['花粉','#ffb8dc'],tkt:['罚单','#ffd86a'],pil:['桩痕','#cfe0ff'],drk:['没有灯','#b0b0d0'],gut:['被吞下','#e0b080'],bit:['被咬住','#ff9a7a'],cal:['被呼叫','#f0b0ff'],bld:['看不清','#c8c8d0']};
+const later=f=>{(B.qq=B.qq||[]).push(f)};
+async function flushQ(){while(B&&B.qq&&B.qq.length)await B.qq.shift()()}
+/* 第一次说完整的提示，之后只说短的 */
+const tell=(e,k,full,short)=>{const s=B.tp=B.tp||{},f=!s[k];s[k]=1;return bmsg(f?full:short||full,f?1900:1100)};
+const oth=e=>B.en.filter(x=>x!==e&&x.alive&&!x.fake),nmo=i=>G.members[i].name,burning=e=>!!(e.mark&&e.mark.el==='F'),shock=e=>!!(e.mark&&e.mark.el==='E');
+const healE=(e,r)=>{const h=Math.min(e.mhp-e.hp,Math.round(e.mhp*r));if(h<=0)return;e.hp+=h;num(e,'+'+h,'#a8f0c8')};
+/* 破绽：n 回合内受到的伤害 ×1.5，并且停一次 */
+async function stag(e,n,msg,go){e.stg=n;e.plan=null;e.charge=null;e.aim=null;if(!go)e.stun=e.d.act2?2:1;num(e,'破绽','#ffd23a');sfx('down');await bmsg(msg,1300)}
+const aimP=(e,k,i,msg)=>{e.plan={k,i};e.aim=i;sfx('no');return msg};
+const aimed=(e,p)=>{let i=p.i;e.aim=null;if(G.members[i].ko)i=pick(aliveM());return i};
+const chg=async(e,full,short)=>{const X=BX[e.id];e.charge={n:X.ch.n};e.tk=0;sfx('no');await tell(e,'chg'+X.ch.n,`⚠ ${e.d.n}：${full}`,`⚠ ${e.d.n}：${short||full}`)};
+/* 上一回合打得最狠的人 */
+const loud=()=>{let b=pick(aliveM()),v=0;for(const i of aliveM()){const d=(B.dl||{})[i]||0;if(d>v){v=d;b=i}}return b};
+/* 加入一只小怪：hp 是原来的几成 */
+function addMin(id,k,n){const e=mkEn(id,n);e.hp=e.mhp=Math.max(1,Math.round(e.mhp*k));e.mini=1;B.en.push(e);layoutBattle();return e}
+const gone=x=>{x.alive=false;x.hp=0;x.dead=.3};
+/* 拖得太久，头目会越来越凶 */
+const enr=e=>BX[e.id].enr||20;
+const free6=e=>!e.stun&&!e.charge&&!e.plan;
+const CATN={main:'主炮',sub:'副炮',se:'特装',foot:'徒步攻击',skill:'技能',item:'道具'};
+const catOf=a=>a.type==='tw'?a.slot:a.type==='skill'?'skill':a.type==='item'||a.type==='repair'?'item':a.type==='guard'||a.type==='listen'?'guard':'foot';
+/* ---------- 第一章 ---------- */
+Object.assign(BX,{
+b_rat:{note:['身边每有一只老鼠，獠牙的攻击就高一成。','它伏低身子盯住谁，谁就防御：它会一头撞上岩壁，露出破绽。'],
+ deal:(e,i,pw)=>pw*(1+.1*oth(e).length),
+ async pounce(e,p){const i=aimed(e,p);if(G.members[i].guard){await bmsg(`${nmo(i)} 侧身让开，獠牙一头撞上了岩壁！`,900);await stag(e,2,'獠牙晕头转向，破绽大开！（受到的伤害 ×1.5）');return true}return single(e,i,2,`獠牙扑了上来，死死咬住了 ${nmo(i)}！`)},
+ async turn(e){if(!e.sum&&e.hp<e.mhp*.5){e.sum=1;callIn(['rat','rat']);await bmsg('獠牙仰头嘶叫，暗处窜出了两只变异鼠！',1100);return true}},
+ async end(e,r){if(free6(e)&&r%3===1){const i=pick(aliveM());await tell(e,'p',aimP(e,'pounce',i,`⚠ 獠牙伏低身子，盯住了 ${nmo(i)}！（被盯住的人防御，就能让它扑空）`),`⚠ 獠牙伏低身子，盯住了 ${nmo(i)}！`)}}},
+b_sludge:{note:['挨了重击会飞溅出小污泥，之后又会吸回去恢复。用火烧过，就不会分裂。','膨胀的时候，用火或足够的伤害打断它。'],
+ ch:{n:'污泥喷涌',pw:1.35,brk:burning},
+ got(e,o,i,d){if(burning(e)||o.el==='F'||d<e.mhp*.045||e.spl===B.round||oth(e).length>=(aliveM().length>1?2:1))return;e.spl=B.round;later(async()=>{addMin('slime',.45,'小污泥');await tell(e,'s','飞溅的污泥自己动了起来，变成了一团小污泥！（不处理的话会被它吸回去。火烧过就不会分裂）','污泥飞溅，又分裂出了一团！')})},
+ async end(e,r){const L=oth(e).filter(x=>x.mini);if(L.length&&r%2===0&&!burning(e)){for(const x of L)gone(x);healE(e,.07*L.length);await bmsg('污泥母体把小污泥吸了回去，伤口合拢了！',900)}if(free6(e)&&r%4===3)await chg(e,'身体剧烈膨胀，下次行动会喷发！（用火烧它，或打出足够伤害）','身体剧烈膨胀！')}},
+b_dog:{enr:18,note:['它循着声音扑人：上一回合伤害最高的人会被锁定，轮到那个人防御或上护盾。','它跑去充电时，电磁弹能让充电桩短路。'],
+ hit:e=>e.chr>0?.45:1,
+ got(e,o,i,d){if(e.chr>0&&o.el==='E'){e.chr=0;later(()=>stag(e,2,'充电桩短路了！看门狗浑身冒烟，动弹不得！'))}},
+ async pounce(e,p){const i=aimed(e,p);return single(e,i,2.4,`${e.n} 扑向了 ${nmo(i)}！`)},
+ async turn(e){if(e.chr>0){healE(e,.08);await bmsg('看门狗趴在充电桩上，电量正在恢复……',700);return true}},
+ async end(e,r){if(e.chr>0&&--e.chr===0){e.over=3;await bmsg('充电完成。看门狗的眼睛变成了刺眼的红色！（攻击力上升）',1200)}else if(e.over>0)e.over--;
+  if(!e.chr&&(e.cn||0)<2&&e.hp<e.mhp*[.65,.3][e.cn||0]){e.cn=(e.cn||0)+1;e.chr=3;e.plan=null;e.aim=null;await tell(e,'c','看门狗退到了充电桩旁！（充电时受到的伤害减半。用电磁弹可以让充电桩短路）','看门狗又退回了充电桩！');return}
+  if(free6(e)&&!e.chr&&r%2===1){const i=loud();await tell(e,'p',aimP(e,'pounce',i,`⚠ 它的耳朵转向了声音最大的 ${nmo(i)}！（上回合伤害最高的人会被锁定。防御、护盾或掩护可以化解）`),`⚠ 它的耳朵转向了 ${nmo(i)}！`)}},
+ deal:(e,i,pw)=>pw*(e.over>0?1.5:1)},
+b_scorp:{enr:18,note:['炮弹打在硬壳上会弹开，伤害少一半。先用燃烧弹把壳烤脆。','「过载」能阻止它钻沙。它从车底钻出来时，下车就能躲开。','被毒刺扎中的人，用一次恢复药就能解毒。'],
+ hit:(e,o)=>!o.pierce&&!burning(e)&&o.el!=='F'?.42:1,
+ async open(e){await tell(e,'h','沙暴蝎王的甲壳又厚又滑，炮弹会弹开。（用燃烧弹把壳烤脆，伤害才打得进去）')},
+ async rise(e,p){e.dig=0;const i=aimed(e,p);if(!mTank(i)){await bmsg(`沙暴蝎王破土而出！${nmo(i)} 早就跳开了，它扑了个空！`,1000);return single(e,i,.4,'只有尾巴扫了过来。')}return single(e,i,2.7,`沙暴蝎王从 ${tname(mTank(i))} 的车底破土而出！`)},
+ async sting(e,p){const i=aimed(e,p);await single(e,i,.9,`毒刺扎向了 ${nmo(i)}！`);if(!G.members[i].ko){ms(i).psn=4;await tell(e,'v',`${nmo(i)} 中毒了！（每回合损失 HP，用恢复药可以解毒）`,`${nmo(i)} 中毒了！`)}return true},
+ async end(e,r){if(!free6(e))return;if(r%5===2){if(shock(e)){await bmsg('沙暴蝎王想钻进沙里，却被电流麻住了！',900);return}e.dig=1;const L=aliveM(),T2=L.filter(i=>mTank(i)),i=pick(T2.length?T2:L);await tell(e,'d',aimP(e,'rise',i,`⚠ 沙暴蝎王钻进了沙里！沙面正朝 ${nmo(i)} 的车底隆起……（下车就能躲开。先留下「过载」印记可以阻止它钻沙）`),`⚠ 沙面正朝 ${nmo(i)} 的车底隆起！`)}else if(r%5===4){const L=aliveM().filter(i=>!msv(i,'psn'));if(L.length)aimP(e,'sting',pick(L))}}},
+b_worm:{note:['它张嘴对准谁，谁防御就能刹住车。','被吞下去的人还能开火，从肚子里打伤害 ×1.8；打够了它就会吐出来，露出破绽。','酸雾用米拉的「全面检修」清除。'],
+ async gulp(e,p){const i=aimed(e,p);if(G.members[i].guard){await bmsg(`${nmo(i)} 死死踩住刹车，巨蚯咬了个空！`,1000);return single(e,i,.6,'酸液溅了过来。')}ms(i).gut=2;B.gut={i,d:0,need:e.mhp*.055};await tell(e,'g',`${nmo(i)} 被整个吞了下去！（别人打不到你，你却能从里面打：伤害 ×1.8。打够了它就会吐出来）`,`${nmo(i)} 又被吞了下去！`);return true},
+ got(e,o,i,d){const g=B.gut;if(g&&g.i===i){g.d+=d;if(g.d>=g.need){ms(i).gut=0;B.gut=null;later(()=>stag(e,2,`巨蚯一阵痉挛，把 ${nmo(i)} 吐了出来！`))}}},
+ hit:(e,o,i)=>B.gut&&B.gut.i===i?1.8:1,
+ async end(e,r){const g=B.gut;if(g){if(G.members[g.i].ko){B.gut=null;ms(g.i).gut=0}else if(--ms(g.i).gut<=0){B.gut=null;await single(e,g.i,1.9,`${nmo(g.i)} 被挤压着吐了出来！`)}else{const t=mTank(g.i),v=Math.round(t?tmaxsp(t)*.08:mhp(G.members[g.i])*.08);if(t)t.sp=Math.max(0,t.sp-v);else G.members[g.i].hp=Math.max(1,G.members[g.i].hp-v);pop(g.i,v,t?'#62b6dc':undefined)}}
+  if((e.hp<e.mhp*.6&&!e.sum)||e.sum&&r-e.sum>=6&&!(B.acid>0)){e.sum=r;B.acid=4;await tell(e,'a','腐蚀巨蚯喷出酸雾！战车 SP 会持续下降！（米拉的「全面检修」可以清除）','酸雾又弥漫开来！');return}
+  if(free6(e)&&!B.gut&&r%4===2){const i=pick(aliveM());await tell(e,'o',aimP(e,'gulp',i,`⚠ 巨蚯张开大嘴，对准了 ${nmo(i)}！（防御可以躲开。或者将计就计，从肚子里打它）`),`⚠ 巨蚯的大嘴对准了 ${nmo(i)}！`)}}},
+b_wander:{note:['护卫还在时，它的护盾不会消失，先打护卫。','激光抬高时下车，激光压低时上车。'],
+ async sweep(e,p){B.swp=p.hi?1:2;await rAoe(e,1.05,p.hi?'激光贴着炮塔的高度扫了过去！':'激光贴着地面扫了过去！');B.swp=0;return true},
+ deal:(e,i,pw)=>B.swp?pw*((B.swp===1)===!!mTank(i)?2:.3):pw,
+ async end(e,r){if(e.hp<e.mhp*.5&&!oth(e).length&&(e.sum==null||r-e.sum>=5)){e.sum=r;callIn(['swarm','swarm']);e.told=0;await tell(e,'s','游荡者-07 呼叫了护卫！护卫还在时，它的护盾不会消失！','游荡者-07 又呼叫了护卫！');return}
+  if(free6(e)&&r%3===1){const hi=(e.sw=(e.sw||0)+1)%2===1;e.plan={k:'sweep',hi};e.lbl=hi?'瞄准高处':'瞄准低处';sfx('no');await tell(e,'w'+hi,hi?'⚠ 激光炮口抬高，对准了炮塔！（下回合会扫射高处，下车可以躲开）':'⚠ 激光炮口压低，对准了地面！（下回合会扫射低处，待在车里更安全）',hi?'⚠ 激光炮口抬高了！（下车）':'⚠ 激光炮口压低了！（上车）')}}},
+b_red:{enr:19,note:['它会适应上一次的弹种，要轮换着打。','它会模仿队长的上一个动作：你开火，它就朝你开火；你防御，它也举起护板；你修车喝药，它也修理自己。','放出烟幕时，锁定它或让它着火，才打得准。'],
+ ch:{n:'强制回收',pw:1.45},
+ hit(e,o){if(e.smo>0&&o.acc!=null&&!burning(e)&&o.el!=='F')o.acc-=45;return e.shd?.5:1},
+ async turn(e){const a=B.hact,h=G.members.findIndex(m=>m.id==='hero');e.shd=0;if(!a||h<0||G.members[h].ko)return false;const c=catOf(a);
+  if(c==='guard'){e.shd=1;await tell(e,'m1','赤影：「同步。」它也举起了护板！（它在模仿你。直到它下次行动，受到的伤害减半）','赤影也举起了护板！');return true}
+  if(c==='item'){healE(e,.035);await tell(e,'m2','赤影：「同步。」它也开始修理自己！（它在模仿你的动作）','赤影也开始修理自己！');return true}
+  if(c==='skill'){await tell(e,'m3','赤影：「同步。」它也用出了绝招！（它在模仿你的动作）','赤影也用出了绝招！');return rAoe(e,.75,'「回收」弹幕！')}
+  await tell(e,'m4',`赤影：「同步。」炮口和你的动作一模一样！（它在模仿队长的动作）`,'赤影：「同步。」');return single(e,h,1.3,'同样的一炮，打了回来！')},
+ async end(e,r){if(e.smo>0)e.smo--;if((e.sn||0)<2&&e.hp<e.mhp*[.65,.35][e.sn||0]){e.sn=(e.sn||0)+1;e.smo=3;await tell(e,'k','赤影放出烟幕，身影模糊了！（很难打中。锁定它，或让它着火，就能看清）','赤影又放出了烟幕！');return}if(free6(e)&&r%5===4)await chg(e,'「回收程序启动。」炮口开始发光！（打出足够伤害或黑入可以打断）','「回收程序启动。」')}},
+b_radio:{note:['它会轮流换台。音乐台会恢复，用电磁弹打断；天气台每次都是全体攻击；点歌台会叫人的名字，被叫到的人防御就好，千万别回答。','歌声没打断，全员的技能会被封住。'],
+ ch:{n:'熟悉的歌声',pw:1.2,async after(){for(let i=0;i<G.members.length;i++){const c=B.cd[i]=B.cd[i]||{};for(const k of skills(G.members[i]))c[k]=Math.max(c[k]||0,3)}await bmsg('歌声在脑子里转个不停……全员的技能暂时用不出来！',1200)}},
+ got(e,o){if(e.st==='mus'&&o.el==='E'){e.st='';e.sr=1;later(()=>stag(e,2,'一阵杂音！音乐台被电流打断了！'))}},
+ async acting(e,i,a){if(!msv(i,'cal'))return;ms(i).cal=0;if(a.type==='guard'){await bmsg(`${nmo(i)} 捂住耳朵，没有回答。`,700);return}B.slp=B.slp||{};await single(e,i,1.7,`${nmo(i)}：「……是你吗？」 —— 喇叭猛地发出尖啸！`);if(!G.members[i].ko){B.slp[i]=1;pop(i,'失神','#d8c0ff')}return true},
+ async turn(e){if(e.st==='mus'){healE(e,.02);return false}if(e.st==='wea')return rAoe(e,.72,pick(['「今天的天气：局部有雷阵雨。」','「大风橙色预警，请勿外出。」']))},
+ async end(e,r){for(const i in B.ms||{})B.ms[i].cal=0;if(e.sr>0)e.sr--;if(!(e.sr>0)){const o=['mus','wea','req'],n=o[(e.ci=(e.ci==null?-1:e.ci)+1)%3];e.st=n;e.sr=3;await tell(e,'c'+n,{mus:'守夜电台换到了「音乐台」。它在慢慢恢复。（用电磁弹打断它）',wea:'守夜电台换到了「天气台」。每次行动都会波及所有人！（用护盾、烟幕，或者抓紧输出）',req:'守夜电台换到了「点歌台」。它会用熟人的声音叫你的名字。（被叫到的人请防御，不要回答）'}[n],'守夜电台换台了：'+{mus:'音乐台',wea:'天气台',req:'点歌台'}[n])}
+  if(e.st==='req'&&!e.stun){const i=pick(aliveM());ms(i).cal=1;sfx('no');await bmsg(`⚠ 喇叭里有人在叫：「${nmo(i)}？……${nmo(i)}？」`,1100)}
+  if(free6(e)&&r%6===5)await chg(e,'喇叭里传来熟悉的声音……（打断它！否则技能会被封住）','喇叭里传来熟悉的声音……')}},
+b_jaw:{enr:25,note:['副炮还在时，铁颚受到的伤害减少四成。两门都拆掉，弹药舱就会暴露。','被它咬住的战车每回合都在掉装甲：那个人下车，或全队集火，就能挣脱。','颚炮蓄力可以用黑入打断。'],
+ ch:{n:'颚炮轰击',pw:1.45},
+ hit:(e,o)=>oth(e).length&&!o.pierce?.6:1,
+ async bite(e,p){const i=aimed(e,p);await single(e,i,.9,`铁颚一口咬住了 ${mTank(i)?tname(mTank(i)):nmo(i)}！`);if(!G.members[i].ko&&mTank(i)){B.bit={i,n:3};ms(i).bit=1;await tell(e,'b',`${tname(mTank(i))} 被咬住了，装甲正在碎裂！（${nmo(i)} 下车，或者全队集火就能挣脱）`,`${tname(mTank(i))} 又被咬住了！`)}return true},
+ async end(e,r){const b=B.bit;if(b){const t=G.tanks.find(x=>x.driver===b.i),m=G.members[b.i],off=()=>{ms(b.i).bit=0;B.bit=null};if(m.ko)off();else if(!mTank(b.i)){off();await bmsg('铁颚把空车甩到了一边。',800)}else if((e.rd||0)>=e.mhp*.065){off();await stag(e,2,'集中的炮火轰开了巨颚！铁颚露出了破绽！')}else{const v=Math.round(tmaxsp(t)*.16);t.sp=Math.max(0,t.sp-v);pop(b.i,v,'#62b6dc');await bmsg(`${tname(t)} 的装甲被咬得嘎吱作响！`,700);if(--b.n<=0)off()}}
+  if(!oth(e).length&&e.gun==null){e.gun=1;await stag(e,3,'两门副炮都哑了，弹药舱暴露在外！',1)}if(e.gun===1&&e.hp<e.mhp*.45){e.gun=2;callIn(['jturret','jturret']);await bmsg('铁颚从机库墙上扯下两门副炮，重新装了上去！',1200);return}
+  if(!free6(e))return;if(r%4===3)await chg(e,'巨颚张开，颚炮正在蓄力！（黑入可以打断；打不断就防御）','颚炮正在蓄力！');else if(r%4===1&&!B.bit){const L=aliveM().filter(i=>mTank(i));if(L.length){const i=pick(L);await tell(e,'a',aimP(e,'bite',i,`⚠ 铁颚的巨颚转向了 ${nmo(i)} 的战车！`),`⚠ 巨颚转向了 ${nmo(i)} 的战车！`)}}}},
+b_valet:{note:['「同一个车位不能停两次。」连续两回合用同一种指令，会被贴罚单，挨打更疼。攒满三张，人就会被拖走一回合。','换着花样来，罚单会慢慢撕掉。'],
+ ch:{n:'强制拖车',pw:1.25},deal:(e,i,pw)=>pw*(1+.15*msv(i,'tkt')),
+ async start(e,acts){const L=[];for(const a of acts){const k=a.type+(a.slot||a.id||''),s=ms(a.mi);if((B.lc||(B.lc={}))[a.mi]===k){s.tkt=(s.tkt||0)+1;L.push(nmo(a.mi))}else if(s.tkt>0)s.tkt--;B.lc[a.mi]=k}if(L.length)await tell(e,'t',`代客泊车：「同一个车位，不能停两次。」它给 ${L.join('、')} 贴了罚单！（连续两回合用同一种指令就会被贴。每张让受到的伤害 +15%，三张会被拖走）`,`「违规停车。」${L.join('、')} 被贴了罚单！`)},
+ async acting(e,i){if(msv(i,'tkt')>=3){ms(i).tkt=0;await bmsg(`吊钩勾住了 ${nmo(i)} 的衣领……人被拖走了！（这回合不能行动）`,1000);return true}},
+ async end(e,r){if(free6(e)&&r%4===3)await chg(e,'伸出了拖车的吊钩！（没有战车可以躲，记得防御）','伸出了吊钩！')}}
+});
+/* ---------- 第二章 ---------- */
+Object.assign(BX,{
+q_train:{note:['末班车的速度会越来越快，到顶就会撞过来。','触发一次弹种连锁、引爆桩痕或黑入，都能让它减速。速度降到零，它就会脱轨。','检票机兵还在时，它加速更快。'],
+ open(e){e.v=2},tag:e=>[['时速 '+'▮'.repeat(e.v)+'▯'.repeat(5-e.v),e.v>=4?'#ff8a6a':'#ffd86a']],
+ deal:(e,i,pw)=>pw*(.76+.08*e.v),slow(e,n){if(!e.alive||e.v<=0||e.stg>0)return;e.v=Math.max(0,e.v-n);num(e,'减速','#a8ecff');if(!e.v)later(async()=>{await stag(e,2,'车轮锁死，火花四溅——末班车冲出了铁轨！');e.v=2})},
+ got(e,o,i,d,rx){if(rx||B.act3==='deto'||B.act3==='dawn')this.slow(e,1)},hack(e){this.slow(e,2)},
+ async turn(e){if(e.v>=5&&!e.stg){e.v=2;return rAoe(e,1.8,'「请牵好大人的手。」——末班车全速撞了过来！！')}if(!e.sum&&e.hp<e.mhp*.5){e.sum=1;callIn(['d_gate','d_gate']);await bmsg('车门打开了。「请出示车票。」检票机兵走了下来！',1200);return true}},
+ async end(e){if(e.stg>0)return;const v=e.v;e.v=Math.min(5,e.v+1+(oth(e).length?1:0));if(e.v>v)await tell(e,'v','车轮越转越快！（时速到顶就会撞过来。触发弹种连锁、引爆桩痕或黑入，可以让它减速）',e.v>=5?'⚠ 时速到顶了！下一次行动就会撞过来！':'末班车又加速了。')}},
+q_mother:{note:['花粉沾满三层就会睡着，防御能抖掉自己身上的，用火烧它能清掉所有人的。','着火的时候，它唱不了摇篮曲，也没法恢复。花苞会给它输送养分，先处理掉。'],
+ ch:{n:'摇篮曲',pw:1,brk:burning,after:e=>putSleep(e,2,'甜腻的香气弥漫开来……')},
+ grd(e,i){if(msv(i,'pol')){ms(i).pol=0;pop(i,'抖掉花粉','#ffd0e8')}},
+ got(e,o){if(o.el==='F'&&Object.values(B.ms||{}).some(s=>s.pol>0)){for(const k in B.ms)if(B.ms[k].pol>0)B.ms[k].pol=0;later(()=>tell(e,'f','火光卷过花园，大家身上的花粉都烧干净了！','花粉烧干净了！'))}},
+ async turn(e){if(!e.sum&&e.hp<e.mhp*.62){e.sum=1;callIn(['q_bud','q_bud']);await bmsg('藤蔓上结出了花苞，正在给院长输送养分！',1200);return true}},
+ async end(e,r){if(e.hp<e.mhp*.6&&!burning(e))healE(e,.012);const L=aliveM(),n=Math.min(L.length,e.hp<e.mhp*.5?3:2),P=L.sort(()=>rnd()-.5).slice(0,n),Z=[];B.slp=B.slp||{};for(const i of P){const s=ms(i);s.pol=(s.pol||0)+1;if(s.pol>=3){s.pol=0;B.slp[i]=1;Z.push(nmo(i))}}
+  if(Z.length)await bmsg(`「乖孩子，被子盖好了。」${Z.join('、')} 睡着了……`,1100);else await tell(e,'p','花粉落在了大家身上……（沾满三层就会睡着。防御可以抖掉，用火烧它能清掉所有人的）','花粉又飘了下来。');
+  if(free6(e)&&r%5===4)await chg(e,'「孩子们，该睡觉了。」花瓣慢慢合拢……（用火烧它可以打断）','「该睡觉了。」花瓣慢慢合拢……')}},
+q_clerk:{note:['佣兵会挡在队长前面，先把他们放倒。倒下的佣兵，队长还会再叫起来。','他耳机里的声音响起来时，他会发狂：打人更疼，但也完全不设防。'],
+ hit:(e,o)=>oth(e).length&&!o.pierce?.22:e.fr>0?1.7:1,deal:(e,i,pw)=>pw*(e.fr>0?1.25:1),
+ async ram(e,p){const i=aimed(e,p),t=mTank(i);await single(e,i,1.9,`破门锤砸向了 ${nmo(i)}！`);if(t&&!G.members[i].ko&&!G.members[i].guard){const ok=Object.keys(t.w).filter(s=>t.w[s]&&!t.w[s].br);if(ok.length){const s=pick(ok);t.w[s].br=true;await bmsg(`${tname(t)}的${PARTS[t.w[s].p].n}被砸坏了！`,800)}}return true},
+ async turn(e){if(e.fr>0){await single(e,pick(aliveM()),1,'「别让它听见！！」他胡乱挥舞着破门锤！');return false}},
+ async end(e,r){if(e.fr>0)e.fr--;if(!oth(e).length&&(e.rv||0)<3&&r%4===0){e.rv=(e.rv||0)+1;callIn(['n_merc']);await tell(e,'r','「都给我起来！」一名佣兵又挡到了队长前面！（有佣兵在，很难伤到队长）','「起来！」又有佣兵挡了上来！');return}
+  if(free6(e)&&r%5===3&&!oth(e).length){e.fr=1;await tell(e,'e','他头盔里的耳机响了起来。他抱着头，发出一声吼叫！（下回合他会发狂，但完全不设防，是进攻的机会）','耳机又响了！他完全不设防！');return}
+  if(free6(e)&&r%3===1){const i=pick(aliveM());await tell(e,'m',aimP(e,'ram',i,`⚠ 他举起破门锤，对准了 ${nmo(i)}！（防御可以保住零件）`),`⚠ 破门锤对准了 ${nmo(i)}！`)}}},
+q_index:{enr:24,note:['它会把上一回合伤害最高的攻击方式「归档」：归档的方式，威力只剩四分之一。它只记得最近两种，主炮、副炮、特装、徒步、技能要换着来。','它也会适应上一次的弹种。'],
+ ch:{n:'销毁程序',pw:1.35},tag:e=>e.arc&&e.arc.length?[['归档：'+e.arc.map(k=>CATN[k]).join('、'),'#7ae0d0']]:[],
+ hit:e=>e.arc&&e.arc.includes(B.cat)?.24:1,
+ got(e,o,i,d){const c=e.ac=e.ac||{};c[B.cat]=(c[B.cat]||0)+d},
+ async turn(e){if(!e.sum&&e.hp<e.mhp*.5){e.sum=1;callIn(['d_eraser','d_eraser']);await bmsg('书架里飞出了消磁者！',1100);return true}},
+ async end(e,r){const c=e.ac||{},k=Object.keys(c).filter(x=>CATN[x]&&x!=='item').sort((a,b)=>c[b]-c[a])[0];e.ac={};if(k&&!(e.arc||[]).includes(k)){e.arc=[...(e.arc||[]),k].slice(-2);await tell(e,'a',`索引：「攻击方式『${CATN[k]}』，已归档。」（归档过的方式，威力只剩四分之一。它只记得最近两种，换别的方式打它）`,`「『${CATN[k]}』，已归档。」`)}if(free6(e)&&r%5===3)await chg(e,'「该条目应予销毁。」所有机械臂同时抬起！（黑入或打出足够伤害可以打断）','「该条目应予销毁。」')}},
+q_fore:{note:['它按流程干活：切割、冲压、喷涂、质检。下一道工序会提前显示。','切割盯住一个人，冲压打所有人，喷涂会让人看不清。质检时它会停下来检查，那是进攻的机会。'],
+ tag:e=>[['下一道：'+['切割','冲压','喷涂','质检'][e.op||0],e.op===3?'#a8f0a0':'#ffd86a']],
+ async open(e){e.op=0;e.oi=pick(aliveM());e.aim=e.oi;await tell(e,'o','总检修师：「第一道，切割。」（工序会按切割、冲压、喷涂、质检的顺序循环。质检时是进攻的机会）')},
+ hit:e=>e.op===3?1.6:1,
+ async turn(e){if(e.dn===B.round)return false;e.dn=B.round;const o=e.op;if(o===0){let i=e.oi;e.aim=null;if(i==null||G.members[i].ko)i=pick(aliveM());return single(e,i,1.9,`「切割。」锯片落向了 ${nmo(i)}！`)}if(o===1)return rAoe(e,1.1,'「冲压。」巨大的压板整个砸了下来！');if(o===2){await rAoe(e,.45,'「喷涂。」');for(const i of aliveM())ms(i).bld=2;await bmsg('眼前全是漆！（下一回合命中下降）',800);return true}await bmsg('「质检中……请勿移动。」它停了下来，仔细端详着你们。',900);return true},
+ async end(e,r){if(!e.sum&&e.hp<e.mhp*.45){e.sum=1;callIn(['d_file']);await bmsg('「请求协助。」归档臂从天花板上降了下来！',1200)}if(e.stun)return;e.op=(e.op+1)%4;e.aim=null;if(e.op===0){e.oi=loud();e.aim=e.oi}sfx('no');await bmsg('⚠ 总检修师：'+[`「切割。」锯片对准了 ${nmo(e.oi)}！（防御）`,'「冲压。」压板升到了最高处！（全体攻击，护盾或防御）','「喷涂。」','「质检。」（它会停下来，抓紧进攻）'][e.op],1000)}},
+q_ship:{note:['冰壳用燃烧弹融化。','它永远停在第九日：每过五回合，船身就会倒回这一天开始时的样子。这一天的最后一回合，用电磁攻击打中它两次，时间就倒不回去。'],
+ ch:{n:'主炮齐射',pw:1.6},open(e){e.dy=5;e.h0=e.hp;e.eh=0},tag:e=>[[e.dy<=1?`最后一回合 电磁 ${Math.min(2,e.eh||0)}/2`:`第9日 剩${e.dy}回合`,e.dy<=1?'#ff9a8a':'#c8e0ff']],
+ got(e,o){if(o.el==='E'&&e.dy===1)e.eh++},
+ async turn(e){if(e.frz&&B.round-e.fzr>=3&&!e.fzz){e.frz=0;await bmsg('冰壳撑不住，自己裂开了！',700)}return false},
+ async end(e,r){if(--e.dy<=0){const ok=e.eh>=2;e.eh=0;if(ok){await bmsg('电流窜进了广播：「第……第九……第——」时间没有倒回去！',1300);await stag(e,2,'旗舰的灯全乱了！')}else{const h=Math.round((e.h0-e.hp)*.8);if(h>0){e.hp+=h;num(e,'+'+h,'#a8f0c8')}await tell(e,'d','广播：「这里是第 9 日。一切正常。」船身上的伤口，倒回去了大半！（在最后一回合用电磁攻击打中它两次，时间就倒不回去）','「这里是第 9 日。一切正常。」伤口又倒了回去！')}e.dy=5;e.h0=e.hp}else if(e.dy===1)await tell(e,'w','⚠ 广播里响起了倒计时。这一天快要结束了。（下一回合，用电磁攻击打中它两次！）','⚠ 这一天快要结束了！（电磁命中两次）');
+  if(!free6(e))return;if(r%5===1&&!e.frz){e.frz=1;e.fzr=r;await tell(e,'f','冰层重新封住了船身！（冰壳会挡住大部分伤害，用燃烧弹融化它）','冰层又封住了船身！')}else if(r%5===3)await chg(e,'两座炮塔缓缓转向了你们！（黑入或打出足够伤害可以打断）','炮塔转向了你们！')}},
+q_echo:{note:['它会分成三个。打错了会被反咬一口。','印记、锁定和桩痕学不来：分身之前先在它身上留点什么，就能认出哪个是真的。','它会适应弹种。'],
+ ch:{n:'一起回家',pw:1.35,after:e=>putSleep(e,1,SLEEPY)},
+ hit:e=>e.spt>0?1.25:1,
+ async end(e,r){if(e.spt>0&&--e.spt===0){B.en=B.en.filter(x=>!x.fake);layoutBattle();await bmsg('多出来的影子散掉了。',600)}
+  if(!free6(e))return;if(r%5===2){e.spt=2;for(let k=0;k<2;k++){const f=mkEn('q_echo',e.n);Object.assign(f,{fake:1,hp:e.hp,mhp:e.mhp,s:e.s,d:Object.assign({},e.d,{exp:0,g:0,kind:'bio'})});B.en.push(f)}B.en.sort(()=>rnd()-.5);layoutBattle();sfx('rail');await tell(e,'s','回声：「哪一个才是爸爸？」它变成了三个！（打错会被反击。分身学不会印记和锁定，身上带着印记的才是真的）','「哪一个才是爸爸？」它又变成了三个！')}else if(r%5===4)await chg(e,'「别怕。很快就到家了。」（打断它，否则会有人睡着）','「很快就到家了。」')}},
+q_wein:{note:['她会在你们身上打桩，攒到三道就会引爆。防御能拔掉一道；上车或下车，桩子就会留在车上。','她停在高处时别动手，谁打她，她就反击谁。'],
+ ch:{n:'俯冲',pw:1.4},hit:(e,o,i)=>e.ctr===B.round?.4:1,
+ got(e,o,i,d){if(e.ctr===B.round&&B.actor>=0&&B.ctd!==B.round+'_'+i){B.ctd=B.round+'_'+i;later(async()=>e.alive&&single(e,i,1.7,`薇恩顺势荡了下来，一桩打在 ${nmo(i)} 身上！`))}},
+ async start(e){const S=G.members.map((m,i)=>!!mTank(i));if(e.rs)for(const i of aliveM())if(e.rs[i]!==S[i]&&msv(i,'pil')){ms(i).pil=0;pop(i,'桩子留下了','#cfe0ff')}e.rs=S},
+ grd(e,i){if(msv(i,'pil')){ms(i).pil--;pop(i,'拔掉一道','#cfe0ff')}},
+ async turn(e){if(e.ctr===B.round){await bmsg('薇恩站在高处，一动不动地看着你们。',700);return true}const L=aliveM().sort((a,b)=>msv(b,'pil')-msv(a,'pil')),i=L[0];if(msv(i,'pil')>=3){ms(i).pil=0;B.shake=.6;return single(e,i,3.8,`薇恩：「收工。」${nmo(i)} 身上的桩子，全部引爆！！`)}const j=msv(i,'pil')&&rnd()<.6?i:pick(L);await single(e,j,.95,`薇恩一桩打向 ${nmo(j)}！`);if(!G.members[j].ko){ms(j).pil=(ms(j).pil||0)+1;await tell(e,'p',`${nmo(j)} 身上留下了一道桩痕！（攒到三道就会被引爆。防御能拔掉一道，上车或下车可以甩掉全部）`,`${nmo(j)} 身上又多了一道桩痕。`)}return true},
+ async end(e,r){if(e.ctr===r)e.ctr=0;if(!free6(e))return;if(r%5===2){e.ctr=r+1;await tell(e,'c','⚠ 薇恩跃上高处，等着你们先动手。（下回合攻击她会被反击。趁现在修车、上药、防御吧）','⚠ 薇恩又跃上了高处！（别打她）')}else if(r%5===4)await chg(e,'高高跃起，臂铠对准了你们！','高高跃起！')}},
+q_tower:{enr:28,note:['守灯者每回合都有一个「音高」。用同一种弹打它，只会变成和声，几乎没有伤害。','用不同的弹打出「走调」，攒够五次，歌声就会断掉。','管风琴护卫会挡在前面。歌声越来越轻的时候，要一口气打完。'],
+ ch:{n:'大合唱',pw:1.35,after:e=>putSleep(e,2,SLEEPY)},open(e){e.nt=pick(SHELLS);e.dis=0},
+ tag:e=>[['音高：'+EL[e.nt].n,EL[e.nt].c],['走调 '+e.dis+'/5','#ffb0d0']],
+ hit:(e,o)=>(o.el&&o.el===e.nt?.3:1)*(oth(e).length&&!o.pierce?.7:1),
+ got(e,o,i,d){if(!o.el||e.stg>0)return;if(o.el===e.nt){num(e,'和声','#c8c8d8');return}if(e.dl6===B.cid)return;e.dl6=B.cid;e.dis++;num(e,'走调','#ffb0d0');if(e.dis>=5){e.dis=0;later(()=>stag(e,2,'一个刺耳的走音！四十年来，合唱第一次断了！'))}},
+ async turn(e){if(!e.sum&&e.hp<e.mhp*.6){e.sum=1;callIn(['q_pipe','q_pipe']);await bmsg('地板裂开，管风琴护卫升了起来！',1200);return true}if(e.hp<e.mhp*.3&&!e.last){e.last=1;await bmsg('守灯者：「求你们了。让灯亮着。」',1800);return true}if(e.last&&e.ls!==B.round&&rnd()<.35){e.ls=B.round;return putSleep(e,1,'歌声变得很轻，很轻……')}return false},
+ async end(e,r){let n=pick(SHELLS.filter(x=>x!==e.nt));e.nt=n;await tell(e,'n',`守灯者的音高变了：「${EL[n].n}」。（用同一种弹打它会变成和声，几乎没有伤害。用别的弹，让它走调）`,`音高变成了「${EL[n].n}」。`);if(free6(e)&&r%5===3)await chg(e,'所有的音管同时吸气……（打断它，否则会有人睡着）','所有的音管同时吸气……')}},
+q_keeper:{note:['他会一盏一盏地掐灭你们身上的灯。没有灯的人打不准，挨打也更疼。','用燃烧弹打中他，或者防御，就能把自己的灯重新点亮；燃烧瓶能点亮所有人的。灯全灭的时候，他就会动手。'],
+ ch:{n:'熄灯',pw:1.35,async after(e){healE(e,.05);await bmsg('熄灯人在黑暗里恢复了力气。',800)}},
+ grd(e,i){if(msv(i,'drk')){ms(i).drk=0;pop(i,'护住了火苗','#ffd890')}},
+ got(e,o,i){if(o.el!=='F')return;const all=B.cat==='item';for(const k of all?aliveM():[i])if(msv(k,'drk')){ms(k).drk=0;pop(k,'灯亮了','#ffd890')}},
+ async end(e,r){const L=aliveM(),lit=L.filter(i=>!msv(i,'drk'));if(!lit.length){for(const i of L)ms(i).drk=0;ms(pick(L)).drk=1;await rAoe(e,2.1,'灯全灭了。「……这样，就不会有人再走丢了。」');return}
+  const n=e.hp<e.mhp*.5?2:1,P=lit.sort(()=>rnd()-.5).slice(0,n);for(const i of P)ms(i).drk=1;await tell(e,'d',`熄灯人伸出手，掐灭了 ${P.map(nmo).join('、')} 身上的灯！（没有灯会打不准。用燃烧弹打中他，或者防御，就能重新点亮。全灭就糟了）`,`${P.map(nmo).join('、')} 的灯灭了。`);if(free6(e)&&r%5===3)await chg(e,'灯影越拉越长……（打断它，否则它会恢复力气）','灯影越拉越长……')}},
+b2_moth:{note:['黑暗里很难打中它。火光能照亮它两回合。','飞蛾会扑火：谁点的火，它就扑向谁。那个人防御的话，它会一头撞晕。'],
+ ch:{n:'吞灯',pw:1.25,after:e=>putSleep(e,1,'鳞粉落在眼皮上……')},tag:e=>[[e.lt>=B.round?'照亮':'黑暗',e.lt>=B.round?'#ffd890':'#a8a8c8']],
+ hit(e,o){if(!(e.lt>=B.round)&&o.acc!=null&&o.el!=='F')o.acc-=38;return 1},
+ got(e,o,i){if(o.el!=='F')return;e.lt=B.round+1;if(e.lur==null)e.lur=i},
+ async dive(e,p){const i=aimed(e,p);if(G.members[i].guard){await bmsg(`${nmo(i)} 稳稳挡住，巨蛾一头撞了上来！`,900);await stag(e,2,'巨蛾撞晕了，掉进了水里！');return true}return single(e,i,2,`巨蛾直直扑向了火光，扑向了 ${nmo(i)}！`)},
+ async end(e,r){const i=e.lur;e.lur=null;if(!free6(e))return;if(i!=null&&!G.members[i].ko&&r-(e.ld||-9)>=2){e.ld=r;await tell(e,'l',aimP(e,'dive',i,`⚠ 巨蛾被火光吸引，盯住了点火的 ${nmo(i)}！（防御可以让它撞晕）`),`⚠ 巨蛾盯住了点火的 ${nmo(i)}！`)}else if(r%5===4)await chg(e,'张开翅膀，把所有的光都遮住了！','把所有的光都遮住了！');else if(!(e.lt>=r+1))await tell(e,'k','湿地一片漆黑，几乎看不见它在哪里。（打出火光就能照亮它）','四周又暗了下来。')}},
+b2_crab:{enr:22,note:['它的房子有三层，每一层都能挡掉大半伤害。一次重击，或「熔穿」（穿甲＋燃烧），才能拆掉一层。','房子拆光以后，它又快又凶，但也不经打。','小螃蟹还在的话，它会搬进新家，先清掉它们。'],
+ ch:{n:'搬家',pw:1.45},open(e){e.lay=3},tag:e=>[[e.lay?'房子 '+e.lay+' 层':'没有房子',e.lay?'#e8c090':'#ff9a8a']],
+ hit:(e,o)=>e.lay>0?(o.pierce?1:.3):1.6,deal:(e,i,pw)=>pw*(e.lay>0?1:1.25),
+ got(e,o,i,d,rx){if(!(e.lay>0)||e.lc===B.cid||!(rx==='FK'||o.pierce||d>=e.mhp*.032))return;e.lc=B.cid;e.lay--;num(e,'拆掉一层','#ffd890');if(!e.lay)later(()=>tell(e,'n','房子塌了！里面的螃蟹又气又急！（它没有遮挡了，但攻击更凶）','房子又塌了！'))},
+ async end(e,r){const c=oth(e);if(r%4===0&&e.lay<3&&c.length){gone(c[0]);e.lay=Math.min(3,e.lay+2);healE(e,.02);await tell(e,'m','小螃蟹背来了一栋新房子，它又搬了进去！（先清掉小螃蟹，它就没有新家）','它又搬进了新家！');return}if(!c.length&&r%7===5){callIn(['n_crab']);await bmsg('一只小螃蟹背着房子赶了过来。',800);return}if(!e.told2){e.told2=1;await bmsg('它的房子有三层，子弹打上去只掉了点墙皮。（一次重击，或「熔穿」（穿甲＋燃烧），才能拆掉一层）',1700)}if(free6(e)&&r%5===3)await chg(e,'把整栋房子举了起来！','把整栋房子举了起来！')}},
+b2_stag:{note:['它看着你们的时候，千万别动手。谁攻击它，它就顶谁。','安安静静等它移开目光，那一刻它毫无防备。','狼群还在时，它的攻击更狠。'],
+ ch:{n:'白夜',pw:1.4},hit:e=>e.ctr===B.round?.3:1,deal:(e,i,pw)=>pw*(oth(e).length?1.2:1),
+ got(e,o,i){if(e.ctr===B.round&&B.actor>=0&&B.ctd!==B.round+'_'+i){B.ctd=B.round+'_'+i;e.brk6=1;later(async()=>e.alive&&single(e,i,1.35,`鹿王低下头，朝 ${nmo(i)} 冲了过来！`))}},
+ async turn(e){if(e.ctr===B.round){if(e.dn!==B.round){e.dn=B.round;await bmsg('鹿王一动不动地看着你们。',700)}return true}if(!e.sum&&e.hp<e.mhp*.5){e.sum=1;callIn(['n_wolf','n_wolf']);await bmsg('雪原狼听见鹿鸣，围了上来！',1100);return true}},
+ async end(e,r){if(e.ctr===r&&!e.brk6){await stag(e,2,'鹿王移开了目光。它毫无防备！（受到的伤害 ×1.5）',1);e.ctr=0;return}if(e.ctr===r)e.ctr=0;e.brk6=0;if(!free6(e))return;if(r%4===1){e.ctr=r+1;await tell(e,'c','⚠ 鹿王抬起头，静静地看着你们。（下回合别攻击它。等它移开目光，就是机会）','⚠ 鹿王又在看着你们。（别动手）')}else if(r%4===3)await chg(e,'低下头，双角之间亮起了白光！','双角之间亮起了白光！')}}
+});
+/* 每个头目的行动：先放蓄力，再做预告过的事，最后是平常的攻击 */
+for(const id in BX){const X=BX[id];BAI[id]=async e=>{if(e.fake)return true;if(e.charge&&X.ch){const C=X.ch;if(C.brk&&C.brk(e))e.charge.broken=1;const ok=e.charge.broken||e.tk>=BRK(e),r=await burst(e,C.n,C.pw);if(B&&!endCheck()){if(!ok&&C.after)await C.after(e);if(ok&&!e.stun)e.stg=Math.max(e.stg||0,2)}return r}
+ if(e.plan){const p=e.plan;e.plan=null;e.lbl=null;return X[p.k](e,p)}return X.turn?X.turn(e):false}}
+/* ---------- 接到战斗流程里 ---------- */
+const bossOf=()=>B?B.en.filter(e=>BX[e.id]&&e.alive&&!e.fake):[];
+const open6=async()=>{if(B.in6)return;B.in6=1;for(const e of bossOf())if(BX[e.id].open)await BX[e.id].open(e)};
+const _ca6=chooseAll;chooseAll=async function(){await open6();return _ca6()};
+let _cid=0;
+const _dm6=doMember;doMember=async function(a){const m=G.members[a.mi];if(!m||m.ko||!B)return _dm6(a);const i=a.mi,E=bossOf();if(!E.length)return _dm6(a);B.cid=++_cid;B.cat=catOf(a);if(m.id==='hero')B.hact=a;
+ if(!(B.slp&&B.slp[i]>0)){for(const e of E){const X=BX[e.id];if(X.acting&&await X.acting(e,i,a))return;if(!B||m.ko)return}if(a.type==='guard')for(const e of E)if(BX[e.id].grd)BX[e.id].grd(e,i)}
+ const hk=a.type==='skill'&&a.id==='hack'&&skReady('hack',i),pt=a.type==='item'&&ITEMS[a.id].t==='heal'&&G.items[a.id]?a.tg:null;await _dm6(a);if(!B)return;if(pt!=null&&msv(pt,'psn')){ms(pt).psn=0;pop(pt,'解毒','#b8f0a0')}if(hk)for(const e of E)if(e.alive&&BX[e.id].hack)BX[e.id].hack(e);await flushQ()};
+const _st6=strike;strike=function(e,o){const i=B.actor,X=e&&BX[e.id];if(!X||!e.alive||i<0)return _st6(e,o);
+ if(e.fake){gone(e);num(e,'幻影','#c8c8d8');const re=B.en.find(x=>x.id===e.id&&!x.fake&&x.alive);if(re&&!(B.cat==='item')&&B.fkc!==B.cid&&!o.wide){B.fkc=B.cid;later(async()=>{if(!re.alive)return;await single(re,i,2.1,`「认错人了。」回声从背后抱住了 ${nmo(i)}！`)})}return 0}
+ o=Object.assign({},o);let k=e.stg>0?1.5:1;if(X.hit)k*=X.hit(e,o,i);if(msv(i,'drk')||msv(i,'bld'))if(o.acc!=null)o.acc-=32;o.gm=(o.gm==null?1:o.gm)*k;const r0=B.rx||0,pm=e.mark&&e.mark.el,d=_st6(e,o);if(!d)return d;B.dm=B.dm||{};B.dm[i]=(B.dm[i]||0)+d;e.rd=(e.rd||0)+d;if(e.alive){if(X.got)X.got(e,o,i,d,(B.rx||0)>r0?[pm,o.el].sort().join(''):'')}else for(const x of B.en)if(x.fake)gone(x);return d};
+const _hm6=hitMember;hitMember=function(e,i0,pw){const X=BX[e.id],i=!B.aoe&&B.cover!=null&&!G.members[B.cover].ko?B.cover:i0;if(B.gut&&B.gut.i===i&&msv(i,'gut')>0){pop(i,'在肚子里','#e0b080');return}if(X&&X.deal)pw=X.deal(e,i,pw);if(msv(i,'drk'))pw*=1.35;if(X&&B.round>enr(e))pw*=1+.08*(B.round-enr(e));_hm6(e,i0,pw)};
+const _et6=execTurn;execTurn=async function(acts){const E=bossOf();if(!E.length)return _et6(acts);await open6();B.dm={};for(const e of E){e.rd=0;if(BX[e.id].start)await BX[e.id].start(e,acts)}await _et6(acts);if(!B)return;await flushQ();B.dl=B.dm;if(endCheck())return;
+ for(const i of aliveM()){const s=B.ms&&B.ms[i];if(!s)continue;if(s.psn>0){s.psn--;const m=G.members[i],v=Math.min(m.hp-1,Math.max(1,Math.round(mhp(m)*.09)));m.hp-=v;pop(i,v,'#b8e070')}if(s.bld>0)s.bld--}
+ for(const e of bossOf()){if(e.stg>0)e.stg--;const X=BX[e.id];if(B.round===enr(e))await bmsg(`⚠ ${e.d.n}彻底被激怒了！（之后每过一回合，攻击都会更高。抓紧结束战斗）`,1700);if(X.end)await X.end(e,B.round);await flushQ();if(!B||endCheck())return}renderParty()};
+const _vc6=victory;victory=async function(){B.en=B.en.filter(e=>!e.fake);return _vc6()};
+/* 状态标签 */
+const _rg6=rareTags;rareTags=e=>{const L=_rg6(e),X=B&&BX[e.id];if(!X||e.fake)return L;if(e.stg>0)L.push(['破绽大开','#ffd23a']);if(B.round>=enr(e))L.push(['激怒','#ff7a5a']);if(e.lbl&&e.plan)L.push([e.lbl,'#ff9a6a']);if(e.ctr>0)L.push(['别打它','#ff8a8a']);if(e.chr>0)L.push(['充电中','#7ad8ff']);if(e.smo>0)L.push(['烟幕','#c8c8d0']);if(e.shd)L.push(['举盾','#c8d0ff']);if(e.fr>0)L.push(['不设防','#ffd23a']);if(e.st)L.push([{mus:'音乐台',wea:'天气台',req:'点歌台'}[e.st],'#ffd86a']);if(X.tag&&B.in6)L.push(...X.tag(e));return L};
+/* 队员身上的状态：显示在下面的队员卡片里，选指令时也看得到 */
+function msTags(i){const s=B&&B.ms&&B.ms[i],L=[];if(s)for(const k in MSN)if(s[k]>0)L.push([MSN[k][0]+(k==='pol'||k==='tkt'||k==='pil'?s[k]:''),MSN[k][1]]);return L.length?`<div class="ms">${L.map(([t,c])=>`<i style="color:${c}">${t}</i>`).join('')}</div>`:''}
+/* 战斗中翻看笔记 */
+async function battleNote(){const e=bossOf()[0];if(!e)return null;await menuLoop({title:e.d.n+' · 头目笔记',cls:'bm note',info:BX[e.id].note.map(x=>'· '+x).join('<br>'),items:[{t:'知道了',f:()=>topLayer().o.onBack()}]});return null}
+/* ---------- 开战、战败重来 ---------- */
+/* 打输头目可以立刻回到开战前再试；认输才会被拖回镇上 */
+async function bossRetry(id){const n=BX[id]&&BX[id].note;return await ask('',`败给了「${EN[id].n}」。\n${n?'（'+pick(n)+'）':''}`,['回到开战前，再试一次','认输'])===0}
+const _bt6=battle;battle=async function(ids,opt){const id=opt&&opt.boss&&ids.find(k=>EN[k].boss&&REC[k]);if(!id)return _bt6(ids,opt);for(;;){const sv=JSON.stringify(G),o=Object.assign({},opt,{bk:bossK(id)});(G.bn=G.bn||{})[id]=1;const r=await _bt6(ids,o);if(r!=='lose'||!await bossRetry(id))return r;const bn=G.bn;G=JSON.parse(sv);G.bn=bn;hud()}};
+/* 显示：最低挑战等级，和它现在的等级 */
+recTag=function(id){const r=REC[id],p=rareLv(),b=bossLv(id),d=r-p;return `最低挑战等级 ${r}　现在的等级 <span class="${d>=2?'dn':'up'}">Lv${b}</span>${d>=4?'　<span class="dn">太危险</span>':d>=2?'　<span class="dn">有些吃力</span>':''}（队伍最高 Lv${p}）`};
+warnLevel=async function(id){const r=REC[id],lv=rareLv();if(!r||r-lv<2)return true;return await ask('',`「${EN[id].n}」看起来很强！\n最低挑战等级 ${r}，现在最高 ${lv} 级。${BOUNTY[id]?'':'头目战不能逃跑，'}要现在挑战吗？`,['先撤退','照样挑战'])===1};
+/* 头目笔记：交过手的头目，会把打法记下来 */
+function manualMenu(){return menuLoop({title:'战斗手册',items:()=>[{t:'战斗说明',f:()=>say(G.flags.c2?[...MANUAL,...MAN2]:MANUAL)},{t:'头目笔记',f:bossNotes}]})}
+const bossNotes=()=>{const L=Object.keys(BX).filter(k=>(G.bn||{})[k]||G.bounty[k]||Object.keys(MAPS).some(m=>MAPS[m].boss===k&&G.flags['boss_'+m])||k==='b_rat'&&G.flags.boss_cave||k==='b_sludge'&&G.flags.boss_sewer||k==='b_dog'&&G.flags.boss_factory||k==='b_jaw'&&G.flags.jaw||k==='b_red'&&QS('red')>=4);return menuLoop({title:'头目笔记',twoTap:true,items:()=>L.length?L.map(k=>({t:EN[k].n,d:BX[k].note.map(x=>'· '+x).join('<br>'),f:()=>{}})):[{t:'还没有和头目交过手',dis:1,d:'打过一次以后，它的习性会记在这里。'}]})};
+MANUAL.push(['头目等级','每个头目都有「最低挑战等级」。队伍练得更高时，头目也会变强，始终比队伍里最高的人高 3 级。\n经验和金钱也会跟着增加。'],['头目机制','每个头目都有自己的招式。头上的标签会显示它现在的状态，⚠ 是下回合的预告。\n蓄力中的头目最后才行动，标签上会显示打断的进度：打满，或用「黑入」「消音」，就能打断。\n出现「破绽大开」时，它受到的伤害 ×1.5，把最强的招留到这时候。\n战斗拖得太久，头目会被激怒，攻击一回合比一回合高。'],['头目机制','自动战斗只会普通攻击，不会应对这些机制，打头目请自己来。\n打输了可以立刻回到开战前再试，不会损失金钱。打过的头目，会记在「头目笔记」里。']);
+/* ===================== 同伴的车：加入后没有战车的人，都有一段去取车的剧情（含剧透） ===================== */
+const joined=id=>!!G&&allM().some(m=>m.id===id&&!m.guest),carOf=id=>{const i=G.members.findIndex(m=>m.id===id);return i>=0&&G.tanks.some(t=>t.driver===i)};
+/* 把某辆车交给某人；他原来开的车空出来 */
+function giveCar(ch,id){const i=G.members.findIndex(m=>m.id===id),t=G.tanks.find(t=>t.ch===ch);if(t)t.own=id;if(i<0||!t||t.driver===i)return;const o=t.driver;for(const x of G.tanks)if(x.driver===i)x.driver=-1;t.driver=i;if(o>=0){const f=G.tanks.find(x=>x.driver<0);if(f)f.driver=o}hud()}
+Object.assign(QN,{
+ car1:{n:'米拉看中的车',lv:9,s:{1:'米拉没有自己的车。她说第三兵工厂的维修架上，吊着一辆「犀牛」，她十二岁就认识它了。打倒守在那里的看门狗，就能把它放下来。',99:'犀牛归米拉了。它的第一颗螺丝是她换的，第二颗也是。'}},
+ car2:{n:'十年没交的钥匙',lv:12,s:{1:'卡兹没有车。他的旧小队有一辆侦察车「沙鼠」，藏在西南边「沙漠遗迹」的车库里。钥匙，他留了十年。',99:'沙鼠又跑起来了。卡兹说它的刹车还是那么差。'}},
+ rig:{n:'车顶上的位置',lv:36,s:{1:'薇恩不肯开车。米拉想在车顶给她焊一个站架，需要一块好弹簧钢。白塔镇的雪地里，也许能找到报废的雪地车。',99:'薇恩有了自己的位置。她在站架上刻了一只很小的鸟。'}},
+ sled:{n:'两个人的雪橇',lv:37,saga:1,s:{1:'十七没有车。他在本子上画了一张地图：中继塔以西的雪原，一根断掉的天线底下，埋着他三年前藏起来的战车。',99:'雪橇犬又跑起来了。后座上，绑着一顶很小的头盔。'}}});
+/* 加入以后，走出去的第一步就会谈起车的事；旧存档也一样会补上 */
+const CARS=[
+ {id:'mira',q:'car1',when:()=>!G.flags.c2&&joined('mira')&&!carOf('mira')&&!G.flags.tank_factory,f:async()=>{await sy([ml,'先说好，我可不想一直坐在你的炮塔上。'],['','她拍了拍灰狼的侧裙，听了听回声。'],[ml,'第三兵工厂的维修架上，吊着一辆「犀牛」。战前最结实的中战车。'],[ml,'我十二岁那年从通风口爬进去，第一眼看见的就是它。我跟它说，等我长高了，就来接你。'],['@','现在长高了？'],[ml,'……够高了！'],[ml,'不过厂里有台看门的机械狗。得先请它让一让。'],['','（支线任务「米拉看中的车」开始了。工厂在滤水站的东北方。）'])}},
+ {id:'kaz',q:'car2',when:()=>!G.flags.c2&&joined('kaz')&&!carOf('kaz')&&!G.flags.tank_ruins,f:async()=>{await sy(['','卡兹走在车队旁边，一声不吭。走了很久，还是跟得上。'],[ml,'你就这么走到第七基地？'],[kz,'十年前也是走回来的。'],['','他从领口里扯出一根细绳。绳子上，挂着一把磨得发亮的钥匙。'],[kz,'小队的侦察车，「沙鼠」。出发那天刹车坏了，就留在了沙漠遗迹的车库里。'],[kz,'司机把钥匙交给我保管。他说，回来再还他。'],['','没有人接话。'],[kz,'……去开回来吧。放着，也是生锈。'],['','（支线任务「十年没交的钥匙」开始了。沙漠遗迹在荒原的西南角。）'])}},
+ {id:'wein',q:'rig',when:()=>joined('wein')&&!G.flags.rig,f:async()=>{await sy([ml,'薇恩，你也挑一辆车吧。空着的随便选。'],[W_,'不开。'],[ml,'为什么？很好学的。我教你！'],[W_,'开过一次。'],[kz,'赤隼左边的侧裙，知道是怎么凹的吗。'],['','薇恩把脸转向了另一边。'],[kz,'雷让她倒车。就倒了一下。'],[ml,'……那，车顶总得有个站的地方吧！一刹车就掉下来，多危险。'],[W_,'没掉过。'],[ml,'我给你焊个站架！只要有一块好弹簧钢。雪地车的悬挂就是用那个做的，白塔镇一定有报废的。'],[W_,'……要能挂饭盒。'],['','（支线任务「车顶上的位置」开始了。去白塔镇找报废的雪地车。）'])}},
+ {id:'shiqi',q:'sled',when:()=>joined('shiqi')&&!G.flags.tank_sled,f:async()=>{await sy([kz,'十七，你从默城一路走到这里？'],[S_,'「有车。」'],[ml,'在哪里？'],[S_,'「埋了。」'],['','他翻到本子最前面的一页。纸已经发黄，上面画着一根断掉的天线，和一条很长很长的车辙。'],[S_,'「三年前，从塔里出来的那天。歌声一直跟着我。我把它埋起来，自己走，歌声就跟丢了。」'],[S_,'「它叫雪橇犬。跑得比歌声快。」'],['','他的笔停了一下。'],[S_,'「后座有样东西，我一直没敢回去看。」'],['','（支线任务「两个人的雪橇」开始了。地点在中继塔以西的雪原，大地图上会标出来。）'])}}];
+const _ar7=arrive;arrive=async function(){const m=CM;await _ar7();if(!G||CM!==m||mode!=='map'||m.kind!=='world'||hunted())return;const c=CARS.find(c=>!QS(c.q)&&c.when());if(!c)return;QSET(c.q,1);G.encCD=Math.max(G.encCD||0,8);await c.f();refreshEnts();if(saveGame())autoToast()};
+/* 犀牛、沙鼠：取车时多一段戏，车也直接交给本人 */
+const _gt7=getTank;getTank=async function(e){
+ if(e.ch==='mouse'&&QS('car2')===1)await sy(['','车库的门锁锈死了。卡兹没有撬它，而是从领口里拿出了那把钥匙。'],['','咔嗒。十年了，一次就开了。'],['','驾驶座上，放着一张折好的纸条：'],['纸条','「队长，刹车我修好了。别再骂我了。——小马」'],['','卡兹在车门边站了很久。'],[kz,'……修得真烂。']);
+ await _gt7(e);
+ if(e.ch==='rhino'&&QS('car1')===1){giveCar('rhino','mira');await sy(['','米拉把手掌贴在装甲上，闭上了眼睛。'],[ml,'我来接你了。'],['','引擎忽然低低地响了一声，像是在答应。'],[ml,'听见没有！它记得我！'],['','「犀牛」由米拉驾驶。（可以在菜单的【战车】里更换驾驶员。）']);await questDone('car1')}
+ if(e.ch==='mouse'&&QS('car2')===1){giveCar('mouse','kaz');await sy(['','卡兹踩了一脚刹车。车停住了。稳稳的。'],[kz,'……小马。钥匙，我还你了。'],['','他把那根细绳挂在了后视镜上。'],['','「沙鼠」由卡兹驾驶。（可以在菜单的【战车】里更换驾驶员。）']);await questDone('car2')}};
+/* 车顶站架 */
+ev({key:'s_rig',m:'n5',x:4,y:12,spr:'crate',c:()=>QS('rig')===1,main:()=>true,f:async()=>{await sy(['','学校后面的雪里，露出半截报废的雪地车。'],[ml,'就是这个！悬挂还是好的。'],['','焊枪的火花在雪地里亮了整整一个下午。'],['','薇恩跳上去，跺了跺脚，又跺了跺脚。'],[W_,'高了两寸。'],[ml,'……我马上改！'],[W_,'不用。这样看得远。'],['','她把饭盒挂在了钩子上，坐了下来。'],['','得到了「车顶站架」！（薇恩站在车顶时，受到的伤害再减少 15%，而且不会睡着。）']);G.flags.rig=1;await questDone('rig');sv()}});
+const _hm7=hitMember;hitMember=function(e,i0,pw){const i=!B.aoe&&B.cover!=null&&!G.members[B.cover].ko?B.cover:i0;if(G.flags.rig&&G.members[i].id==='wein'&&onRoof(i))pw*=.85;_hm7(e,i0,pw)};
+const rigUp=()=>{if(B&&B.slp&&G.flags.rig)G.members.forEach((m,i)=>{if(m.id==='wein'&&onRoof(i)&&B.slp[i]>0){B.slp[i]=0;pop(i,'站架挂住了她','#cfe0ff')}})};
+const _dm7=doMember;doMember=async function(a){rigUp();return _dm7(a)};
+/* 雪橇犬 */
+const SLED={x:160,y:11};
+ev({key:'s_sled0',m:'world2',x:SLED.x,y:SLED.y,spr:'radio',c:()=>ST()>=18&&!G.flags.tank_sled&&!joined('shiqi'),f:()=>sy(['','雪原中央，斜插着一根断掉的天线。'],['','底下的雪被人踩得很实。有谁在这里，仔仔细细地埋了什么东西。'],['','天线上绑着一小块布条，用铅笔写着：'],['布条','「别挖。会回来拿的。」'],['','……字写得真丑。'])});
+ev({key:'s_sled',m:'world2',x:SLED.x,y:SLED.y,spr:'radio',c:()=>joined('shiqi')&&!G.flags.tank_sled,main:()=>true,f:async()=>{if(!QS('sled'))QSET('sled',1);
+ await sy(['','断掉的天线还插在那里。十七蹲下来，用手拨开了雪。'],[S_,'「三年。居然没有人偷。」'],[kz,'布条上写了别挖。'],[S_,'「你们也看见了？」'],['','铲子碰到了铁。沉闷的一声，传出去很远。'],['','雪原的尽头，有什么东西抬起了头。'],[W_,'来客人了。']);
+ if(!await questFight(['n_wolf','n_golem','n_wolf'],{bg:'n_snow',night:isNight()}))return;
+ await sy(['','雪被掀开，露出一辆又矮又长的白色战车。前面两块滑橇，后面一条宽履带。'],['','驾驶座后面，还有一个小小的座位。'],['','座位上放着一顶头盔。很小，上面画着一只歪歪扭扭的兔子。'],['','十七没有动。'],[S_,'「那天我带了两顶头盔。」'],[S_,'「她说，哥哥，这里不冷，我不想戴。」'],[S_,'「我说，好。」'],['','风从雪原上吹过来，把本子翻过去了一页。'],[S_,'「回来的路上，每次转弯，车都太轻了。」']);
+ const r=await ask('','那顶小头盔——',['「带着吧。总要有人坐的。」','什么都不说，帮他把雪擦干净']);SAGA().sled=r===0?'keep':'clean';
+ await sy(...(r===0?[['','十七看了你一眼。他拿起头盔，扣在后座上，把带子系紧，又松了一格。'],[S_,'「她长高了。要留一点。」']]:[['','你用袖子擦掉了头盔上的雪。兔子的耳朵，一只长一只短。'],[S_,'「我画的。」'],[S_,'「……别笑。」'],['','他把头盔扣在后座上，系紧了带子。']]),...(ST()>=23?[['','远处白塔镇的方向，有个小女孩正朝这边挥手，挥得整个人都在跳。'],[S_,'……来、了。']]:[]),[ml,'电池冻坏了，滑橇也缺油……给我十分钟！'],['','九分钟后，雪橇犬发出一声又尖又亮的长啸，震落了整片松林的雪。'],['','获得了战车「雪橇犬」！'],['','（雪橇犬由十七驾驶。每场战斗的第一回合必定先手，而且受到的伤害减半。可以在菜单的【战车】里更换驾驶员。）']);
+ const t=mkTank('sled');t.driver=-1;for(const s in t.w)if(t.w[s])t.w[s].ammo=capA(t,s);t.sp=tmaxsp(t);G.tanks.push(t);G.flags.tank_sled=1;sfx('get');giveCar('sled','shiqi');await questDone('sled');sv()}});
+TALKS.push(
+ {k:'car1',c:()=>QS('car1')===99,l:[['米拉','犀牛今天自己启动了。我还没碰它呢。'],[HE,'是线路老化吧。'],['米拉','它是想我了。'],['卡兹','线路老化。'],['米拉','你们两个，今晚自己修车！']]},
+ {k:'car2',c:()=>QS('car2')===99&&hasM('kaz'),l:[['','卡兹在擦沙鼠的后视镜。擦完了，又擦了一遍。'],[HE,'小马是个什么样的人？'],['卡兹','话多。胆小。开车像逃命。'],['卡兹','……所以我一直以为，最后活下来的会是他。']]},
+ {k:'rig',c:()=>!!G.flags.rig,l:[['','薇恩把第三个饭团挂在了站架上。'],['米拉','那是挂饭盒的！不是晾饭团的！'],['薇恩','风干的，好吃。'],['','第二天早上，饭团不见了。站架底下，多了几个小小的鸟脚印。']]},
+ {k:'sled',c:()=>!!G.flags.tank_sled,l:[['','十七在给雪橇犬的滑橇上油，动作很轻。'],['米拉','为什么叫雪橇犬呀？明明是战车。'],['十七','「她起的。她说，狗会等人。」'],['','后座上的小头盔，朝着火光的方向。']]});
+MANUAL.push(['同伴的车','同伴加入时如果没有战车，走出去不久就会谈起这件事，并开始一段取车的支线。进度可以在菜单的【支线任务】里看到。']);
 /* ===================== 音效（实时合成，原创） ===================== */
 const SFX={vol:0,last:{},nz:null,out:null};
 const SVOL=[[1,'开'],[.45,'小'],[0,'关']];
