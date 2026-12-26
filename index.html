@@ -2164,7 +2164,7 @@ const RBAR={town1:['r_gold','r_mirror'],town3:['r_rider','r_mirror'],n1:['r_lant
 let _rb=0;
 function rumorBar(){const L=RBAR[CM.id];if(!L)return null;const id=L[_rb++%L.length];RS(id).h=1;return `常来的猎人说起过「${EN[id].n}」。${RARE[id].h}多半在${RARE[id].a}。`}
 /* 稀有目击录 */
-function rareMenu(){const V=RIDV(),done=V.filter(k=>RS(k).k).length;return menuLoop({title:`稀有目击录<span>${done}/${V.length}</span>`,info:()=>`稀有怪的等级永远和队伍里最高的人一样（现在 Lv${rareLv()}），比同级的头目略弱。`,items:()=>V.map(k=>{const s=RS(k),R=RARE[k],kn=s.s||s.h;return {t:kn?EN[k].n:'？？？',r:s.k?`已击败${s.k>1?' ×'+s.k:''}`:s.s?'见过':s.h?'听说过':R.c2?'北境':'',d:kn?`${R.h}<div class="cmp">出没：${R.a}${R.nt?'（夜里更常见）':''}<br>掉落：${s.k?`<span class="sg">${rareItem(k).n}</span>　${descOf(R.drop[0],R.drop[1])}`:'？？？（商店里买不到）'}</div>`:`还没有人向你提起它。多和${R.c2?'北境各座城里':'镇上'}的人聊聊。`,f:()=>{}}})})}
+function rareMenu(){const V=RIDV(),done=V.filter(k=>RS(k).k).length;return menuLoop({title:`稀有目击录<span>${done}/${V.length}</span>`,info:()=>`稀有怪的等级永远和队伍里最高的人一样（现在 Lv${rareLv()}），比同级的头目略弱。`,items:()=>V.map(k=>{const s=RS(k),R=RARE[k],kn=s.s||s.h;return {t:kn?EN[k].n:'？？？',r:s.k?`已击败${s.k>1?' ×'+s.k:''}`:s.s?'见过':s.h?'听说过':R.c2?'北境':'',d:kn?`${R.h}<div class="cmp">出没：${R.a}${R.nt?'（夜里更常见）':''}<br>掉落：${R.dn?R.dn():s.k?`<span class="sg">${rareItem(k).n}</span>　${descOf(R.drop[0],R.drop[1])}`:'？？？（商店里买不到）'}</div>`:`还没有人向你提起它。多和${R.c2?'北境各座城里':'镇上'}的人聊聊。`,f:()=>{}}})})}
 /* ===================== 昼夜 ===================== */
 /* 只随走路推进：300 步白天、300 步夜晚；得到第一辆战车之前固定是白天 */
 const DAYL=300,CYC=600,clk=()=>G&&G.clk||0,isNight=()=>clk()>=DAYL;
@@ -2221,6 +2221,8 @@ function repeatTurn(){if(LASTACT)forcePick('repeat')}
 let LASTACT=null;
 /* 角色专属指令（第二章加入的同伴用） */
 const CMD2={};
+/* 特殊场合才出现的指令 */
+const XCMD=[];
 const canFire=(t,s)=>{const w=t&&t.w[s];if(s==='main'&&B&&B.hot&&B.hot[G.tanks.indexOf(t)]>=B.round+1)return false;return !!w&&!w.br&&!(PARTS[w.p].ammo&&w.ammo<=0)};
 /* 单个角色的普通攻击：弹药留给硬目标 */
 function basicAct(mi,tough){const m=G.members[mi],t=mTank(mi),en=aliveEn();if(!en.length)return {type:'guard',mi};const tgt=en.reduce((a,b)=>b.hp<a.hp?b:a),tg=B.en.indexOf(tgt);
@@ -2284,13 +2286,14 @@ function chooseFor(mi,canBack){return new Promise(res0=>{const res=v=>{B.pick=nu
  if(CMD2[m.id])it.push(...CMD2[m.id](mi,t));
  if(m.id==='mira'){const pt=presentTanks();it.push({t:'抢修',d:'恢复一辆战车的SP，并修好一个损坏零件',dis:!pt.length,go:async()=>{const v=await menuPick('抢修哪辆？',pt.map(x=>({t:tname(x),r:`SP ${x.sp}/${tmaxsp(x)}`,v:G.tanks.indexOf(x)})),{cls:'bm'});return v==null?null:{type:'repair',tg:v}}})}
  if(bossOf().length)it.push({t:'头目笔记',d:'不花行动。看看这个头目的习性和应对方法',go:battleNote});
+ for(const f of XCMD){const x=f(mi,t);if(x)it.push(x)}
  it.push({t:'道具',go:pickItemBattle});it.push({t:'防御',d:'本回合受到的伤害减半',go:()=>({type:'guard'})});
  if(!B.opt.boss||B.opt.hunt)it.push({t:'逃跑',go:()=>({type:'run'})});
  const L=menu({title:`${esc(m.name)}${t?' · '+tname(t):''}`,cls:'bm',keep:1,items:()=>it.map(x=>Object.assign({},x,{f:async()=>{const r=await x.go();if(r){r.mi=mi;popLayer(L);res(r)}}})),onBack:canBack?()=>{popLayer(L);res('back')}:null});
 })}
 function pickEnemy(){return new Promise(res=>{const al=B.en.map((e,i)=>({e,i})).filter(o=>o.e.alive);if(al.length===1){res(al[0].i);return}
  let L;const done=v=>{B.targeting=null;B.tsel=-1;popLayer(L);res(v)};
- L=menu({title:'选择目标（也可点击敌人）',cls:'bm',items:al.map(o=>({t:o.e.n,r:`${Math.ceil(o.e.hp/o.e.mhp*100)}%`,f:()=>done(o.i)})),onBack:()=>done(null)});
+ L=menu({title:'选择目标（也可点击敌人）',cls:'bm',sel0:Math.max(0,al.findIndex(o=>!o.e.up&&(!o.e.d.part&&!al.some(q=>q.e.d.part&&!q.e.up&&!q.e.dw)||o.e.d.part&&!o.e.dw))),items:al.map(o=>({t:o.e.n,r:`${Math.ceil(o.e.hp/o.e.mhp*100)}%`,f:()=>done(o.i)})),onBack:()=>done(null)});
  B.targeting=i=>{if(B.en[i]&&B.en[i].alive)done(i)};const sync=()=>{if(B&&B.targeting){B.tsel=al[L.sel]?al[L.sel].i:-1;requestAnimationFrame(sync)}};sync()})}
 async function pickItemBattle(){const ks=Object.keys(G.items).filter(id=>['heal','revive','repair','bomb','escape','ammo'].includes(ITEMS[id].t));
  if(!ks.length){toast('没有可用的道具');return null}
@@ -2371,7 +2374,7 @@ function pixNum(v,x,y,col,k){v=String(v);if([...v].some(c=>!DIG[c])){label(v,x,y
 function renderBattle(dt){
  if(!B.bh||!B.pp)layoutBattle();let ox=0,oy=0;if(B.shake>0){B.shake-=dt;ox=Math.round(rf(-1,1)*B.shake*24);oy=Math.round(rf(-1,1)*B.shake*18)}
  if(!B.bgc)B.bgc=battleBg();ctx.drawImage(B.bgc,0,0);ctx.save();ctx.translate(ox,oy);ctx.drawImage(B.bgc,0,0);
- const order=B.en.map((e,i)=>i).sort((a,b)=>B.en[a].y-B.en[b].y);
+ const order=B.en.map((e,i)=>i).sort((a,b)=>(B.en[a].oy||B.en[a].y)-(B.en[b].oy||B.en[b].y));
  for(const i of order){const e=B.en[i];if(!e.alive&&e.dead>=1)continue;if(!e.alive)e.dead+=dt*1.6;e.fl=Math.max(0,e.fl-dt);e.ln=Math.max(0,e.ln-dt*2.5);const lg=Math.sin(e.ln*Math.PI),f=((T*3.4+e.ph)|0)%4;
   const hit=e.fl>0&&Math.floor(e.fl*30)%2===0,s=(hit?enemyWhite:enemySprite)(e.d,e.s,e.alive&&!hit?f:0),y=e.y+lg*e.s*.35,hv=e.d.fly?e.s*.25+Math.sin(T*2.2+e.ph)*4:0;
   shadow(e.x,e.y,s.c.width*(e.d.fly?.5:.74),e.s*.34,e.alive?.38:.38*(1-e.dead));
@@ -2867,7 +2870,7 @@ function xfClean(raw){if(!raw||typeof raw!=='object'||Array.isArray(raw))return 
   t.w={};for(const k of c.slots){const q=w[k];t.w[k]=q&&XFOWN(PARTS,q.p)&&PARTS[q.p].s===k?Object.assign(q,{ammo:int(q.ammo,0,PARTS[q.p].ammo?60:0,0),br:!!q.br}):null}
   t.sp=int(t.sp,0,tmaxsp(t),tmaxsp(t));t.driver=int(t.driver,-1,s.members.length-1,-1);if(t.chip){const h=obj(t.chip);t.chip={};for(const k in h)if(c.slots.includes(k)&&XFOWN(CHIP,h[k]))t.chip[k]=h[k]}}
  const bag=(k,T)=>{const b=obj(s[k]),o={};for(const i in b)if(XFOWN(T,i)&&b[i]>0)o[i]=int(b[i],1,999,1);s[k]=o};bag('items',ITEMS);bag('gear',GEAR);bag('parts',PARTS);if(s.chips)bag('chips',CHIP);
- for(const k of['keys','flags','bounty'])s[k]=obj(s[k]);for(const k of['q','saga','rare','bond','echo','bn'])if(k in s)s[k]=obj(s[k]);for(const k in s.keys)if(!XFOWN(KEYS,k))delete s.keys[k];
+ for(const k of['keys','flags','bounty'])s[k]=obj(s[k]);for(const k of['q','saga','rare','bond','echo','bn','cvr'])if(k in s)s[k]=obj(s[k]);for(const k in s.keys)if(!XFOWN(KEYS,k))delete s.keys[k];
  if(s.fog){const f=obj(s.fog);s.fog={};for(const k in f)if(XFOWN(SLOTMAP,k)&&/^[0-9a-f]*$/.test(f[k]))s.fog[k]=f[k]}
  if(s.camp){s.camp=obj(s.camp);s.camp.seen=obj(s.camp.seen)}
  s.name=s.members[0].name;s.gold=int(s.gold,0,99999999,0);s.x=int(s.x,0,999,0);s.y=int(s.y,0,999,0);s.dir=int(s.dir,0,3,0);s.time=num(s.time,0,1e8,0);s.steps=int(s.steps,0,1e9,0);s.encCD=int(s.encCD,0,99,16);s.saved=num(s.saved,0,Date.now(),0);s.ride=!!s.ride&&s.tanks.length>0;if(!XFOWN(TOWN_SPAWN,s.lastTown))s.lastTown='town1';
@@ -4094,8 +4097,9 @@ let rareTags=e=>{const L=[];if(!B)return L;if(e.stamp)L.push(['邮戳'+e.stamp,'
 /* ---------- 专属装备：攻防跟着队伍最高等级走，略低于同期商店货 ---------- */
 const RGT={atk:[[1,8],[5,14],[10,28],[20,55],[30,90],[40,120],[50,142],[60,165]],body:[[1,3],[5,8],[10,16],[20,29],[30,44],[40,56],[50,66],[60,76]],head:[[1,1.5],[5,4.5],[10,9],[20,16],[30,26],[40,34],[50,39],[60,45]],main:[[1,32],[5,50],[10,70],[15,98],[20,135],[30,220],[40,280],[50,345],[60,405]],se:[[1,36],[10,68],[20,104],[30,150],[40,198],[50,260],[60,308]],load:[[1,6.5],[10,9],[18,13.5],[24,16],[31,18.5],[36,22],[44,27],[60,30.5]]};
 const RGK={spring:'atk',echo:'atk',mirror:'body',nightcoat:'body',lampcoat:'body',moonhat:'head',score:'head',zero:'main',mailgun:'se',stampgun:'se',ghost:'load'};
+const RGX={};
 let _rl=-1;
-function rareScale(){const lv=_rl=rareLv();for(const k in RGK){const c=crv(RGT[RGK[k]],lv);if(k==='ghost')PARTS.ghost.load=Math.round(c*2)/2;else if(PARTS[k])P0[k].atk=Math.max(1,Math.round(c*.94));else{const g=GEAR[k];g[g.s==='w'?'atk':'def']=Math.max(1,Math.round(c*.94))}}}
+function rareScale(){const lv=_rl=rareLv();for(const k in RGK){const c=crv(RGT[RGK[k]],lv)*(RGX[k]||1);if(k==='ghost')PARTS.ghost.load=Math.round(c*2)/2;else if(PARTS[k])P0[k].atk=Math.max(1,Math.round(c*.94));else{const g=GEAR[k];g[g.s==='w'?'atk':'def']=Math.max(1,Math.round(c*.94))}}}
 const _au5=applyUp;applyUp=function(){rareScale();_au5()};
 const rareSync=()=>{if(G&&!B&&rareLv()!==_rl)applyUp()};
 const _hud5=hud;hud=function(...a){rareSync();return _hud5(...a)};
@@ -4147,7 +4151,7 @@ ITEMS.veil={n:'隐匿喷雾',p:80,t:'enc',k:.5,d:`喷上后 ${LUREN} 步内，�
 for(const k in SHOP){const L=SHOP[k].items;if(L&&!L.includes('bell'))L.splice(L.indexOf('beacon')+1,0,'bell','veil')}
 /* 走一步：返回这一步的遇敌倍率，并扣掉一步效果 */
 function lureStep(){const l=G.lure;if(!l)return 1;const k=l.k;if(--l.n<=0){delete G.lure;toast(k>1?'引敌铃不响了':'隐匿喷雾散掉了');hud()}else if(l.n%10===0)hud();return k}
-const lureTag=()=>G.lure?`<span class="tod ${G.lure.k>1?'d':'n'}">${G.lure.k>1?'引敌':'隐匿'} ${Math.ceil(G.lure.n/10)*10}</span>`:'';
+let lureTag=()=>G.lure?`<span class="tod ${G.lure.k>1?'d':'n'}">${G.lure.k>1?'引敌':'隐匿'} ${Math.ceil(G.lure.n/10)*10}</span>`:'';
 async function useLure(id){const it=ITEMS[id],l=G.lure;if(l&&l.k===it.k&&l.n>LUREN-10)return toast('效果才刚开始');
  if(l&&l.k!==it.k&&await ask('',`${l.k>1?'引敌铃':'隐匿喷雾'}还剩 ${l.n} 步，要换成${it.n}吗？`,['换','算了'])!==0)return;
  addInv('items',id,-1);G.lure={k:it.k,n:LUREN};sfx(it.k>1?'coin':'run');hud();toast(it.k>1?`铃声传得很远。${LUREN} 步内遇敌率翻倍`:`气味盖住了。${LUREN} 步内遇敌率减半`)}
@@ -4162,12 +4166,13 @@ const BQ={b_rat:{hp:.47,atk:1.52,mh:.77,ma:1.24},b_sludge:{hp:.85,atk:1.05,mh:1.
  b_worm:{hp:1.21,atk:2.13,mh:1.28,ma:1.61},b_wander:{hp:.92,atk:1.97,mh:1.09,ma:1.53},b_red:{hp:1.09,atk:1.68,mh:1.17,ma:1.38},b_radio:{hp:1.24,atk:1.96,mh:1.37,ma:1.53},b_jaw:{hp:1.07,atk:1.46,mh:1.34,ma:1.34},
  q_train:{hp:1.86,atk:1.43,mh:1.48,ma:1.24},q_mother:{hp:1.28,atk:1.01,mh:1.35,ma:1.08},q_clerk:{hp:1.21,atk:1.65,mh:1.28,ma:1.38},b2_moth:{hp:1.71,atk:1.69,mh:1.47,ma:1.36},q_index:{hp:.77,atk:1.41,mh:.94,ma:1.24},
  q_fore:{hp:.81,atk:1.99,mh:.99,ma:1.49},b2_crab:{hp:.45,atk:1.35,mh:.86,ma:1.05},q_ship:{hp:.6,atk:1.4,mh:.95,ma:1.15},q_echo:{hp:1.4,atk:1.85,mh:1.46,ma:1.36},q_wein:{hp:2.7,atk:3.2,mh:1.87,ma:1.89},
- b2_stag:{hp:1.02,atk:1.41,mh:1.12,ma:1.22},q_keeper:{hp:1.24,atk:.83,mh:1.17,ma:.89},q_tower:{hp:1.92,atk:1.52,mh:1.58,ma:1.29}};
+ b2_stag:{hp:1.02,atk:1.41,mh:1.12,ma:1.22},q_keeper:{hp:1.24,atk:.83,mh:1.17,ma:.89},q_tower:{hp:1.92,atk:1.52,mh:1.58,ma:1.29},
+ b2_smoke:{hp:1.25,atk:1.65,mh:1.1,ma:1.15},b2_beam:{hp:.33,atk:1.3,mh:.52,ma:1.1}};
 /* 队伍的真实实力：火力取每个人最强的一种攻击，耐久把装甲和 HP 折算到一起 */
 const pOff=()=>G.members.reduce((s,m,i)=>{const t=CM&&CM.noTank?null:mTank(i),f=atk(m)*(m.id==='kaz'?1.35:m.id==='wein'?1.7:m.id==='shiqi'?1.5:1);return s+(t?Math.max(f*.6,...CHASSIS[t.ch].slots.map(k=>{const w=t.w[k],p=w&&PARTS[w.p];return p&&p.atk?p.atk*(p.hits||1)*(k==='sub'?.8:1)*(1+drv(m)/220):0})):f)},0);
 const pBulk=A=>G.members.reduce((s,m,i)=>{const t=CM&&CM.noTank?null:mTank(i),k=d=>1/Math.max(.4,1-d/A);return s+(t?(tmaxsp(t)+2.5*mhp(m))*k(tdef(t)*.5):mhp(m)*k(dfn(m)*.6))},0);
 /* 每个头目的基准队伍：[等级, 火力, 耐久]，难度就是照着这支队伍调的 */
-const REF={b_rat:[3.5,24,87],b_sludge:[5,35,142],b_dog:[9,75,1191],b_scorp:[13.5,125,2327],b_valet:[13.5,90,384],b_worm:[15,199,3429],b_wander:[16.5,203,3786],b_red:[19.5,219,4019],b_radio:[21.5,228,4174],b_jaw:[23,336,5811],q_train:[22.5,864,5420],q_mother:[28.5,645,5806],q_clerk:[30.5,661,6186],b2_moth:[30.5,661,6159],q_index:[35.5,815,6554],q_fore:[35.5,478,1415],b2_crab:[35.5,815,6601],q_ship:[40,1234,7313],q_echo:[44,1158,7129],q_wein:[45,1165,7181],b2_stag:[42.5,1034,7044],q_keeper:[42.5,1034,7190],q_tower:[49.5,1819,8326]};
+const REF={b_rat:[3.5,24,87],b_sludge:[5,35,142],b_dog:[9,75,1191],b_scorp:[13.5,125,2327],b_valet:[13.5,90,384],b_worm:[15,199,3429],b_wander:[16.5,203,3786],b_red:[19.5,219,4019],b_radio:[21.5,228,4174],b_jaw:[23,336,5811],q_train:[22.5,864,5420],q_mother:[28.5,645,5806],q_clerk:[30.5,661,6186],b2_moth:[30.5,661,6159],q_index:[35.5,815,6554],q_fore:[35.5,478,1415],b2_crab:[35.5,815,6601],q_ship:[40,1234,7313],q_echo:[44,1158,7129],q_wein:[45,1165,7181],b2_stag:[42.5,1034,7044],q_keeper:[42.5,1034,7190],q_tower:[49.5,1819,8326],b2_smoke:[30.5,388,1493],b2_beam:[35.5,478,1610]};
 function bossK(id){const a=REC[id],b=bossLv(id),q=BQ[id]||{},r=REF[id],A=EN[id].atk*(q.atk||1),n=b-(r?r[0]:a)-BLV,L=(d,u)=>Math.pow(n<0?d:u,n);let h=L(1.03,1.012),k=L(1.02,1.008);
  if(r){const e=r[0]<10;h=Math.max(h,Math.pow(pOff()/r[1],e?.72:.87));k=Math.max(k,Math.pow(pBulk(A*k)/r[2],e?.55:.84))}
  return{id,lv:b,hp:h*(q.hp||1),atk:k*(q.atk||1),def:1.15*Math.pow(h,.45),mh:h*(q.mh||1),ma:k*(q.ma||1),ex:Math.max(1,(need(b+1)-need(b))/(need(a+1)-need(a)))}}
@@ -4366,14 +4371,14 @@ const _st6=strike;strike=function(e,o){const i=B.actor,X=e&&BX[e.id];if(!X||!e.a
 const _hm6=hitMember;hitMember=function(e,i0,pw){const X=BX[e.id],i=!B.aoe&&B.cover!=null&&!G.members[B.cover].ko?B.cover:i0;if(B.gut&&B.gut.i===i&&msv(i,'gut')>0){pop(i,'在肚子里','#e0b080');return}if(X&&X.deal)pw=X.deal(e,i,pw);if(msv(i,'drk'))pw*=1.35;if(X&&B.round>enr(e))pw*=1+.08*(B.round-enr(e));_hm6(e,i0,pw)};
 const _et6=execTurn;execTurn=async function(acts){const E=bossOf();if(!E.length)return _et6(acts);await open6();B.dm={};for(const e of E){e.rd=0;if(BX[e.id].start)await BX[e.id].start(e,acts)}await _et6(acts);if(!B)return;await flushQ();B.dl=B.dm;if(endCheck())return;
  for(const i of aliveM()){const s=B.ms&&B.ms[i];if(!s)continue;if(s.psn>0){s.psn--;const m=G.members[i],v=Math.min(m.hp-1,Math.max(1,Math.round(mhp(m)*.09)));m.hp-=v;pop(i,v,'#b8e070')}if(s.bld>0)s.bld--}
- for(const e of bossOf()){if(e.stg>0)e.stg--;const X=BX[e.id];if(B.round===enr(e))await bmsg(`⚠ ${e.d.n}彻底被激怒了！（之后每过一回合，攻击都会更高。抓紧结束战斗）`,1700);if(X.end)await X.end(e,B.round);await flushQ();if(!B||endCheck())return}renderParty()};
+ for(const e of bossOf()){if(e.stg>0)e.stg--;const X=BX[e.id];if(B.round===enr(e)&&!e.d.part)await bmsg(`⚠ ${e.d.n}彻底被激怒了！（之后每过一回合，攻击都会更高。抓紧结束战斗）`,1700);if(X.end)await X.end(e,B.round);await flushQ();if(!B||endCheck())return}renderParty()};
 const _vc6=victory;victory=async function(){B.en=B.en.filter(e=>!e.fake);return _vc6()};
 /* 状态标签 */
-const _rg6=rareTags;rareTags=e=>{const L=_rg6(e),X=B&&BX[e.id];if(!X||e.fake)return L;if(e.stg>0)L.push(['破绽大开','#ffd23a']);if(B.round>=enr(e))L.push(['激怒','#ff7a5a']);if(e.lbl&&e.plan)L.push([e.lbl,'#ff9a6a']);if(e.ctr>0)L.push(['别打它','#ff8a8a']);if(e.chr>0)L.push(['充电中','#7ad8ff']);if(e.smo>0)L.push(['烟幕','#c8c8d0']);if(e.shd)L.push(['举盾','#c8d0ff']);if(e.fr>0)L.push(['不设防','#ffd23a']);if(e.st)L.push([{mus:'音乐台',wea:'天气台',req:'点歌台'}[e.st],'#ffd86a']);if(X.tag&&B.in6)L.push(...X.tag(e));return L};
+const _rg6=rareTags;rareTags=e=>{const L=_rg6(e),X=B&&BX[e.id];if(!X||e.fake)return L;if(e.stg>0)L.push(['破绽大开','#ffd23a']);if(B.round>=enr(e)&&!e.d.part)L.push(['激怒','#ff7a5a']);if(e.stk>0)L.push(['卡住了','#ffd23a']);if(e.dw)L.push(['垂下了','#c8c8d0']);if(e.up)L.push(['别打它','#ff8a8a']);if(e.lbl&&e.plan)L.push([e.lbl,'#ff9a6a']);if(e.ctr>0)L.push(['别打它','#ff8a8a']);if(e.chr>0)L.push(['充电中','#7ad8ff']);if(e.smo>0)L.push(['烟幕','#c8c8d0']);if(e.shd)L.push(['举盾','#c8d0ff']);if(e.fr>0)L.push(['不设防','#ffd23a']);if(e.st)L.push([{mus:'音乐台',wea:'天气台',req:'点歌台'}[e.st],'#ffd86a']);if(X.tag&&B.in6)L.push(...X.tag(e));return L};
 /* 队员身上的状态：显示在下面的队员卡片里，选指令时也看得到 */
-function msTags(i){const s=B&&B.ms&&B.ms[i],L=[];if(s)for(const k in MSN)if(s[k]>0)L.push([MSN[k][0]+(k==='pol'||k==='tkt'||k==='pil'?s[k]:''),MSN[k][1]]);return L.length?`<div class="ms">${L.map(([t,c])=>`<i style="color:${c}">${t}</i>`).join('')}</div>`:''}
+function msTags(i){const s=B&&B.ms&&B.ms[i],L=[];if(s)for(const k in MSN)if(s[k]>0)L.push([MSN[k][0]+(k==='pol'||k==='tkt'||k==='pil'||k==='dyn'?s[k]:''),MSN[k][1]]);return L.length?`<div class="ms">${L.map(([t,c])=>`<i style="color:${c}">${t}</i>`).join('')}</div>`:''}
 /* 战斗中翻看笔记 */
-async function battleNote(){const e=bossOf()[0];if(!e)return null;await menuLoop({title:e.d.n+' · 头目笔记',cls:'bm note',info:BX[e.id].note.map(x=>'· '+x).join('<br>'),items:[{t:'知道了',f:()=>topLayer().o.onBack()}]});return null}
+async function battleNote(){const e=bossOf().find(x=>BX[x.id].note);if(!e)return null;await menuLoop({title:e.d.n+' · 头目笔记',cls:'bm note',info:BX[e.id].note.map(x=>'· '+x).join('<br>'),items:[{t:'知道了',f:()=>topLayer().o.onBack()}]});return null}
 /* ---------- 开战、战败重来 ---------- */
 /* 打输头目可以立刻回到开战前再试；认输才会被拖回镇上 */
 async function bossRetry(id){const n=BX[id]&&BX[id].note;return await ask('',`败给了「${EN[id].n}」。\n${n?'（'+pick(n)+'）':''}`,['回到开战前，再试一次','认输'])===0}
@@ -4383,7 +4388,7 @@ recTag=function(id){const r=REC[id],p=rareLv(),b=bossLv(id),d=r-p;return `最低
 warnLevel=async function(id){const r=REC[id],lv=rareLv();if(!r||r-lv<2)return true;return await ask('',`「${EN[id].n}」看起来很强！\n最低挑战等级 ${r}，现在最高 ${lv} 级。${BOUNTY[id]?'':'头目战不能逃跑，'}要现在挑战吗？`,['先撤退','照样挑战'])===1};
 /* 头目笔记：交过手的头目，会把打法记下来 */
 function manualMenu(){return menuLoop({title:'战斗手册',items:()=>[{t:'战斗说明',f:()=>say(G.flags.c2?[...MANUAL,...MAN2]:MANUAL)},{t:'头目笔记',f:bossNotes}]})}
-const bossNotes=()=>{const L=Object.keys(BX).filter(k=>(G.bn||{})[k]||G.bounty[k]||Object.keys(MAPS).some(m=>MAPS[m].boss===k&&G.flags['boss_'+m])||k==='b_rat'&&G.flags.boss_cave||k==='b_sludge'&&G.flags.boss_sewer||k==='b_dog'&&G.flags.boss_factory||k==='b_jaw'&&G.flags.jaw||k==='b_red'&&QS('red')>=4);return menuLoop({title:'头目笔记',twoTap:true,items:()=>L.length?L.map(k=>({t:EN[k].n,d:BX[k].note.map(x=>'· '+x).join('<br>'),f:()=>{}})):[{t:'还没有和头目交过手',dis:1,d:'打过一次以后，它的习性会记在这里。'}]})};
+const bossNotes=()=>{const L=Object.keys(BX).filter(k=>BX[k].note).filter(k=>(G.bn||{})[k]||G.bounty[k]||Object.keys(MAPS).some(m=>MAPS[m].boss===k&&G.flags['boss_'+m])||k==='b_rat'&&G.flags.boss_cave||k==='b_sludge'&&G.flags.boss_sewer||k==='b_dog'&&G.flags.boss_factory||k==='b_jaw'&&G.flags.jaw||k==='b_red'&&QS('red')>=4);return menuLoop({title:'头目笔记',twoTap:true,items:()=>L.length?L.map(k=>({t:EN[k].n,d:BX[k].note.map(x=>'· '+x).join('<br>'),f:()=>{}})):[{t:'还没有和头目交过手',dis:1,d:'打过一次以后，它的习性会记在这里。'}]})};
 MANUAL.push(['头目等级','每个头目都有「最低挑战等级」。队伍练得更高时，头目也会变强，始终比队伍里最高的人高 3 级。\n经验和金钱也会跟着增加。'],['头目机制','每个头目都有自己的招式。头上的标签会显示它现在的状态，⚠ 是下回合的预告。\n蓄力中的头目最后才行动，标签上会显示打断的进度：打满，或用「黑入」「消音」，就能打断。\n出现「破绽大开」时，它受到的伤害 ×1.5，把最强的招留到这时候。\n战斗拖得太久，头目会被激怒，攻击一回合比一回合高。'],['头目机制','自动战斗只会普通攻击，不会应对这些机制，打头目请自己来。\n打输了可以立刻回到开战前再试，不会损失金钱。打过的头目，会记在「头目笔记」里。']);
 /* ===================== 同伴的车：加入后没有战车的人，都有一段去取车的剧情（含剧透） ===================== */
 const joined=id=>!!G&&allM().some(m=>m.id===id&&!m.guest),carOf=id=>{const i=G.members.findIndex(m=>m.id===id);return i>=0&&G.tanks.some(t=>t.driver===i)};
@@ -4428,6 +4433,236 @@ TALKS.push(
  {k:'rig',c:()=>!!G.flags.rig,l:[['','薇恩把第三个饭团挂在了站架上。'],['米拉','那是挂饭盒的！不是晾饭团的！'],['薇恩','风干的，好吃。'],['','第二天早上，饭团不见了。站架底下，多了几个小小的鸟脚印。']]},
  {k:'sled',c:()=>!!G.flags.tank_sled,l:[['','十七在给雪橇犬的滑橇上油，动作很轻。'],['米拉','为什么叫雪橇犬呀？明明是战车。'],['十七','「她起的。她说，狗会等人。」'],['','后座上的小头盔，朝着火光的方向。']]});
 MANUAL.push(['同伴的车','同伴加入时如果没有战车，走出去不久就会谈起这件事，并开始一段取车的支线。进度可以在菜单的【支线任务】里看到。']);
+/* ===================== 只能徒步的洞穴 · 两个赏金首（含剧透） ===================== */
+/* ---------- 地点 ---------- */
+Object.assign(LOC,{U:{map:'u1',n:'黑肺矿井',w:'world2'},Y:{map:'u2',n:'地下避难所',w:'world2'}});
+Object.assign(SITE2,{U:[[60,100]],Y:[[134,84]]});
+Object.assign(SLOTMAP,{u1:'黑肺矿井',u2:'地下避难所'});
+Object.assign(LS2,{
+ U(){const q=new Vox(46,28,32);q.fill(0,46,0,24,0,30,(X,Y,Z)=>vnoise(X*.3,Z*.35+Y*.2,8)>.55?'#7a6252':'#5a463e',(X,Y,Z)=>((X-23)/23)**2+((Y-11)/13)**2+(Z/(24+vnoise(X*.4,Y*.4,3)*7))**2<1);q.fill(16,30,14,26,0,15,'#120c10',(X,Y,Z)=>Z<15);for(const x of[14,29])q.box(x,22,0,3,3,17,'#8a6240');q.box(12,22,16,22,3,3,'#a87a4c');for(const x of[19,25])q.box(x,18,0,1.4,10,1,'#6c6a70');for(let i=0;i<4;i++)q.box(17,19+i*2.4,0,12,1.2,.7,'#5a4030');q.box(21,24.6,17,4,1,2.4,GLOWY).box(33,20,0,9,6,5,'#4a4650').box(34,21,5,7,4,2,'#2c2430');return q.render(2,.8)},
+ Y(){const q=new Vox(44,30,26);q.box(3,4,0,38,20,8,(X,Y,Z)=>Z%4<.7||X%9<.7?'#6c6a72':'#9a98a0').box(8,8,8,28,14,8,'#8a8890').box(6,7,16,32,17,2,'#5c5a64').box(17,21,0,10,4,13,'#141218').box(16,24,0,1.4,1.4,14,'#d8a840').box(26.6,24,0,1.4,1.4,14,'#d8a840').box(15,24,13,14,1.4,2,'#d8a840');q.box(18,24.8,17,8,1,4,'#2c6a4a').box(19.4,25.4,18,5.2,.6,2,'#e8f4e8');q.cylZ(36,12,1.6,18,25,'#6c6a72').ball(36,12,25,2.4,2.4,1.6,'#8a8890');return q.render(2,.8)}});
+/* ---------- 敌人：洞穴里的小怪会跟着队伍的徒步实力变强 ---------- */
+E('u_thug','矿匪','raider','#8a5c3c',1.05,300,112,30,20,150,210,'bio',{drop:['potion3',.1]});
+E('u_dyna','点炮手','raider','#b0482c',1,240,104,24,24,150,230,'bio',{sk:[['all',.6,.35]],skn:{all:'扔出了炸药'},drop:['napalm',.14]});
+E('u_worm','食铁虫','worm','#7c6c5c',1.1,380,120,48,10,160,120,'bio');
+E('u_bat','矿井蝙蝠','bird','#5c5068',.85,200,106,20,32,120,90,'bio');
+E('u_haul','搬运机兵','bot','#8c8470',1.15,460,134,62,12,210,210,'mech',{drop:['kit2',.1]});
+E('u_mite','白蚁机群','bug','#c8b890',.95,320,124,38,22,180,150,'mech',{sk:[['multi',2,.3]],skn:{multi:'一拥而上'}});
+E('u_dust','积尘怪','slime','#8a8478',1.1,420,130,34,9,190,130,'bio',{sk:[['all',.6,.25]],skn:{all:'扬起灰尘'}});
+EN.u_bat.fly=1;
+const CVE={u_thug:'a',u_dyna:'a',u_worm:'a',u_bat:'a',u_haul:'b',u_mite:'b',u_dust:'b'},CVR={a:[388,[[312,103],[276,69],[439,92]]],b:[478,[[357,114],[316,74],[501,106]]]};
+/* 和基准的徒步队伍比，强多少就跟着强多少 */
+const cvK=d=>{const r=CVR[CVE[d.id]],b=r[1].reduce((s,[h,f])=>s+h/Math.max(.4,1-f*.6/d.atk),0);return[Math.max(1,Math.pow(pOff()/r[0],.85)),Math.max(1,Math.pow(pBulk(d.atk)/b,.75))]};
+const _ne8=nightEn;nightEn=function(id,o){const d=_ne8(id,o);if(!CVE[id]||o.bk||!CM||!CM.noTank)return d;const[h,a]=cvK(EN[id]);return Object.assign({},d,{hp:Math.round(d.hp*h),atk:Math.round(d.atk*a),def:Math.round(d.def*Math.pow(h,.45)),exp:Math.round(d.exp*Math.pow(h,.5)),g:Math.round(d.g*Math.pow(h,.4))})};
+ZONES.mine={l:['u_thug','u_worm','u_bat','u_dyna'],max:3,bg:'cave'};ZONES.shelter={l:['u_haul','u_mite','u_dust','u_mite'],max:3,bg:'metro'};
+E('b2_smoke','「老烟枪」','smoker','#6c5444',1.6,6200,168,46,17,2600,3600,'bio',{boss:1});
+E('b2_beam','「顶梁柱」','giant','#8a8c80',2.7,12000,214,84,9,4200,5200,'mech',{boss:1,sk:[['multi',2,.3]],skn:{multi:'来回横扫'}});
+E('b2_beam_sit','顶梁柱','giant','#8a8c80',2.7,1,1,1,1,0,0,'mech');
+E('u_hand','手','hand','#8a8c80',1.2,3000,1,70,1,0,0,'mech',{boss:1,part:1});
+Object.assign(REC,{b2_smoke:29,b2_beam:36});
+Object.assign(BOUNTY,{b2_smoke:{r:16000,c2:1,w:'苔井东北的「黑肺矿井」深处。矿井里全是瓦斯，他却烟不离手。矿道很窄，战车进不去。'},b2_beam:{r:26000,c2:1,w:'默城东南的「地下避难所」最底层。它每动一下，默城的杯子就会掉下来。楼梯只有一人宽，战车进不去。'}});
+FEV.push(['让「老烟枪」掐灭烟头',85,()=>G.bounty.b2_smoke],['让「顶梁柱」放下手',105,()=>G.bounty.b2_beam]);
+/* ---------- 地图 ---------- */
+Object.assign(PUZ,{
+ u1:{name:'黑肺矿井',theme:'cave',zone:'mine',rate:.055,w:44,h:30,exit:[21,29],boss:'b2_smoke',b:[21,3],
+  rooms:[[17,23,26,28],[21,19,22,22],[15,13,28,18],[10,15,14,15],[2,11,9,20],[29,15,33,15],[34,10,41,19],[21,8,22,12],[12,1,31,7],[3,23,12,28],[13,25,16,25],[31,23,41,28],[27,25,30,25]],
+  put:[['g',[21,11,22,11]],['h',[21,9,22,9]],[':',[4,16,6,17],[37,16,38,17],[17,14,18,14]]],sw:[[4,12],[39,11]],links:[],docks:[{x:25,y:24}],
+  chests:[[3,27,{i:'elixir',n:2}],[11,23,{scrap:26}],[40,23,{i:'napalm',n:4}],[41,19,{gold:5200}],[2,20,{i:'potion3',n:4}],[30,1,{i:'cell',n:2}]]},
+ u2:{name:'地下避难所',theme:'metro',zone:'shelter',rate:.05,w:46,h:32,exit:[22,31],boss:'b2_beam',b:[22,3],elec:2,
+  rooms:[[16,25,29,30],[22,21,23,24],[12,14,33,20],[8,17,11,17],[2,12,7,21],[34,17,37,17],[38,12,43,21],[22,9,23,13],[10,1,35,8],[2,25,11,30],[12,27,15,27],[34,25,43,30],[30,27,33,27]],
+  put:[['g',[22,12,23,12]],['h',[13,27]],['e',[34,17,37,17]],['f',[14,15],[16,15],[18,15],[27,15],[29,15],[31,15],[14,19],[16,19],[18,19],[27,19],[29,19],[31,19]]],sw:[[41,14],[42,29],[4,13]],links:[],docks:[{x:28,y:26}],
+  chests:[[3,26,{i:'elixir',n:3}],[3,29,{gold:9800}],[42,20,{i:'potion3',n:5}],[3,20,{scrap:34}],[35,26,{i:'emp2',n:3}],[34,1,{i:'cell',n:2}]]}});
+const _bm8=buildMaps;buildMaps=function(){_bm8();MAPS.u1.noTank=MAPS.u2.noTank=1};
+/* 从洞里回到地面，自动坐回停在洞口的战车 */
+const _lm8=loadMap;loadMap=function(id,...a){if((G.map==='u1'||G.map==='u2')&&MAPS[id]&&MAPS[id].kind==='world'&&G.tanks.some(t=>t.driver>=0))G.ride=true;return _lm8(id,...a)};
+/* 第一次来到洞口 */
+const _en8=enterLoc;enterLoc=async function(c){if(c==='U'&&!FL('u1')){SF('u1');await sy(['','矿井的入口塌了一半，只剩下一条窄窄的缝。'],['','洞口的木牌被熏得漆黑：「严禁烟火」。底下有人用炭笔补了一行：「除了我」。'],[ml,'战车肯定进不去了。……等等，你们闻到了吗？'],[kz,'瓦斯。'],['','（这里只能徒步。战车会停在洞口等你们。）'])}
+ if(c==='Y'&&!FL('u2')){SF('u2');await sy(['','一扇小小的铁门，门后是一条很长很长的楼梯，只有一人宽。'],['','墙上的绿漆还没有掉光：「第十一避难所。请排队，请牵好老人和孩子。」'],['','脚下忽然轻轻一震。头顶掉下来一点灰。'],[kz,'……底下有什么东西，在换姿势。'],['','（这里只能徒步。战车会停在门外等你们。）'])}return _en8(c)};
+/* ---------- 洞里的人和事 ---------- */
+const cvGuard=(key,m,x,y,en,l,bg,pre,post)=>ev({key,m,x,y,en,c:()=>!FL(key),f:async()=>{await sy(...pre);if(!await questFight(l,{bg}))return;SF(key);refreshEnts();if(post)await sy(...post)}});
+cvGuard('u1a','u1',31,15,'u_thug',['u_thug','u_dyna','u_thug'],'cave',[['矿匪','站住！此路不通！……咳、咳咳。'],['矿匪','老大说了，谁都不许下去！']],[['','矿匪们扶着墙，一边咳嗽一边跑远了。'],['','地上掉了一只小药瓶。标签上写着：「止咳，一日三次」。']]);
+cvGuard('u1b','u1',14,25,'u_dyna',['u_dyna','u_dyna'],'cave',[['点炮手','喂！那边是仓库！不许进！'],['点炮手','再走一步，我就把这儿全炸了！'],[ml,'你自己也在这儿啊！']],[['','仓库里堆满了箱子。不是金子，全都是药。']]);
+ev({key:'u1old',m:'u1',x:36,y:25,look:'k_old',f:async()=>{const d=G.bounty.b2_smoke,f=SAGA().smoke;if(d)return sy(...(f==='free'?[['老矿工','他把药分完才走的。连我孙子的那份，都数好了。'],['老矿工','临走，他把最后半支烟掐了。三十年，头一回。']]:[['老矿工','药还够吃到开春。之后……之后再说吧。'],['老矿工','他要是在，又该骂我们咳得太响了。']]));
+ if(!FL('u1o')){SF('u1o');await sy(['','矿道的角落里，坐着十几个老人。他们一边咳嗽，一边在下棋。'],['老矿工','你们是来抓小烟的？'],['@','小烟？'],['老矿工','老烟枪啊。我们看着他长大的。九岁就下井，十二岁学会了抽烟。'],['老矿工','我们这些人的肺，早就黑了。药贵得很，他就去抢。'],['老矿工','我骂过他。他说，那您别咳啊。'],['','他笑着笑着，又咳了起来。']);await reward({items:[['potion3',2]]});return}
+ return sy(['老矿工','他扔炸药的时候，别急着扔回去。那小子枪法准，专打半空里的。'],['老矿工','等引线快烧完了，再扔。小时候，我就是这么教他的。'])}});
+ev({key:'u1n',m:'u1',x:16,y:17,spr:'noticeb',f:()=>sy(['','井下安全守则，写在一块木板上：'],['告示','「一、严禁烟火。　二、瓦斯浓了，脱下外套使劲扇。」'],['告示','「三、扇不掉，就趁早点着它。人先趴下。　四、严禁烟火！！」'])});
+cvGuard('u2a','u2',10,17,'u_haul',['u_haul','u_mite','u_haul'],'metro',[['','两台搬运机兵挡在走廊上，怀里还抱着叠好的被子。'],['搬运机兵','「床位已满。请到其他避难所。」']],[['','机兵停下来之前，把被子轻轻放在了地上。']]);
+cvGuard('u2b','u2',31,27,'u_mite',['u_mite','u_dust','u_mite'],'metro',[['','储藏室的门后，传来细细碎碎的啃咬声。']]);
+ev({key:'u2n1',m:'u2',x:20,y:16,spr:'bed',f:()=>sy(['','一排一排的双层床。枕头底下压着一本日记：'],['日记','「第 3 天。天花板裂了。大家都在哭。然后那个大家伙站起来，举起了双手。」'],['日记','「第 4 天。它还举着。小孩子们给它起了个名字，叫顶梁柱。」'])});
+ev({key:'u2n2',m:'u2',x:40,y:18,spr:'noticeb',f:()=>sy(['','墙上贴满了画。每一张都画着同一个巨人。'],['','有的给它画了帽子，有的给它画了围巾。'],['','最后一张的背面写着：「我们要搬走啦。你也快点来哦。」'],['','日期是三十八年前。'])});
+/* 镇上的人会提起 */
+{const say8=(k,id,who,tx)=>{const f=TALK2[k];if(!f)return;let n=0;TALK2[k]=async function(...a){if(!G.bounty[id]&&n++%2===0)return sy([who,tx]);return f.apply(this,a)}};
+ say8('k_vil1','b2_smoke','村民','东北边那座黑肺矿井，千万别进去。有个男人在里面抽烟。里面全是瓦斯啊！我们这儿都不敢大声打喷嚏。');say8('k_boy4','b2_beam','少年','（少年指了指脚下，又比了一个巨人的样子。他把水杯放在地上。过了一会儿，水面晃了一下。）')}
+/* ---------- 两场头目战的剧情 ---------- */
+BOSS2.b2_smoke=async()=>{if(!await warnLevel('b2_smoke'))return;
+ await sy(['','矿道的尽头，黑得伸手不见五指。'],['','「嚓」的一声。有人划着了一根火柴。'],[ml,'这里有瓦斯！！！不能点火！！！'],['老烟枪','怕什么。我在这儿抽了三十年。'],['','火光照亮了一张满是煤灰的脸，和一整排挂在腰上的炸药。'],[kz,'三十年没炸死，算你命大。'],['老烟枪','不是命大。是它跟我熟。']);
+ if(!await questFight(['u_thug','b2_smoke','u_thug'],{boss:1,bg:'cave'}))return;
+ await sy(['','老烟枪坐在地上，摸遍了全身的口袋，摸出最后半支烟。'],['','他看了看你们，又看了看头顶，没有点。'],['老烟枪','药在后面。十七个人，一天三次。'],['老烟枪','抢来的时候没数过钱。你们替我还吧。……还不完就算了。'],['','矿道深处，传来一阵此起彼伏的咳嗽声。']);
+ const r=await ask('','赏金单上写着：「生死不论」。',['让他先把药送完，再自己去报到','现在就带他去猎人办公室']);SAGA().smoke=r===0?'free':'hand';
+ await sy(...(r===0?[['老烟枪','……你就不怕我跑了？'],['@','你跑了，谁给他们数药？'],['','他把那半支烟塞回口袋，站了起来。'],['老烟枪','三天。三天以后，我自己走过去。'],['','三天后，办事员说，有个满脸煤灰的男人来敲门，第一句话是：「有没有不让抽烟的牢房？」']]:[['老烟枪','行。走之前，让我跟他们说一声。'],['','他朝矿道里喊了一嗓子：「老头子们！我出去买包烟！」'],['','里面有人骂他：「买个屁！少抽点！」'],['','他笑了一下，跟着你们走了。']]));
+ await giveLoot({g:'blastvest'});await reward({items:[['napalm',3]]});G.bounty.b2_smoke='killed';await say([['',`解决了赏金首${EN.b2_smoke.n}！回到猎人办公室就能领取赏金。`]]);return()=>{}};
+BOSS2.b2_beam=async()=>{if(!await warnLevel('b2_beam'))return;
+ await sy(['','最底层的大厅，比上面所有的房间加起来还要大。'],['','大厅中央，站着一个巨人。它的一只手，撑着整片天花板。'],['','裂缝从它的掌心，一直爬到看不见的地方。'],['顶梁柱','「请不要靠近。这里随时会塌。」'],[ml,'它……一直举着？四十年？'],['顶梁柱','「上面有一座城。我听得见他们走路。他们走得很轻。」'],['顶梁柱','「我一放手，他们就会摔下来。」'],['@','我们可以帮你。'],['顶梁柱','「上次来的人，也这么说。然后他们拆走了我的一条腿。」'],['','它腾出另一只手，慢慢地握成了拳头。'],['','（它只用一只手打你们。千万别打到撑着天花板的那只手！）']);
+ if(!await questFight(['u_hand','b2_beam','u_hand'],{boss:1,bg:'metro'}))return;
+ await sy(['','它的膝盖弯了下去。但是那只手，还举着。'],['顶梁柱','「……够了。请你们，快走。我还能再撑一会儿。」'],['','没有人走。'],['','米拉已经在搬床架了。卡兹扛起了一根工字梁。'],[ml,'这里的床，一共三百张！全部拆掉，够焊六根柱子！'],['','那天夜里，默城的人顺着楼梯，一个接一个地走了下来。'],['','没有人说话。他们只是排成一列，把钢梁一根一根地传了下去。'],['','天快亮的时候，第六根柱子立了起来。'],[kz,'放手吧。'],['顶梁柱','「……真的，可以吗？」'],['','它一根手指、一根手指地松开。'],['','天花板没有掉下来。'],['','它慢慢地坐了下来。四十年来，第一次。'],['顶梁柱','「啊。」'],['顶梁柱','「原来地板，是凉的。」']);
+ await giveLoot({g:'palmglove'});await reward({items:[['elixir',2]]});G.bounty.b2_beam='killed';await say([['',`解决了赏金首${EN.b2_beam.n}！回到猎人办公室就能领取赏金。`]]);return()=>{}};
+/* 打完以后，它还坐在那里 */
+ev({key:'u2after',m:'u2',x:22,y:3,en:'b2_beam_sit',c:()=>!!G.flags.boss_u2,quiet:1,f:()=>sy(pick([['顶梁柱','「默城的孩子，今天下来给我画了一顶帽子。」'],['顶梁柱','「我的手，不知道该放在哪里。放在膝盖上，可以吗？」'],['顶梁柱','「他们走路，比以前响了。真好听。」']]))});
+/* ---------- 装备 ---------- */
+Object.assign(GEAR,{blastvest:{n:'防爆马甲',s:'b',def:50,blast:.72,p:9000,d:'徒步时，受到的全体攻击伤害 -28%'},palmglove:{n:'顶梁手套',s:'w',atk:130,palm:1.9,p:9000,d:'徒步时，防御之后的下一次攻击，威力 ×1.9'}});
+Object.assign(RGK,{blastvest:'body',palmglove:'atk'});
+/* ---------- 战斗机制 ---------- */
+MSN.dyn=['炸药','#ff8a5a'];
+const partsOf=()=>B?B.en.filter(x=>x.d.part):[],mainOf=()=>B&&B.en.find(x=>x.id==='b2_beam'&&x.alive),upH=()=>partsOf().find(h=>h.up),loH=()=>partsOf().find(h=>!h.up);
+function setHands(k){const H=partsOf(),M=B.en.find(x=>x.id==='b2_beam');H.forEach((h,i)=>{h.up=i===k?1:0;h.dw=0;h.stk=0;h.n=(i?'右手':'左手')+(h.up?'（撑着天花板）':'');h.d=Object.assign({},h.d,{id:h.up?'u_hand_up':'u_hand'})});if(M)M.d=Object.assign({},M.d,{id:'b2_beam_'+(k?'R':'L')});layoutBattle()}
+/* 手被打到 0：打人的手垂下去，胸口露出来；撑着的手断了，天花板就塌 */
+function handDown(h){Object.assign(h,{alive:true,just:false,dead:0,hp:1});if(h.dw)return;h.dw=1;later(async()=>{const M=mainOf();if(!M)return;if(h.up){h.dw=0;h.hp=Math.round(h.mhp*.6);await rAoe(M,1.8,'撑着天花板的手被打断了——头顶整个塌了下来！！')}else await stag(M,2,'打人的那只手垂了下去，它的胸口露了出来！（受到的伤害 ×1.5）')})}
+Object.assign(BX,{
+b2_smoke:{note:['炸药的引线有两回合。最后一回合，让拿着它的人用攻击扔回去，才炸得到他。扔早了，会被他一枪打爆在半空。','瓦斯每回合都会变浓，满了就会自己爆炸。每有一个人防御，就能扇掉一格。','也可以故意点燃瓦斯：越浓，对他的伤害越高，自己也会被波及。浓到四格以上，还能把他炸懵。'],
+ tag:e=>[['瓦斯 '+'▮'.repeat(e.gas||0)+'▯'.repeat(5-(e.gas||0)),e.gas>=4?'#ff8a6a':'#c8e08a']],
+ async open(e){e.gas=1;await tell(e,'o','矿道里弥漫着瓦斯，每回合都会变浓。（防御可以扇掉一格。浓到五格就会爆炸）')},
+ grd(e,i){if(e.gas>0){e.gas--;pop(i,'扇开瓦斯','#d8f0a8')}},
+ async acting(e,i,a){const d=B.dyn;if(!d||d.i!==i||catOf(a)!=='foot'&&!(a.type==='skill'&&['snipe','last','dawn','encore','dive'].includes(a.id)))return;B.dyn=null;ms(i).dyn=0;
+  if(d.n>1){await bmsg(`${nmo(i)} 抓起炸药，马上扔了回去！`,700);await rAoe(e,.8,'老烟枪抬手就是一枪，炸药在半空炸开了！（扔得太早了）');return true}
+  await bmsg(`${nmo(i)} 看准时机，把快要烧完的炸药扔了回去！`,900);const g=e.gas;e.gas=0;boom(e.x,e.y-e.s*.5,e.s*1.8,true);B.shake=.7;B.white=.5;sfx('boom');hurtEn(e,Math.round(e.mhp*(.075+.012*g)),true);await sleep(420);const k=killNotes();if(k)await bmsg(k,650);if(e.alive)await stag(e,2,g?'炸药连瓦斯一起炸了！老烟枪被掀翻在地！':'老烟枪被自己的炸药掀翻在地！');return true},
+ got(e,o,i,d){if(o.el!=='F'||!(e.gas>0))return;const g=e.gas;e.gas=0;later(async()=>{if(!e.alive)return;B.white=.5;sfx('boom');hurtEn(e,Math.round(e.mhp*.011*g),true);await tell(e,'f','火焰点着了瓦斯！（越浓炸得越狠，自己人也会被波及）','瓦斯又被点着了！');if(!B.en.some(x=>x.alive))return;await rAoe(e,.17*g,'爆炸的热浪扑了过来！');if(g>=4&&e.alive)await stag(e,2,'老烟枪被炸得耳朵嗡嗡直响！')})},
+ async turn(e){if(!e.sum&&e.hp<e.mhp*.5){e.sum=1;callIn(['u_thug','u_thug']);await bmsg('老烟枪：「小的们！起来干活！」两名矿匪从坑道里钻了出来！',1200);return true}},
+ async end(e,r){const d=B.dyn;if(d){const m=G.members[d.i];if(m.ko){B.dyn=null;ms(d.i).dyn=0}else if(--d.n<=0){B.dyn=null;ms(d.i).dyn=0;const g=e.gas>0?1.25:1;await single(e,d.i,1.8*g,`引线烧完了——炸药在 ${nmo(d.i)} 脚边炸开！！`);if(endCheck())return}else{ms(d.i).dyn=d.n;await tell(e,'l',`⚠ ${nmo(d.i)} 手里的炸药，引线快烧完了！（下回合让 ${nmo(d.i)} 用攻击，就能扔回去炸他）`,`⚠ ${nmo(d.i)} 手里的炸药快烧完了！（扔回去！）`)}}
+  e.gas=Math.min(5,(e.gas||0)+1);if(e.gas>=5&&e.gs!==undefined&&r-e.gs>=1){e.gas=1;e.gs=undefined;hurtEn(e,Math.round(e.mhp*.02),true);await rAoe(e,1.35,'一点烟灰掉了下去——整条矿道都炸了！！');return}if(e.gas>=5){e.gs=r;await tell(e,'g','⚠ 瓦斯浓得呛人！（下回合结束就会爆炸！防御扇开它，或者抢先点燃它）','⚠ 瓦斯又满了！（下回合爆炸）')}else e.gs=undefined;
+  if(!B.dyn&&!e.stun&&r%3===1){const i=pick(aliveM());B.dyn={i,n:2};ms(i).dyn=2;sfx('no');await tell(e,'d',`⚠ 老烟枪用烟头点着一捆炸药，扔给了 ${nmo(i)}！（引线还有两回合。别急着扔：最后一回合再用攻击扔回去）`,`⚠ 老烟枪又扔来一捆炸药，落在 ${nmo(i)} 手里！（两回合）`)}}},
+b2_beam:{enr:24,note:['它用一只手撑着天花板。打到那只手，碎石就会砸下来；打断了，整个洞顶都会塌。能打到所有敌人的攻击，要小心用。','先打垮它用来打人的那只手，胸口才会露出来。之后它会换手。','天花板下沉时，至少两个人防御，帮它一起撑住，它会停下来道谢。','拳头砸下来时，被盯住的人防御，它的手就会卡在地里。'],
+ async open(e){setHands(0);await tell(e,'o','它用左手撑着天花板，右手慢慢举了起来。（先打垮打人的那只手。别碰撑着的那只）')},
+ tag:e=>e.sag?[['天花板下沉：要两人防御','#ffb070']]:[],
+ hit(e,o){const h=loH();return h&&!h.dw&&!(e.stg>0)&&!o.pierce?.38:1},
+ async start(e){B.gc=0},grd(e,i){B.gc=(B.gc||0)+1},
+ async slam(e,p){const i=aimed(e,p),g=G.members[i].guard,h=loH();await single(e,i,1.7,`巨大的拳头朝 ${nmo(i)} 砸了下来！`);if(g&&h&&!h.dw){h.stk=2;num(h,'卡住了','#ffd23a');await tell(e,'k','它的拳头卡在了地里！（趁现在打那只手，伤害 ×1.7）','它的拳头又卡住了！')}return true},
+ async turn(e){const L=aliveM();if(L.length>1&&rnd()<.5){const k=Math.floor(rnd()*(L.length-1)),P=[L[k],L[k+1]];B.notes=[];e.ln=1;await bmsg(`手臂横着扫了过来！${P.map(nmo).join('、')} 被扫中！`,650);B.red=.5;B.shake=.4;for(const i of P)hitMember(e,i,.85);renderParty();await sleep(420);if(B.notes.length)await bmsg(B.notes.join(' '),900);return true}return false},
+ async end(e,r){for(const h of partsOf())if(!h.alive)handDown(h);await flushQ();if(!B||endCheck())return;const lo=loH(),up=upH();if(lo&&lo.stk>0)lo.stk--;
+  if(e.shk>0){const n=e.shk;e.shk=0;await rAoe(e,.4+.16*Math.min(3,n),'天花板晃了一下，碎石劈头盖脸地砸了下来！（有人打到了撑着的那只手）');if(endCheck())return}
+  if(e.sag===r){e.sag=0;const need=Math.min(2,aliveM().length);if((B.gc||0)>=need){await stag(e,2,'大家一起顶住了天花板。顶梁柱愣了一下：「……谢谢。」');return}await rAoe(e,1.4,'天花板沉沉地压了下来！！');if(endCheck())return}
+  if(lo&&lo.dw&&!(e.stg>0)){const k=partsOf().indexOf(lo);lo.hp=Math.round(lo.mhp*.75);if(up)up.hp=Math.max(up.hp,Math.round(up.mhp*.6));setHands(k);await tell(e,'s',`它换了一只手。整座洞穴都跟着晃了一下。（现在撑着天花板的是${k?'右手':'左手'}，别打错了）`,`它又换手了！现在撑着的是${k?'右手':'左手'}。`);return}
+  if(e.stun||e.plan||e.sag)return;if(r%5===4){e.sag=r+1;sfx('no');shakeT=.4;await tell(e,'g','⚠ 天花板往下沉了一截！（下回合至少两个人防御，帮它一起撑住）','⚠ 天花板又往下沉了！（两个人防御）')}
+  else if(r%5===2){const i=pick(aliveM());await tell(e,'p',aimP(e,'slam',i,`⚠ 拳头高高举起，影子盖住了 ${nmo(i)}！（防御可以让它的手卡在地里）`),`⚠ 拳头的影子盖住了 ${nmo(i)}！`)}}},
+u_hand:{hit:e=>e.stk>0?1.7:1,got(e,o,i,d){const M=mainOf();if(e.up&&M){M.shk=(M.shk||0)+1;num(e,'天花板在晃','#ffb070')}}}
+});
+{const X=BX.b2_smoke,Y=BX.b2_beam;for(const[id,X_]of[['b2_smoke',X],['b2_beam',Y]])BAI[id]=async e=>{if(e.plan){const p=e.plan;e.plan=null;return X_[p.k](e,p)}return X_.turn(e)};BAI.u_hand=async()=>true}
+const _st8=strike;strike=function(e,o){const i=B.actor,m=i>=0?G.members[i]:null;if(m&&e&&!mTank(i)&&B.palm&&B.palm[i]){const w=gearOf(m,'w');if(w&&w.palm)o=Object.assign({},o,{base:o.base*w.palm})}const d=_st8(e,o);if(e&&e.d.part&&!e.alive)handDown(e);if(e&&e.id==='b2_beam'&&!e.alive)for(const h of partsOf())gone(h);return d};
+const _dm8=doMember;doMember=async function(a){const i=a.mi,m=G.members[i],had=B.palm&&B.palm[i];await _dm8(a);if(!B)return;if(a.type==='guard'&&!m.ko){const w=gearOf(m,'w');if(w&&w.palm){(B.palm=B.palm||{})[i]=1;pop(i,'蓄力','#ffd23a')}}else if(had&&['foot','skill'].includes(catOf(a)))B.palm[i]=0};
+const _hm8=hitMember;hitMember=function(e,i0,pw){if(B.aoe){const g=gearOf(G.members[i0],'b');if(g&&g.blast&&!mTank(i0))pw*=g.blast}_hm8(e,i0,pw)};
+const _hu8=hurtEn;hurtEn=function(e,d,c){_hu8(e,d,c);if(e.id==='b2_beam'&&!e.alive)for(const h of partsOf())gone(h)};
+const _vc8=victory;victory=async function(){B.en=B.en.filter(e=>!e.d.part);return _vc8()};
+/* 站位：巨人在中间，一只手举着，一只手垂着 */
+const _lb8=layoutBattle;layoutBattle=function(){_lb8();if(!B)return;const M=B.en.find(e=>e.id==='b2_beam'),H=B.en.filter(e=>e.d.part);if(!M||!H.length)return;const land=document.body.classList.contains('land'),aw=land?W*.64:W;M.x=Math.round(aw/2);M.s=Math.round(clamp(Math.min(aw*.3,B.bh*.235)*1.12,34,124));M.y=Math.round(B.bh*(land?.74:.62))+12;H.forEach((h,i)=>{h.s=Math.round(M.s*.38);h.x=M.x+(i?1:-1)*Math.round(M.s*1.1);h.y=h.up?M.y-Math.round(M.s*2.2):M.y-Math.round(M.s*.02);h.oy=M.y+1})};
+/* ---------- 造型 ---------- */
+Object.assign(EN2,{
+ smoker:pixE((p,u,c,t)=>{const s=Math.sin(t),K='#3a3034',SK='#c08a64';for(const q of[-1,1]){p.tube(q*u*.2,-u*.56,q*u*.26,-u*.1,u*.17,u*.14,'#4c4648');p.ball(q*u*.27-u*.03,-u*.05,u*.2,u*.1,'#2a2224')}
+  p.ball(0,-u*.88+s*u*.015,u*.52,u*.42,c,{tex:.3});p.poly([-u*.5,-u*.82,-u*.12,-u*1.16,-u*.02,-u*.46,-u*.46,-u*.42],dk(c,.22));p.poly([u*.5,-u*.82,u*.12,-u*1.16,u*.02,-u*.46,u*.46,-u*.42],dk(c,.1));p.poly([-u*.12,-u*1.14,u*.12,-u*1.14,u*.07,-u*.5,-u*.07,-u*.5],'#b8a888');
+  p.rect(-u*.46,-u*.58,u*.92,u*.09,'#3a2a22');for(let i=0;i<6;i++){const x=u*(-.4+i*.155);p.tube(x,-u*.68,x,-u*.42,u*.052,u*.052,'#c8402c');p.rect(x-u*.05,-u*.57,u*.1,u*.03,'#e8d8b0');p.tube(x,-u*.7,x+u*.03,-u*.78,u*.016,u*.012,'#d8c8a0')}
+  p.tube(-u*.46,-u*1.06,-u*.7,-u*.74,u*.15,u*.12,c);p.ball(-u*.72,-u*.66,u*.12,u*.12,SK);p.tube(-u*.72,-u*.68,-u*.72,-u*1.0,u*.075,u*.075,'#c8402c');p.rect(-u*.79,-u*.86,u*.14,u*.04,'#e8d8b0');p.tube(-u*.72,-u*1.02,-u*.64,-u*1.16,u*.018,u*.014,'#e8d8b0');p.ball(-u*.62,-u*1.2+s*u*.02,u*.05,u*.05,'#ffd23a');
+  p.tube(u*.46,-u*1.06,u*.66,-u*1.0,u*.15,u*.12,c);p.tube(u*.66,-u*1.0,u*.34,-u*1.26,u*.11,u*.09,c);p.ball(u*.3,-u*1.3,u*.1,u*.1,SK);
+  p.ball(0,-u*1.46,u*.27,u*.27,SK);p.ball(0,-u*1.3,u*.29,u*.2,'#5a5054',{tex:.5});p.ball(-u*.12,-u*1.34,u*.12,u*.07,'#6c6064');p.ball(u*.12,-u*1.34,u*.12,u*.07,'#6c6064');p.ball(0,-u*1.42,u*.06,u*.055,'#b07450');for(const q of[-1,1]){p.rect(q*u*.12-u*.05,-u*1.52,u*.1,u*.03,K);eye(p,q*u*.11,-u*1.47,u*.035,[244,232,208])}
+  p.ball(0,-u*1.64,u*.32,u*.18,'#d8a03c',{y1:-u*1.58});p.rect(-u*.36,-u*1.62,u*.72,u*.06,'#b8802c');p.ball(0,-u*1.7,u*.09,u*.08,'#4a4448');p.ball(0,-u*1.7,u*.06,u*.05,'#fff4c0');
+  p.tube(u*.06,-u*1.29,u*.24,-u*1.25,u*.03,u*.028,'#e8dcc8');p.ball(u*.26,-u*1.245,u*.035,u*.035,'#ff6a3a');for(let i=0;i<4;i++){const q=(t/6.283+i/4)%1;p.ball(u*(.3+Math.sin(q*6+i)*.06),-u*(1.32+q*.5),u*(.03+q*.05),u*(.03+q*.045),'#a8a0a4',{soft:.5})}}),
+ giant:pixE((p,u,c,t,d)=>{const s=Math.sin(t)*u*.012,D=dk(c,.22),K='#3c3e3c',upL=d.id!=='b2_beam_R',R_='#8c5a3a';
+  p.tube(-u*.3,-u*.62,-u*.38,-u*.12,u*.19,u*.17,D);p.ball(-u*.4,-u*.06,u*.26,u*.12,K);p.tube(u*.3,-u*.62,u*.36,-u*.26,u*.19,u*.15,D);p.tube(u*.36,-u*.26,u*.36,-u*.04,u*.07,u*.07,'#7a5a3c');p.ball(u*.36,-u*.03,u*.14,u*.06,'#5a4030');
+  const arm=(q,up)=>{const x0=q*u*.62,y0=-u*1.42+s;if(up){p.tube(x0,y0,q*u*1.02,-u*1.86,u*.19,u*.17,D);p.ball(q*u*1.02,-u*1.86,u*.2,u*.2,c);p.tube(q*u*1.02,-u*1.86,q*u*1.1,-u*2.32,u*.17,u*.15,c)}else{p.tube(x0,y0,q*u*1.08,-u*1.04+s*2,u*.19,u*.17,D);p.ball(q*u*1.08,-u*1.04+s*2,u*.2,u*.2,c);p.tube(q*u*1.08,-u*1.04+s*2,q*u*1.1,-u*.52+s*2,u*.17,u*.15,c)}};
+  const sit=d.id==='b2_beam_sit';arm(-1,upL&&!sit);arm(1,!upL&&!sit);
+  p.ball(0,-u*1.12+s,u*.64,u*.62,c,{tex:.25,band:u*.22});p.ball(0,-u*.76,u*.46,u*.26,D);for(const q of[-1,1])p.ball(q*u*.6,-u*1.44+s,u*.25,u*.23,lt(c,.08));
+  p.rect(-u*.3,-u*1.34+s,u*.6,u*.36,K);p.rect(-u*.26,-u*1.3+s,u*.52,u*.28,'#5a5c58');p.ball(0,-u*1.16+s,u*.11,u*.11,'#ffb85a');p.ball(0,-u*1.16+s,u*.06,u*.06,'#fff0c0');for(const[x,y]of[[-.44,-1.0],[.46,-.9],[-.2,-.86],[.24,-1.44]])p.ball(u*x,u*y+s,u*.09,u*.06,R_,{tex:.6});
+  p.ball(0,-u*1.78+s,u*.27,u*.23,lt(c,.05));p.rect(-u*.2,-u*1.84+s,u*.4,u*.13,K);for(const q of[-1,1]){p.ball(q*u*.1,-u*1.775+s,u*.05,u*.05,'#ffd88a');p.set(Math.round(q*u*.1*p.s),Math.round((-u*1.775+s)*p.s),[255,250,220])}
+  /* 孩子们画上去的花 */
+  for(const[x,y,q]of[[-.34,-1.26,'#e87a6a'],[.36,-1.12,'#6ab0d8']]){for(let i=0;i<5;i++){const a=i*1.257;p.ball(u*x+Math.cos(a)*u*.05,u*y+Math.sin(a)*u*.045+s,u*.035,u*.032,q)}p.ball(u*x,u*y+s,u*.025,u*.025,'#ffe08a')}}),
+ hand:pixE((p,u,c,t,d)=>{const s=Math.sin(t)*u*.03,D=dk(c,.25),K='#4a4c48';if(d.id==='u_hand_up'){p.tube(0,-u*.1,0,-u*.62,u*.36,u*.42,D);p.ball(0,-u*.84,u*.78,u*.34,c,{tex:.3});for(let i=0;i<4;i++){const x=u*(-.66+i*.44);p.tube(x*.8,-u*.98,x*1.12,-u*1.34,u*.17,u*.14,i&1?c:lt(c,.08))}p.tube(-u*.62,-u*.76,-u*.96,-u*1.1,u*.17,u*.13,D);p.poly([-u*1.3,-u*1.3,u*1.3,-u*1.34,u*1.42,-u*1.62,-u*1.36,-u*1.6],'#6c6660');for(let i=0;i<7;i++)p.ball(u*(-1.05+i*.35),-u*1.36,u*.14,u*.09,i&1?'#7c7670':'#5a5450')}
+  else{p.tube(0,-u*1.5,0,-u*1.1,u*.36,u*.4,D);p.ball(0,-u*.7+s,u*.8,u*.66,c,{tex:.3});for(let i=0;i<4;i++){const x=u*(-.54+i*.36);p.ball(x,-u*.42+s,u*.22,u*.3,i&1?lt(c,.1):c);p.ball(x,-u*.24+s,u*.18,u*.14,D);p.rect(x-u*.12,-u*.56+s,u*.24,u*.05,K)}p.tube(-u*.72,-u*.86+s,-u*.5,-u*.34+s,u*.2,u*.17,D)}})
+});
+Object.assign(WHO,{'老矿工':'k_old','矿匪':'k_merc','点炮手':'k_merc'});
+for(const k of['顶梁柱','搬运机兵'])TERM2.add(k);
+MANUAL.push(['徒步洞穴','北境有两座战车开不进去的洞穴，各住着一个赏金首：苔井东北的「黑肺矿井」，和默城东南的「地下避难所」。进去以前，记得给每个人换上顺手的武器和防具。\n洞里的敌人会跟着队伍的徒步实力变强。']);
+/* ===================== 无名猎人：只在徒步洞穴里出没的稀有怪，和专为徒步准备的套装 ===================== */
+const NMS=['nmblade','nmplate','nmmask'],NMN={nmblade:'长刀',nmplate:'铠甲',nmmask:'面甲'};
+const SETX='<br><span class="sg">无名者套装</span>　2 件：徒步时伤害 +15%　3 件：徒步时伤害 +35%，15% 几率避开攻击';
+Object.assign(GEAR,{
+ nmblade:{n:'无名者的长刀',s:'w',atk:140,cr:.2,nm:1,p:16000,d:'徒步时暴击率 +20%，每次暴击都会立刻再斩一刀（七成威力）'+SETX},
+ nmplate:{n:'无名者的铠甲',s:'b',def:70,nm:1,p:16000,d:'徒步时受到的伤害 -22%。每场战斗一次，挨到致命一击时留下 1 点 HP'+SETX},
+ nmmask:{n:'无名者的面甲',s:'h',def:45,rg:.05,nm:1,p:16000,d:'每回合恢复 5% HP。徒步时命中 +12%，不会被黑暗和油漆遮住眼睛'+SETX}});
+Object.assign(RGK,{nmblade:'atk',nmplate:'body',nmmask:'head'});Object.assign(RGX,{nmblade:1.24,nmplate:1.24,nmmask:1.24});
+const nmN=m=>[m.w,m.b,m.h].filter(k=>NMS.includes(k)).length,nmHave=k=>(G.gear[k]||0)+allM().filter(m=>m.w===k||m.b===k||m.h===k).length;
+const afoot=i=>!mTank(i)&&!onRoof(i);
+/* ---------- 稀有怪 ---------- */
+E('r_armor','无名猎人','armor','#6c727c',1.5,4700,285,70,27,3000,9000,'mech',{rare:1});
+Object.assign(RARE,{r_armor:{z:['mine','shelter'],a:'黑肺矿井、地下避难所（只能徒步的洞穴）',c2:1,drop:['gear','nmblade'],h:'一副没有人的盔甲，自己在洞里走。身上的每一件装备，都来自一个没能回来的猎人。听见铁甲碰撞的声音，就是它在附近。',
+ dn:()=>`<span class="sg">无名者套装</span>（已有 ${NMS.filter(k=>nmHave(k)).map(k=>NMN[k]).join('、')||'无'}）　每次得到一件；三件都没有打坏时得到两件`}});
+RID.push('r_armor');RBAR.n1.push('r_armor');RBAR.n3.push('r_armor');
+/* 强度跟着队伍的徒步实力走；等级仍然和队伍最高的人一样 */
+const NMR=[478,1610],_re9=rareEn;rareEn=function(id){if(id!=='r_armor')return _re9(id);const d=EN[id],lv=rareLv(),c=v=>clamp(v,.3,9),h=c(Math.pow(pOff()/NMR[0],.87)),a=c(Math.pow(pBulk(d.atk)/NMR[1],.84));return Object.assign({},d,{boss:1,rlv:lv,hp:Math.round(d.hp*h),atk:Math.round(d.atk*a),def:Math.round(d.def*Math.pow(h,.45)),exp:Math.round((need(lv+1)-need(lv))*.9)+8,g:Math.round(crv(RCV.gold,lv)/10)*10})};
+/* ---------- 出没：每座洞穴每天早晚各决定一次。在的时候，会听见铁甲的声音 ---------- */
+const cvKey=()=>(G.nday||0)*2+(isNight()?1:0);
+function nmHere(){if(!G||!CM||CM.id!=='u1'&&CM.id!=='u2')return false;const s=G.cvr=G.cvr||{},c=s[CM.id],k=cvKey();if(!c||c.k!==k){const first=!RS('r_armor').s;s[CM.id]={k,on:first||rnd()<.5?1:0}}return!!s[CM.id].on}
+const _rr9=rareRate;rareRate=function(id){if(id!=='r_armor')return _rr9(id);return nmHere()?.25:0};
+const NMC=['深处传来铁甲碰撞的声音。叮……叮……','有谁拖着一把很长的刀，在石头上慢慢地走。','脚步声很重，却听不见呼吸。'];
+let _nmL=null;const _ar9=arrive;arrive=async function(){const m=CM;await _ar9();if(!G||CM!==m||mode!=='map'||m.id!=='u1'&&m.id!=='u2')return;const on=nmHere(),k=m.id+cvKey();if(on&&_nmL!==k){_nmL=k;hud();sfx('text');if(!RS('r_armor').h&&!RS('r_armor').s){RS('r_armor').h=1;await sy(['',NMC[0]],['','那声音不远不近，一直跟着你们。'],[kz,'……不是人。人走路，不会每一步都一样重。'],['','（稀有怪「无名猎人」就在这座洞穴里。左上角显示「铁甲声」的时候，走动遇敌就有机会碰上它。）'])}else toast(pick(NMC))}else if(!on&&_nmL===k){_nmL=null;hud()}};
+const _lt9=lureTag;lureTag=()=>_lt9()+(CM&&(CM.id==='u1'||CM.id==='u2')&&nmHere()?'<span class="tod n">铁甲声</span>':'');
+const _rf9=rareFight;rareFight=async function(id,bg){if(id!=='r_armor')return _rf9(id,bg);const s=RS(id);sfx('get');await sy(['','铁甲的声音，停在了你们面前。'],...(s.k?[['','又是那副盔甲。里面还是空的。']]:[['','一副盔甲站在黑暗里。头盔底下，什么也没有。只有一点幽蓝的光。'],['无名猎人','「……还有人，在下面吗？」']]));s.s=1;(G.bn=G.bn||{}).r_armor=1;
+ if(await ask('',`稀有的「无名猎人」　Lv${rareLv()}，几乎是头目的水准。\n（它身上的三件装备，打坏了就拿不到。三件都完好地打倒它，会得到两件。）`,['迎战','悄悄绕开'])!==0){toast('你们屏住呼吸，等它走远');return 'run'}return battle([id],{bg,rare:id})};
+/* 打输稀有怪，也可以回到开战前再试 */
+const _bt9=battle;battle=async function(ids,opt){if(!(opt&&opt.rare))return _bt9(ids,opt);for(;;){const sv=JSON.stringify(G),r=await _bt9(ids,opt);if(r!=='lose'||!await bossRetry(opt.rare))return r;const bn=G.bn;G=JSON.parse(sv);G.bn=bn;hud()}};
+/* ---------- 掉落：优先给还没有的；没打坏的才有 ---------- */
+const NML=['盔甲内侧刻着一行小字：「第三层往左。别走右边。」','一张猎人证，照片被汗水泡花了，只剩下一个笑容。','半块硬掉的饼，用手帕包得很整齐。','手套里缝着一个名字。针脚很细，不是自己缝的。','一封没有寄出去的信，只写了开头：「我很好。」','刀柄上绑着一根红绳。打的是平安结。'];
+const _rd9=rareDrop;rareDrop=async function(id){if(id!=='r_armor')return _rd9(id);const s=RS(id),e=B.en.find(x=>x.id===id)||{},pc=e.pc||{blade:1,plate:1,mask:1};s.k=(s.k||0)+1;if(G.cvr&&G.cvr[CM.id])G.cvr[CM.id].on=0;
+ await bmsg('盔甲散了一地。里面，什么也没有。',1300);await bmsg(NML[(s.k-1)%NML.length],1800);
+ const L=['blade','plate','mask'].filter(k=>pc[k]).map(k=>'nm'+k).sort((a,b)=>nmHave(a)-nmHave(b)||rnd()-.5),n=L.length===3?2:Math.min(1,L.length);
+ for(const k of L.slice(0,n)){addInv('gear',k);sfx('up');await bmsg(`得到了稀有装备「${GEAR[k].n}」！`,1800)}
+ if(!n){const g=rareLv()*150;G.gold+=g;sfx('coin');await bmsg(`三件装备都碎了。卖掉碎片，换得 ${g}G。`,1300)}
+ else if(NMS.every(k=>nmHave(k))&&!G.flags.nmset){G.flags.nmset=1;await bmsg('三件都凑齐了！给同一个人穿上，徒步时会有套装效果。',1900)}};
+/* ---------- 战斗 ---------- */
+const NMP={blade:['长刀','攻击变弱，不会再连斩'],plate:['铠甲','不再减伤'],mask:['面甲','不再恢复，也看不清你们']};
+BX.r_armor={note:['它把手按在刀柄上时，被盯住的人防御，就能架住那一刀，让它露出破绽。','灯灭了的时候，「锁定」它、有人「静听」、或打出火光，就能看见它从哪里来。','它露出破绽时，可以选「卸下它的装备」：它会变弱，但卸下的那件，这次就拿不到了。已经有的，不妨先卸掉。'],
+ async open(e){e.pc={blade:1,plate:1,mask:1}},
+ tag:e=>e.pc?[[[['blade','刀'],['plate','铠'],['mask','面']].filter(([k])=>e.pc[k]).map(x=>x[1]).join('·')||'空壳','#ffd890']].concat(e.dkn?[['看不见','#a8a8c8']]:[]):[],
+ hit(e,o){if(e.pc&&e.pc.mask&&o.acc!=null)o.acc-=10;return e.pc&&e.pc.plate&&!o.pierce?.7:1},
+ deal:(e,i,pw)=>pw*(e.pc&&e.pc.blade?1:.72),
+ got(e,o){if(o.el==='F')e.lit=B.round},
+ async draw(e,p){const i=aimed(e,p);if(G.members[i].guard){await bmsg(`锵——！${nmo(i)} 架住了这一刀！`,900);await stag(e,2,'无名猎人的刀被弹开，中门大开！（可以趁机卸下它的装备）');return true}return single(e,i,e.pc.blade?2:1.4,`${e.pc.blade?'一刀两断':'一记重拳'}！${nmo(i)} 被结结实实地打中了！`)},
+ async stab(e,p){e.dkn=0;const see=e.lock||Object.values(B.ear||{}).some(v=>v>0)||e.lit===B.round;if(see){await bmsg(e.lit===B.round?'火光照亮了它的影子！它的偷袭落空了！':'听见了——在左边！它的偷袭落空了！',1100);await stag(e,1,'无名猎人扑了个空，脚步乱了！');return true}const i=weakest();return single(e,i,1.7,`黑暗里，刀光一闪——${nmo(i)} 的背后！`)},
+ async turn(e){if(e.pc.blade&&rnd()<.4){const i=pick(aliveM());B.notes=[];e.ln=1;await bmsg(`无名猎人的连斩！`,450);for(let k=0;k<2;k++){if(G.members[i].ko)break;B.red=.4;B.shake=.25;hitMember(e,i,.72);renderParty();await sleep(260)}if(B.notes.length)await bmsg(B.notes.join(' '),900);return true}return false},
+ async end(e,r){if(e.pc.mask)healE(e,.018);if(!e.hs&&e.hp<e.mhp*.5){e.hs=1;await bmsg('无名猎人：「……你们，是来找我的吗？」',1400)}if(!free6(e))return;
+  if(r%4===1){const i=pick(aliveM());await tell(e,'d',aimP(e,'draw',i,`⚠ 无名猎人把手按在了刀柄上，头盔转向了 ${nmo(i)}。（被盯住的人防御，就能架住这一刀）`),`⚠ 它的手按在刀柄上，盯住了 ${nmo(i)}！`)}
+  else if(r%4===3){e.plan={k:'stab'};e.dkn=1;sfx('no');await tell(e,'k','⚠ 灯全灭了。只听得见铁甲的脚步声……（下回合它会从背后砍向 HP 最少的人。锁定它、静听、或打出火光，就能看见它）','⚠ 灯又灭了……脚步声在绕圈。')}}};
+RAI.r_armor=async e=>{const X=BX.r_armor;if(e.plan){const p=e.plan;e.plan=null;return X[p.k](e,p)}return X.turn(e)};
+/* 露出破绽时，可以卸下它的一件装备 */
+const nmOpen=()=>B&&B.en.find(e=>e.id==='r_armor'&&e.alive&&e.stg>0&&e.pc&&Object.values(e.pc).some(v=>v));
+XCMD.push(()=>{const e=nmOpen();return e&&{t:'卸下它的装备',d:'让它变弱。但卸下的那件，打倒它也拿不到了',go:async()=>{const v=await menuPick('卸下哪一件？',Object.keys(NMP).map(k=>({t:NMP[k][0],r:e.pc[k]?`已有 ${nmHave('nm'+k)}`:'已卸下',d:'卸下后：'+NMP[k][1],v:k,dis:!e.pc[k]})),{cls:'bm',twoTap:true});return v==null?null:{type:'strip',k:v}}}});
+const _dm9=doMember;doMember=async function(a){const i=a.mi,m=G.members[i];if(a.type==='strip'&&m&&!m.ko){const e=nmOpen();if(!e||!e.pc[a.k])return _dm9({type:'atk',tg:0,mi:i});if(B.slp&&B.slp[i]>0)return _dm9(a);B.actor=i;renderParty();e.pc[a.k]=0;e.d=Object.assign({},e.d,{id:'r_armor_'+Object.keys(e.pc).filter(k=>e.pc[k]).map(k=>k[0]).join('')});await meleeFx([e],true);sfx('brk');num(e,NMP[a.k][0]+'掉了','#ffd23a');return bmsg(`${m.name} 打掉了它的${NMP[a.k][0]}！（${NMP[a.k][1]}）`,1200)}
+ if(B)B.lcr=false;await _dm9(a);if(!B||!m||m.ko||!afoot(i)||m.w!=='nmblade'||!B.lcr||!['atk','smash','pile','snp'].includes(a.type)||!aliveEn().length)return;await sleep(140);const e=retarget(a.tg);if(!e||e.up)return;await bmsg('刀光一转——再斩！',240);await meleeFx([e]);B.actor=i;strike(e,{base:atk(m)*.7,def:.4,acc:98,cr:0,el:null});await sleep(240);const k=killNotes();if(k)await bmsg(k,600)};
+/* ---------- 套装效果 ---------- */
+const _st9=strike;strike=function(e,o){const i=B.actor,m=i>=0?G.members[i]:null;if(m&&afoot(i)){const n=nmN(m);if(n||m.h==='nmmask'){o=Object.assign({},o);if(n>=2)o.base*=n===3?1.35:1.15;if(m.h==='nmmask'&&o.acc!=null)o.acc+=12+(msv(i,'drk')||msv(i,'bld')?32:0)}}return _st9(e,o)};
+const _hm9=hitMember;hitMember=function(e,i0,pw){const i=!B.aoe&&B.cover!=null&&!G.members[B.cover].ko?B.cover:i0,m=G.members[i],f=afoot(i);if(f&&nmN(m)===3&&rnd()<.15){pop(i,'避开了','#cfe0ff');return}if(f&&m.b==='nmplate')pw*=.78;const k0=m.ko;_hm9(e,i0,pw);
+ if(f&&m.ko&&!k0&&m.b==='nmplate'&&!(B.nml=B.nml||{})[i]){B.nml[i]=1;m.ko=false;m.hp=1;B.notes=B.notes||[];const k=B.notes.lastIndexOf(`${m.name} 倒下了！`);if(k>=0)B.notes.splice(k,1);B.notes.push(`铠甲替 ${m.name} 挡下了致命的一击！`);pop(i,'撑住了','#ffd890')}};
+/* ---------- 造型：空的盔甲 ---------- */
+EN2.armor=pixE((p,u,c,t,d)=>{const s=Math.sin(t)*u*.02,f=d.id==='r_armor'?'bpm':(d.id.split('_')[2]||''),bl=f.includes('b'),pl=f.includes('p'),mk_=f.includes('m'),D=dk(c,.25),L=lt(c,.18),G_c='#7ad8f0',CL='#5a2c34';
+ /* 破披风 */
+ p.poly([-u*.42,-u*1.42+s,u*.42,-u*1.42+s,u*.62,-u*.5,u*.44,-u*.18,u*.3,-u*.42,u*.14,-u*.1,-u*.04,-u*.36,-u*.22,-u*.12,-u*.36,-u*.4,-u*.6,-u*.2],CL,.42);p.poly([u*.1,-u*1.4+s,u*.42,-u*1.42+s,u*.62,-u*.5,u*.44,-u*.18,u*.3,-u*.42],dk(CL,.3),.4);
+ /* 靴子和护腿：中间是空的，透出一点光 */
+ for(const q of[-1,1]){p.ball(q*u*.22-u*.04,-u*.06,u*.2,u*.1,D);p.tube(q*u*.22,-u*.1,q*u*.21,-u*.3,u*.13,u*.14,D);p.ball(q*u*.2,-u*.39,u*.07,u*.05,G_c,{soft:.6});p.tube(q*u*.2,-u*.46,q*u*.17,-u*.68,u*.14,u*.16,c);p.ball(q*u*.2,-u*.44,u*.15,u*.09,L)}
+ /* 胸甲 */
+ if(pl){p.ball(0,-u*1.08+s,u*.44,u*.4,c,{tex:.25});p.poly([-u*.4,-u*.84+s,u*.4,-u*.84+s,u*.46,-u*.58,u*.2,-u*.5,0,-u*.58,-u*.2,-u*.5,-u*.46,-u*.58],D,.5);p.tube(0,-u*1.42+s,0,-u*.86+s,u*.045,u*.035,L);for(const[x,y]of[[-.24,-1.14],[.22,-1.02]]){p.tube(u*x,u*y+s,u*(x+.12),u*(y+.1)+s,u*.018,u*.018,'#2c2a30')}p.poly([u*.12,-u*1.3+s,u*.32,-u*1.26+s,u*.3,-u*1.1+s,u*.13,-u*1.13+s],'#8c6a44',.5)}
+ else{for(let i=0;i<4;i++)p.tube(-u*.3,-u*(1.3-i*.17)+s,u*.3,-u*(1.3-i*.17)+s,u*.035,u*.035,D);p.tube(0,-u*1.4+s,0,-u*.7,u*.05,u*.05,D);p.ball(0,-u*1.05+s,u*.17,u*.2,G_c,{soft:.6})}
+ for(const q of[-1,1]){p.ball(q*u*.48,-u*1.34+s,u*.24,u*.19,pl?L:D);p.ball(q*u*.5,-u*1.24+s,u*.2,u*.12,D)}
+ /* 皮带上挂着别人的东西 */
+ p.rect(-u*.38,-u*.76,u*.76,u*.08,'#3a2a22');for(const[x,cc]of[[-.28,'#d8b45c'],[-.08,'#c8ccd0'],[.1,'#b84a3a'],[.28,'#8c9c6c']]){p.tube(u*x,-u*.7,u*x,-u*.6+s,u*.012,u*.012,'#2c2420');p.ball(u*x,-u*.56+s,u*.05,u*.06,cc)}
+ /* 手臂 */
+ p.tube(u*.52,-u*1.2+s,u*.62,-u*.92+s,u*.12,u*.1,D);p.ball(u*.62,-u*.84+s,u*.05,u*.05,G_c,{soft:.6});p.tube(u*.63,-u*.78+s,u*.5,-u*.6+s,u*.11,u*.1,c);p.ball(u*.47,-u*.56+s,u*.1,u*.1,D);
+ p.tube(-u*.52,-u*1.2+s,-u*.68,-u*.96+s,u*.12,u*.1,D);p.ball(-u*.7,-u*.88+s,u*.05,u*.05,G_c,{soft:.6});p.tube(-u*.7,-u*.82+s,-u*.62,-u*.62+s,u*.11,u*.1,c);p.ball(-u*.6,-u*.56+s,u*.11,u*.11,D);
+ /* 长刀 */
+ if(bl){p.tube(-u*.5,-u*.42+s,-u*.74,-u*.74+s,u*.04,u*.04,'#6c3a34');p.ball(-u*.78,-u*.8+s,u*.1,u*.05,'#d8b45c');p.tube(-u*.8,-u*.84+s,-u*1.34,-u*1.98+s,u*.062,u*.02,'#c8d4dc');p.tube(-u*.78,-u*.86+s,-u*1.3,-u*1.96+s,u*.02,u*.01,'#ffffff');p.tube(-u*.5,-u*.42+s,-u*.4,-u*.28+s,u*.02,u*.015,'#c8402c')}
+ /* 头盔：里面只有一点光 */
+ for(let i=0;i<3;i++)p.ball(Math.sin(t+i*2)*u*.05,-u*(1.5+i*.03)+s,u*.12,u*.05,G_c,{soft:.7});
+ if(mk_){p.ball(0,-u*1.76+s,u*.25,u*.27,c,{tex:.2});p.poly([-u*.25,-u*1.78+s,u*.25,-u*1.78+s,u*.2,-u*1.54+s,0,-u*1.48+s,-u*.2,-u*1.54+s],D,.5);p.rect(-u*.19,-u*1.8+s,u*.38,u*.07,'#14121a');for(const q of[-1,1])p.ball(q*u*.09,-u*1.765+s,u*.045,u*.035,'#c8f4ff');p.tube(0,-u*2.02+s,0,-u*1.84+s,u*.03,u*.04,L);p.tube(u*.02,-u*2.0+s,u*.3,-u*1.98+s,u*.05,u*.02,'#b84a3a')}
+ else{p.ball(0,-u*1.76+s,u*.25,u*.27,D);p.ball(0,-u*1.72+s,u*.18,u*.2,'#14121a');p.ball(0,-u*1.72+s,u*.1,u*.12,G_c,{soft:.6});p.ball(0,-u*1.72+s,u*.05,u*.06,'#ffffff')}});
+/* ---------- 传闻 ---------- */
+{const say9=(k,who,tx)=>{const f=TALK2[k];if(!f)return;let n=0;TALK2[k]=async function(...a){if(!RS('r_armor').k&&n++%3===1){RS('r_armor').h=1;return sy([who,tx])}return f.apply(this,a)}};
+ say9('k_girl3','女孩','矿井里有个穿盔甲的人，老是问还有没有人。我说有，它就走了。……它是不是在等谁呀？');say9('k_merc2','佣兵','听过无名猎人吗？穿着死人的装备，在洞里走了几十年。那身家伙可是极品，坐在车里的人，一辈子都见不着。');say9('k_mute','默城的人','（他在纸上写：避难所里，有铁甲走路的声音。它从来不上来。）')}
+MANUAL.push(['无名猎人','徒步洞穴里的稀有怪。每座洞穴每天早晚各有一次机会出现，在的时候左上角会显示「铁甲声」，走动遇敌就可能碰上。用「引敌铃」能更快遇到。\n它的三件装备「长刀、铠甲、面甲」，只在徒步时发挥全部效果。三件都完好地打倒它，会得到两件。']);
 /* ===================== 音效（实时合成，原创） ===================== */
 const SFX={vol:0,last:{},nz:null,out:null};
 const SVOL=[[1,'开'],[.45,'小'],[0,'关']];
